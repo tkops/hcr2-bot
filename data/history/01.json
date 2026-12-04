@@ -1,0 +1,653 @@
+[
+  {
+    "id": 1001,
+    "day": "01-01",
+    "year": 1801,
+    "text": "Der italienische Astronom Giuseppe Piazzi entdeckt mit Ceres den ersten Asteroiden.",
+    "source": "https://de.wikipedia.org/wiki/1._Januar"
+  },
+  {
+    "id": 1002,
+    "day": "01-01",
+    "year": 1781,
+    "text": "Die Iron Bridge bei Coalbrookdale, die erste Brücke der Welt aus Gusseisen, wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/1._Januar"
+  },
+  {
+    "id": 1003,
+    "day": "01-01",
+    "year": 1983,
+    "text": "Im Arpanet, dem Vorläufer des Internets, wird das Protokoll NCP gegen das heute noch verwendete TCP/IP ausgetauscht.",
+    "source": "https://de.wikipedia.org/wiki/1._Januar"
+  },
+  {
+    "id": 1004,
+    "day": "01-02",
+    "year": 1959,
+    "text": "Die sowjetische Raumsonde Lunik 1 startet in Richtung Mond – als erste Sonde, die das Schwerefeld der Erde überwindet.",
+    "source": "https://de.wikipedia.org/wiki/2._Januar"
+  },
+  {
+    "id": 1005,
+    "day": "01-02",
+    "year": 2004,
+    "text": "Die NASA-Sonde Stardust fängt das erste Mal Kometenstaub im All ein.",
+    "source": "https://de.wikipedia.org/wiki/2._Januar"
+  },
+  {
+    "id": 1006,
+    "day": "01-02",
+    "year": 1981,
+    "text": "Im Dreiecksflug stellt der Deutsche Hans-Werner Grosse mit 1.306 km einen neuen Weltrekord im Segelfliegen auf.",
+    "source": "https://de.wikipedia.org/wiki/2._Januar"
+  },
+  {
+    "id": 1007,
+    "day": "01-03",
+    "year": 1983,
+    "text": "Apple stellt mit der Lisa den ersten Büro-Computer mit Maus vor.",
+    "source": "https://de.wikipedia.org/wiki/3._Januar"
+  },
+  {
+    "id": 1008,
+    "day": "01-03",
+    "year": 1851,
+    "text": "Léon Foucault führt im Keller seines Hauses erstmals das Experiment mit dem Foucaultschen Pendel durch, mit dem ihm der Nachweis der Erdrotation gelingt.",
+    "source": "https://de.wikipedia.org/wiki/3._Januar"
+  },
+  {
+    "id": 1009,
+    "day": "01-03",
+    "year": 1908,
+    "text": "Das Gebiet des Kaziranga in Assam, Indien, wird als Nationalpark unter Schutz gestellt.",
+    "source": "https://de.wikipedia.org/wiki/3._Januar"
+  },
+  {
+    "id": 1010,
+    "day": "01-04",
+    "year": 2004,
+    "text": "Nach fast sieben Monaten Reisezeit landet die Landeeinheit der US-Raumsonde Spirit im Gusev-Krater auf dem Mars.",
+    "source": "https://de.wikipedia.org/wiki/4._Januar"
+  },
+  {
+    "id": 1011,
+    "day": "01-04",
+    "year": 2010,
+    "text": "In Dubai wird das höchste Gebäude der Welt, der Burj Khalifa, eingeweiht.",
+    "source": "https://de.wikipedia.org/wiki/4._Januar"
+  },
+  {
+    "id": 1012,
+    "day": "01-04",
+    "year": 1936,
+    "text": "Das US-Magazin The Billboard veröffentlicht erstmals auf der Welt eine Hitparade beliebter Musiktitel.",
+    "source": "https://de.wikipedia.org/wiki/4._Januar"
+  },
+  {
+    "id": 1013,
+    "day": "01-05",
+    "year": 1933,
+    "text": "Der Bau der Golden Gate Bridge über die Bucht von San Francisco beginnt.",
+    "source": "https://de.wikipedia.org/wiki/5._Januar"
+  },
+  {
+    "id": 1014,
+    "day": "01-05",
+    "year": 1975,
+    "text": "Der blaue Elefant hat seinen ersten Auftritt in der Sendung mit der Maus.",
+    "source": "https://de.wikipedia.org/wiki/5._Januar"
+  },
+  {
+    "id": 1015,
+    "day": "01-05",
+    "year": 1988,
+    "text": "Die US-Sitcom Alf wird vom ZDF erstmals im deutschen Fernsehen ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/5._Januar"
+  },
+  {
+    "id": 1016,
+    "day": "01-06",
+    "year": 1912,
+    "text": "Alfred Wegener stellt im Frankfurter Senckenberg-Museum erstmals öffentlich seine Gedanken zur Kontinentalverschiebung vor.",
+    "source": "https://de.wikipedia.org/wiki/6._Januar"
+  },
+  {
+    "id": 1017,
+    "day": "01-06",
+    "year": 1962,
+    "text": "Die Werft Chantiers de l'Atlantique liefert das längste Passagierschiff der Welt, die France, ab.",
+    "source": "https://de.wikipedia.org/wiki/6._Januar"
+  },
+  {
+    "id": 1018,
+    "day": "01-06",
+    "year": 1975,
+    "text": "NBC strahlt erstmals die Spielshow Wheel of Fortune aus, die später als Glücksrad auch in Deutschland viel gesehen wird.",
+    "source": "https://de.wikipedia.org/wiki/6._Januar"
+  },
+  {
+    "id": 1019,
+    "day": "01-07",
+    "year": 1610,
+    "text": "Galileo Galilei entdeckt die nach ihm benannten Galileischen Monde des Jupiter.",
+    "source": "https://de.wikipedia.org/wiki/7._Januar"
+  },
+  {
+    "id": 1020,
+    "day": "01-07",
+    "year": 1894,
+    "text": "William K. L. Dickson erhält in den USA ein Patent für die Erfindung der Filmkamera.",
+    "source": "https://de.wikipedia.org/wiki/7._Januar"
+  },
+  {
+    "id": 1021,
+    "day": "01-07",
+    "year": 1934,
+    "text": "Die Comicserie von Alex Raymond über den Weltraumhelden Flash Gordon startet in US-Zeitungen.",
+    "source": "https://de.wikipedia.org/wiki/7._Januar"
+  },
+  {
+    "id": 1022,
+    "day": "01-08",
+    "year": 2004,
+    "text": "Das zu diesem Zeitpunkt größte Passagierschiff der Welt wird in Southampton auf den Namen Queen Mary 2 getauft.",
+    "source": "https://de.wikipedia.org/wiki/8._Januar"
+  },
+  {
+    "id": 1023,
+    "day": "01-08",
+    "year": 1973,
+    "text": "Die ARD beginnt mit der Ausstrahlung der Kinderserie Sesamstraße in deutscher Sprache.",
+    "source": "https://de.wikipedia.org/wiki/8._Januar"
+  },
+  {
+    "id": 1024,
+    "day": "01-08",
+    "year": 2017,
+    "text": "Mit sieben gewonnenen Golden Globe Awards stellt das Filmmusical La La Land einen neuen Rekord auf.",
+    "source": "https://de.wikipedia.org/wiki/8._Januar"
+  },
+  {
+    "id": 1025,
+    "day": "01-09",
+    "year": 1923,
+    "text": "Dem Spanier Juan de la Cierva gelingt in Getafe der erste Flug mit einem Tragschrauber.",
+    "source": "https://de.wikipedia.org/wiki/9._Januar"
+  },
+  {
+    "id": 1026,
+    "day": "01-09",
+    "year": 1937,
+    "text": "Der Disney-Zeichentrickfilm Don Donald, in dem Donald Duck erstmals als Hauptcharakter auftritt, wird uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/9._Januar"
+  },
+  {
+    "id": 1027,
+    "day": "01-09",
+    "year": 1864,
+    "text": "Im Londoner Battersea Park findet das erste offizielle Fußballspiel nach den Regeln der Football Association statt.",
+    "source": "https://de.wikipedia.org/wiki/9._Januar"
+  },
+  {
+    "id": 1028,
+    "day": "01-10",
+    "year": 1975,
+    "text": "Der neue Elbtunnel in Hamburg wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/10._Januar"
+  },
+  {
+    "id": 1029,
+    "day": "01-10",
+    "year": 1929,
+    "text": "Die Comicfiguren Tim und Struppi des belgischen Zeichners Hergé werden erstmals der Öffentlichkeit vorgestellt.",
+    "source": "https://de.wikipedia.org/wiki/10._Januar"
+  },
+  {
+    "id": 1030,
+    "day": "01-10",
+    "year": 1956,
+    "text": "Elvis Presley nimmt in Nashville seinen ersten Nummer-1-Hit, Heartbreak Hotel, auf.",
+    "source": "https://de.wikipedia.org/wiki/10._Januar"
+  },
+  {
+    "id": 1031,
+    "day": "01-11",
+    "year": 1935,
+    "text": "Amelia Earhart gelingt als erstem Menschen ein Alleinflug von Honolulu, Hawaii, nach Oakland, Kalifornien.",
+    "source": "https://de.wikipedia.org/wiki/11._Januar"
+  },
+  {
+    "id": 1032,
+    "day": "01-11",
+    "year": 2017,
+    "text": "Die Elbphilharmonie in Hamburg wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/11._Januar"
+  },
+  {
+    "id": 1033,
+    "day": "01-11",
+    "year": 2015,
+    "text": "Roger Federer feiert mit dem Finalsieg in Brisbane seinen 1000. Sieg auf der ATP World Tour.",
+    "source": "https://de.wikipedia.org/wiki/11._Januar"
+  },
+  {
+    "id": 1034,
+    "day": "01-12",
+    "year": 1818,
+    "text": "Das Großherzogtum Baden erteilt Karl von Drais das Privileg für die Draisine.",
+    "source": "https://de.wikipedia.org/wiki/12._Januar"
+  },
+  {
+    "id": 1035,
+    "day": "01-12",
+    "year": 1969,
+    "text": "Die Rockband Led Zeppelin veröffentlicht ihr gleichnamiges Debütalbum.",
+    "source": "https://de.wikipedia.org/wiki/12._Januar"
+  },
+  {
+    "id": 1036,
+    "day": "01-12",
+    "year": 1868,
+    "text": "Amariah Hills erhält das erste US-Patent für einen Rollen-Rasenmäher.",
+    "source": "https://de.wikipedia.org/wiki/12._Januar"
+  },
+  {
+    "id": 1037,
+    "day": "01-13",
+    "year": 1908,
+    "text": "Dem Franzosen Henri Farman gelingt mit seinem Doppeldecker der erste Motorflug über eine Distanz von mehr als einem Kilometer.",
+    "source": "https://de.wikipedia.org/wiki/13._Januar"
+  },
+  {
+    "id": 1038,
+    "day": "01-13",
+    "year": 1986,
+    "text": "Auf Voyager 2-Aufnahmen werden mit Desdemona, Rosalind und Belinda drei weitere Monde des Uranus entdeckt.",
+    "source": "https://de.wikipedia.org/wiki/13._Januar"
+  },
+  {
+    "id": 1039,
+    "day": "01-13",
+    "year": 2012,
+    "text": "Die 1. Olympischen Jugend-Winterspiele werden in Innsbruck eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/13._Januar"
+  },
+  {
+    "id": 1040,
+    "day": "01-14",
+    "year": 2005,
+    "text": "Die europäische Landesonde Huygens landet auf dem Saturnmond Titan – die erste Landung auf dem Mond eines Planeten des äußeren Sonnensystems.",
+    "source": "https://de.wikipedia.org/wiki/14._Januar"
+  },
+  {
+    "id": 1041,
+    "day": "01-14",
+    "year": 1979,
+    "text": "Die erste Rallye Paris-Dakar erreicht ihr Ziel in Dakar.",
+    "source": "https://de.wikipedia.org/wiki/14._Januar"
+  },
+  {
+    "id": 1042,
+    "day": "01-14",
+    "year": 1973,
+    "text": "Elvis Presleys Konzert Aloha from Hawaii wird via Satellit erstmals in verschiedenen Ländern live im Fernsehen ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/14._Januar"
+  },
+  {
+    "id": 1043,
+    "day": "01-15",
+    "year": 2001,
+    "text": "Jimmy Wales und Larry Sanger gründen die freie Enzyklopädie Wikipedia.",
+    "source": "https://de.wikipedia.org/wiki/15._Januar"
+  },
+  {
+    "id": 1044,
+    "day": "01-15",
+    "year": 1885,
+    "text": "Der US-Amerikaner Wilson Bentley macht die erste Fotografie von einer Schneeflocke.",
+    "source": "https://de.wikipedia.org/wiki/15._Januar"
+  },
+  {
+    "id": 1045,
+    "day": "01-15",
+    "year": 1892,
+    "text": "James Naismith veröffentlicht die 13 Regeln des von ihm erfundenen Spiels Basketball.",
+    "source": "https://de.wikipedia.org/wiki/15._Januar"
+  },
+  {
+    "id": 1046,
+    "day": "01-16",
+    "year": 2021,
+    "text": "Der K2 wird als letzter der 14 Achttausender erstmals im Winter bestiegen – von einem Team aus zehn nepalesischen Sherpas.",
+    "source": "https://de.wikipedia.org/wiki/16._Januar"
+  },
+  {
+    "id": 1047,
+    "day": "01-16",
+    "year": 1957,
+    "text": "In Liverpool eröffnet der Cavern Club, der als Wiege der britischen Beatmusik gilt.",
+    "source": "https://de.wikipedia.org/wiki/16._Januar"
+  },
+  {
+    "id": 1048,
+    "day": "01-16",
+    "year": 1962,
+    "text": "In Jamaika beginnen die Dreharbeiten des ersten James-Bond-Films: James Bond – 007 jagt Dr. No.",
+    "source": "https://de.wikipedia.org/wiki/16._Januar"
+  },
+  {
+    "id": 1049,
+    "day": "01-17",
+    "year": 1773,
+    "text": "James Cook überquert bei seiner zweiten Reise als erster Mensch den südlichen Polarkreis.",
+    "source": "https://de.wikipedia.org/wiki/17._Januar"
+  },
+  {
+    "id": 1050,
+    "day": "01-17",
+    "year": 1991,
+    "text": "Der Film Kevin – Allein zu Haus mit Macaulay Culkin läuft in deutschen Kinos an.",
+    "source": "https://de.wikipedia.org/wiki/17._Januar"
+  },
+  {
+    "id": 1051,
+    "day": "01-17",
+    "year": 1929,
+    "text": "Popeye erscheint zum ersten Mal als Nebenfigur im Comic in der Tageszeitung New York Journal.",
+    "source": "https://de.wikipedia.org/wiki/17._Januar"
+  },
+  {
+    "id": 1052,
+    "day": "01-18",
+    "year": 2005,
+    "text": "Der Prototyp des Airbus A380 wird in Toulouse den Medien vorgestellt.",
+    "source": "https://de.wikipedia.org/wiki/18._Januar"
+  },
+  {
+    "id": 1053,
+    "day": "01-18",
+    "year": 1969,
+    "text": "Die erste Sendung der ZDF-Hitparade mit Dieter Thomas Heck als Moderator wird ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/18._Januar"
+  },
+  {
+    "id": 1054,
+    "day": "01-18",
+    "year": 2000,
+    "text": "Der etwa 4,5 Milliarden Jahre alte Meteorit Tagish Lake tritt in die Erdatmosphäre ein und landet im vereisten Tagish Lake im Norden Kanadas.",
+    "source": "https://de.wikipedia.org/wiki/18._Januar"
+  },
+  {
+    "id": 1055,
+    "day": "01-19",
+    "year": 2006,
+    "text": "Die NASA-Raumsonde New Horizons macht sich von Cape Canaveral aus auf die Reise zum Zwergplaneten Pluto.",
+    "source": "https://de.wikipedia.org/wiki/19._Januar"
+  },
+  {
+    "id": 1056,
+    "day": "01-19",
+    "year": 2024,
+    "text": "Die Mondsonde SLIM der japanischen Raumfahrtbehörde JAXA landet auf der Mondoberfläche.",
+    "source": "https://de.wikipedia.org/wiki/19._Januar"
+  },
+  {
+    "id": 1057,
+    "day": "01-19",
+    "year": 2013,
+    "text": "Johan Clarey erreicht bei der Lauberhornabfahrt in Wengen mit 161,9 km/h die höchste bisher gemessene Geschwindigkeit im alpinen Skiweltcup.",
+    "source": "https://de.wikipedia.org/wiki/19._Januar"
+  },
+  {
+    "id": 1058,
+    "day": "01-20",
+    "year": 1995,
+    "text": "Nahe der Seinemündung wird die Pont de Normandie eingeweiht, die Brücke mit der größten Spannweite in Europa.",
+    "source": "https://de.wikipedia.org/wiki/20._Januar"
+  },
+  {
+    "id": 1059,
+    "day": "01-20",
+    "year": 1959,
+    "text": "Die Vickers Vanguard, das letzte große europäische Passagierflugzeug mit Propellerantrieb, hat ihren Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/20._Januar"
+  },
+  {
+    "id": 1060,
+    "day": "01-20",
+    "year": 1892,
+    "text": "Das erste Basketballspiel nach den Regeln des Erfinders James Naismith findet in Springfield, Massachusetts statt.",
+    "source": "https://de.wikipedia.org/wiki/20._Januar"
+  },
+  {
+    "id": 1061,
+    "day": "01-21",
+    "year": 1911,
+    "text": "Die erste Rallye Monte Carlo beginnt: 20 Teilnehmer starten in Genf, Paris, Boulogne-sur-Mer, Berlin, Wien und Brüssel in Richtung Monaco.",
+    "source": "https://de.wikipedia.org/wiki/21._Januar"
+  },
+  {
+    "id": 1062,
+    "day": "01-21",
+    "year": 2012,
+    "text": "Als bis dahin jüngste Weltumseglerin erreicht die 16-jährige Laura Dekker mit ihrem Segelboot „Guppy“ die Karibikinsel Sint Maarten.",
+    "source": "https://de.wikipedia.org/wiki/21._Januar"
+  },
+  {
+    "id": 1063,
+    "day": "01-21",
+    "year": 2003,
+    "text": "Der erste Band der Buchreihe Warrior Cats erscheint auf Englisch.",
+    "source": "https://de.wikipedia.org/wiki/21._Januar"
+  },
+  {
+    "id": 1064,
+    "day": "01-22",
+    "year": 2006,
+    "text": "Kobe Bryant erzielt mit 81 Punkten gegen die Toronto Raptors die zweitbeste Offensivleistung in der Geschichte der NBA.",
+    "source": "https://de.wikipedia.org/wiki/22._Januar"
+  },
+  {
+    "id": 1065,
+    "day": "01-22",
+    "year": 1968,
+    "text": "Apollo 5 startet zu einem unbemannten Testflug in eine Erdumlaufbahn, um die Mondlandefähre zu erproben.",
+    "source": "https://de.wikipedia.org/wiki/22._Januar"
+  },
+  {
+    "id": 1066,
+    "day": "01-22",
+    "year": 2005,
+    "text": "Bei den Australian Open in Melbourne wird mit 60.669 Zuschauern der Besucherrekord für ein Grand-Slam-Turnier aufgestellt.",
+    "source": "https://de.wikipedia.org/wiki/22._Januar"
+  },
+  {
+    "id": 1067,
+    "day": "01-23",
+    "year": 1896,
+    "text": "Wilhelm Conrad Röntgen stellt vor der Physikalisch-Medizinischen Gesellschaft die von ihm entdeckten X-Strahlen vor.",
+    "source": "https://de.wikipedia.org/wiki/23._Januar"
+  },
+  {
+    "id": 1068,
+    "day": "01-23",
+    "year": 1860,
+    "text": "Étienne Lenoir führt den von ihm erfundenen, ersten brauchbaren Gasmotor vor.",
+    "source": "https://de.wikipedia.org/wiki/23._Januar"
+  },
+  {
+    "id": 1069,
+    "day": "01-23",
+    "year": 1972,
+    "text": "Die Maus taucht zum ersten Mal in den Lach- und Sachgeschichten für Fernsehanfänger auf und gibt der Sendung in der Folge ihren Namen.",
+    "source": "https://de.wikipedia.org/wiki/23._Januar"
+  },
+  {
+    "id": 1070,
+    "day": "01-24",
+    "year": 1913,
+    "text": "Der Schweizer Oskar Bider überfliegt in einer Blériot XI als erster Mensch die Pyrenäen.",
+    "source": "https://de.wikipedia.org/wiki/24._Januar"
+  },
+  {
+    "id": 1071,
+    "day": "01-24",
+    "year": 1975,
+    "text": "Keith Jarrett improvisiert live sein heute weltberühmtes Köln Concert in der Kölner Oper.",
+    "source": "https://de.wikipedia.org/wiki/24._Januar"
+  },
+  {
+    "id": 1072,
+    "day": "01-24",
+    "year": 1954,
+    "text": "In Buenos Aires startet das erste 1000-km-Rennen, zugleich der erste Lauf der neu geschaffenen Sportwagen-Weltmeisterschaft.",
+    "source": "https://de.wikipedia.org/wiki/24._Januar"
+  },
+  {
+    "id": 1073,
+    "day": "01-25",
+    "year": 2004,
+    "text": "Die NASA-Raumsonde Opportunity landet 20 Tage nach ihrer Schwestersonde Spirit auf dem Mars, auf der Hochebene Meridiani Planum.",
+    "source": "https://de.wikipedia.org/wiki/25._Januar"
+  },
+  {
+    "id": 1074,
+    "day": "01-25",
+    "year": 1964,
+    "text": "Die ARD strahlt die erste Folge der Spieleshow Einer wird gewinnen mit Hans-Joachim Kulenkampff aus.",
+    "source": "https://de.wikipedia.org/wiki/25._Januar"
+  },
+  {
+    "id": 1075,
+    "day": "01-25",
+    "year": 1755,
+    "text": "In Moskau wird auf Anregung von Michail Lomonossow die erste Universität Russlands gegründet.",
+    "source": "https://de.wikipedia.org/wiki/25._Januar"
+  },
+  {
+    "id": 1076,
+    "day": "01-26",
+    "year": 1926,
+    "text": "John Logie Baird führt vor Mitgliedern der Royal Institution den ersten funktionierenden mechanischen Fernseher vor.",
+    "source": "https://de.wikipedia.org/wiki/26._Januar"
+  },
+  {
+    "id": 1077,
+    "day": "01-26",
+    "year": 1911,
+    "text": "Dem Luftfahrtpionier Glenn Curtiss gelingt erstmals ein Start mit einem Wasserflugzeug.",
+    "source": "https://de.wikipedia.org/wiki/26._Januar"
+  },
+  {
+    "id": 1078,
+    "day": "01-26",
+    "year": 1915,
+    "text": "In den USA wird der Rocky-Mountain-Nationalpark gegründet.",
+    "source": "https://de.wikipedia.org/wiki/26._Januar"
+  },
+  {
+    "id": 1079,
+    "day": "01-27",
+    "year": 1991,
+    "text": "Durch seinen Sieg bei den Australian Open wird Boris Becker als erster Deutscher Nummer 1 der Tennisweltrangliste der Herren.",
+    "source": "https://de.wikipedia.org/wiki/27._Januar"
+  },
+  {
+    "id": 1080,
+    "day": "01-27",
+    "year": 2011,
+    "text": "Der Science-Fiction-Film Tron: Legacy startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/27._Januar"
+  },
+  {
+    "id": 1081,
+    "day": "01-27",
+    "year": 1908,
+    "text": "Der Astronom Philibert Jacques Melotte entdeckt einen weiteren Mond des Jupiter, der später Pasiphae genannt wird.",
+    "source": "https://de.wikipedia.org/wiki/27._Januar"
+  },
+  {
+    "id": 1082,
+    "day": "01-28",
+    "year": 1897,
+    "text": "Rudolf Diesel setzt mit Erfolg den von ihm erfundenen Motor in Gang.",
+    "source": "https://de.wikipedia.org/wiki/28._Januar"
+  },
+  {
+    "id": 1083,
+    "day": "01-28",
+    "year": 1887,
+    "text": "In Paris beginnt die Firma Gustave Eiffels mit dem Bau des Eiffelturms.",
+    "source": "https://de.wikipedia.org/wiki/28._Januar"
+  },
+  {
+    "id": 1084,
+    "day": "01-28",
+    "year": 1878,
+    "text": "In New Haven, Connecticut, wird die erste öffentliche Telefonzelle aufgestellt.",
+    "source": "https://de.wikipedia.org/wiki/28._Januar"
+  },
+  {
+    "id": 1085,
+    "day": "01-29",
+    "year": 1886,
+    "text": "Carl Benz meldet sein Fahrzeug mit Gasmotorenbetrieb zum Patent an.",
+    "source": "https://de.wikipedia.org/wiki/29._Januar"
+  },
+  {
+    "id": 1086,
+    "day": "01-29",
+    "year": 1959,
+    "text": "Der Disney-Zeichentrickfilm Dornröschen hat seine Uraufführung in den USA.",
+    "source": "https://de.wikipedia.org/wiki/29._Januar"
+  },
+  {
+    "id": 1087,
+    "day": "01-29",
+    "year": 1998,
+    "text": "Kanada, Japan, Russland, die USA und die Mitgliedstaaten der ESA schließen den Vertrag über den Bau der Internationalen Raumstation ISS.",
+    "source": "https://de.wikipedia.org/wiki/29._Januar"
+  },
+  {
+    "id": 1088,
+    "day": "01-30",
+    "year": 1873,
+    "text": "Der Roman Reise um die Erde in 80 Tagen von Jules Verne erscheint.",
+    "source": "https://de.wikipedia.org/wiki/30._Januar"
+  },
+  {
+    "id": 1089,
+    "day": "01-30",
+    "year": 1969,
+    "text": "The Beatles spielen auf dem Dach der Apple-Studios in London ihr letztes Live-Konzert.",
+    "source": "https://de.wikipedia.org/wiki/30._Januar"
+  },
+  {
+    "id": 1090,
+    "day": "01-30",
+    "year": 1996,
+    "text": "Der japanische Amateurastronom Yūji Hyakutake entdeckt den „Großen Kometen von 1996“, Hyakutake.",
+    "source": "https://de.wikipedia.org/wiki/30._Januar"
+  },
+  {
+    "id": 1091,
+    "day": "01-31",
+    "year": 1971,
+    "text": "Apollo 14 startet mit den Astronauten Stuart Roosa, Alan Shepard und Edgar Mitchell an Bord in Richtung Mond.",
+    "source": "https://de.wikipedia.org/wiki/31._Januar"
+  },
+  {
+    "id": 1092,
+    "day": "01-31",
+    "year": 1892,
+    "text": "Am Holmenkollen in Oslo findet der erste Skisprungwettbewerb statt; Arne Ustvedt siegt mit einem Sprung von 21,5 Metern.",
+    "source": "https://de.wikipedia.org/wiki/31._Januar"
+  },
+  {
+    "id": 1093,
+    "day": "01-31",
+    "year": 2016,
+    "text": "Deutschland wird zum zweiten Mal Handball-Europameister.",
+    "source": "https://de.wikipedia.org/wiki/31._Januar"
+  }
+]

@@ -189,6 +189,22 @@ class QuoteOfTheDayTests(TemporaryDatabaseTestCase):
         self.assertIn("> — **Oscar Wilde**, irischer Schriftsteller", text)
         self.assertIn("-# Original: „I can resist everything except temptation.“ · eigene Übersetzung", text)
 
+    def test_a_dialog_shows_each_speaker_instead_of_quotation_marks(self) -> None:
+        self.collection([_entry(
+            1, "Calvin: Für ein Thunfischsandwich tun Tiger alles!\nHobbes: Wir sind in der Hinsicht ein bisschen blöd.",
+            author="Hobbes", author_info="aus „Calvin und Hobbes“ (Dialog mit Calvin)",
+        )])
+        text = quote_output.format_post(quote_service.today(TUESDAY).post.quote, TUESDAY)
+        self.assertIn("> **Calvin:** Für ein Thunfischsandwich tun Tiger alles!\n> **Hobbes:** Wir sind", text)
+        self.assertIn("> — **Hobbes**, aus „Calvin und Hobbes“", text)
+        self.assertNotIn("„Calvin:", text)
+        self.assertNotIn("Dialog mit", text)
+
+    def test_a_two_line_poem_is_not_mistaken_for_a_dialog(self) -> None:
+        self.collection([_entry(1, "Er würgte eine Klapperschlang,\nbis ihre Klapper schlapper klang.")])
+        text = quote_output.format_post(quote_service.today(TUESDAY).post.quote, TUESDAY)
+        self.assertIn("> „Er würgte eine Klapperschlang,\n> bis ihre Klapper schlapper klang.“", text)
+
     @mock.patch.object(history_service, "gaps", return_value=[])
     def test_the_reminder_is_weekly_and_only_when_stock_is_low(self, _gaps) -> None:
         self.collection([_entry(1, "Erster Satz hier.")])

@@ -180,5 +180,980 @@
     "author_info": "aus „Der König der Löwen“",
     "source": "https://de.wikiquote.org/wiki/Der_König_der_Löwen",
     "category": "humor"
+  },
+  {
+    "id": 1001,
+    "text": "Tut mir leid, der Posten des Tieres das ständig nervt ist bereits vergeben!",
+    "lang": "de",
+    "author": "Esel",
+    "author_info": "aus „Shrek 2“",
+    "source": "https://de.wikiquote.org/wiki/Shrek_2_–_Der_tollkühne_Held_kehrt_zurück",
+    "category": "humor"
+  },
+  {
+    "id": 1002,
+    "text": "Weißt du, worauf ich Bock hätte? Auf globale Erwärmung.",
+    "lang": "de",
+    "author": "Sid",
+    "author_info": "aus „Ice Age“",
+    "source": "https://de.wikiquote.org/wiki/Ice_Age_–_Der_Film",
+    "category": "humor"
+  },
+  {
+    "id": 1003,
+    "text": "Mein Motto lautet: Solange du ein Ei hast, habe ich einen Platz zum Sitzen.",
+    "lang": "de",
+    "author": "Sid",
+    "author_info": "aus „Ice Age – Jäger der verlorenen Eier“",
+    "source": "https://de.wikiquote.org/wiki/Ice_Age_–_Jäger_der_verlorenen_Eier",
+    "category": "humor"
+  },
+  {
+    "id": 1006,
+    "text": "Ich hab da ein ganz mieses Gefühl.",
+    "lang": "de",
+    "author": "Luke Skywalker",
+    "author_info": "aus „Star Wars: Episode IV – Eine neue Hoffnung“",
+    "source": "https://de.wikiquote.org/wiki/Star_Wars:_Episode_IV_–_Eine_neue_Hoffnung",
+    "category": "humor"
+  },
+  {
+    "id": 1008,
+    "text": "Aspisvipern. Sehr gefährlich. Du gehst am besten zuerst.",
+    "lang": "de",
+    "author": "Sallah",
+    "author_info": "aus „Indiana Jones – Jäger des verlorenen Schatzes“",
+    "source": "https://de.wikiquote.org/wiki/Indiana_Jones_–_Jäger_des_verlorenen_Schatzes",
+    "category": "humor"
+  },
+  {
+    "id": 1010,
+    "text": "Nächste Tür links! ... Nein, das andere links!",
+    "lang": "de",
+    "author": "Tank",
+    "author_info": "aus „Matrix“",
+    "source": "https://de.wikiquote.org/wiki/Matrix_–_Der_Film",
+    "category": "humor"
+  },
+  {
+    "id": 1013,
+    "text": "Ich brauch mal Urlaub!",
+    "lang": "de",
+    "author": "Terminator (T-800)",
+    "author_info": "aus „Terminator 2 – Tag der Abrechnung“",
+    "source": "https://de.wikiquote.org/wiki/Terminator_2_–_Tag_der_Abrechnung",
+    "category": "humor"
+  },
+  {
+    "id": 1015,
+    "text": "Sprich zu der Hand!",
+    "lang": "de",
+    "author": "Terminator",
+    "author_info": "aus „Terminator 3 – Rebellion der Maschinen“",
+    "source": "https://de.wikiquote.org/wiki/Terminator_3_–_Rebellion_der_Maschinen",
+    "category": "humor"
+  },
+  {
+    "id": 1016,
+    "text": "Ein Zauberer kommt nie zu spät... Ebensowenig zu früh. Er trifft genau dann ein, wenn er es für richtig hält.",
+    "lang": "de",
+    "author": "Gandalf",
+    "author_info": "aus „Der Herr der Ringe – Die Gefährten“",
+    "source": "https://de.wikiquote.org/wiki/Der_Herr_der_Ringe_–_Die_Gefährten",
+    "category": "humor"
+  },
+  {
+    "id": 1020,
+    "text": "Ihr werdet diesen Tag nie vergessen, an dem ihr CAPTAIN Jack Sparrow beinahe geschnappt hättet!",
+    "lang": "de",
+    "author": "Captain Jack Sparrow",
+    "author_info": "aus „Fluch der Karibik“",
+    "source": "https://de.wikiquote.org/wiki/Fluch_der_Karibik",
+    "category": "humor"
+  },
+  {
+    "id": 1021,
+    "text": "Das ist beeindruckend unhilfreich.",
+    "lang": "de",
+    "author": "Captain Jack Sparrow",
+    "author_info": "aus „Pirates of the Caribbean – Am Ende der Welt“",
+    "source": "https://de.wikiquote.org/wiki/Pirates_of_the_Caribbean_3_-_Am_Ende_der_Welt",
+    "category": "humor"
+  },
+  {
+    "id": 1023,
+    "text": "Wow! Das ist wie Magie! Nur ohne den Hasen.",
+    "lang": "de",
+    "author": "SpongeBob Schwammkopf",
+    "author_info": "aus „SpongeBob Schwammkopf“",
+    "source": "https://de.wikiquote.org/wiki/Spongebob_Schwammkopf",
+    "category": "humor"
+  },
+  {
+    "id": 1024,
+    "text": "Ich bin Patrick. Mein Name bedeutet „Toaster“ auf keltisch.",
+    "lang": "de",
+    "author": "Patrick Star",
+    "author_info": "aus „SpongeBob Schwammkopf: Eine schwammtastische Rettung“",
+    "source": "https://de.wikiquote.org/wiki/SpongeBob_Schwammkopf:_Eine_schwammtastische_Rettung",
+    "category": "humor"
+  },
+  {
+    "id": 1026,
+    "text": "Guten Morgen, Bikini Bottom!",
+    "lang": "de",
+    "author": "Sandy Cheeks",
+    "author_info": "aus „Rettet Bikini Bottom: Der Sandy Cheeks Film“",
+    "source": "https://de.wikiquote.org/wiki/Rettet_Bikini_Bottom:_Der_Sandy_Cheeks_Film",
+    "category": "humor"
+  },
+  {
+    "id": 1028,
+    "text": "So was salziges hab ich noch nie gegessen! Und ich hab' mal 'ne ganze Schüssel voll Salz verdrückt!",
+    "lang": "de",
+    "author": "Philip J. Fry",
+    "author_info": "aus „Futurama“",
+    "source": "https://de.wikiquote.org/wiki/Futurama",
+    "category": "humor"
+  },
+  {
+    "id": 1029,
+    "text": "Früher bekamst du eine Tüte Lakritz für einen Penny - und noch Geld zurück.",
+    "lang": "de",
+    "author": "Arthur Spooner",
+    "author_info": "aus „King of Queens“",
+    "source": "https://de.wikiquote.org/wiki/King_of_Queens",
+    "category": "humor"
+  },
+  {
+    "id": 1030,
+    "text": "Niemand kann besser vorgeben ein Mensch zu sein als ich. Siri ist nah dran, aber ich kenne mehr Witze.",
+    "lang": "de",
+    "author": "Sheldon Cooper",
+    "author_info": "aus „The Big Bang Theory“",
+    "source": "https://de.wikiquote.org/wiki/The_Big_Bang_Theory",
+    "category": "humor"
+  },
+  {
+    "id": 1032,
+    "text": "Ich wünschte, ich könnte, aber ich will nicht!",
+    "lang": "de",
+    "author": "Phoebe",
+    "author_info": "aus „Friends“",
+    "source": "https://de.wikiquote.org/wiki/Friends",
+    "category": "humor"
+  },
+  {
+    "id": 1033,
+    "text": "Joey teilt sein Essen nicht!",
+    "lang": "de",
+    "author": "Joey",
+    "author_info": "aus „Friends“",
+    "source": "https://de.wikiquote.org/wiki/Friends",
+    "category": "humor"
+  },
+  {
+    "id": 1035,
+    "text": "Ich brauche nur irgend jemanden anzusprechen, und schon hasst er mich.",
+    "lang": "de",
+    "author": "Marvin",
+    "author_info": "aus „Per Anhalter durch die Galaxis“",
+    "source": "https://de.wikiquote.org/wiki/Per_Anhalter_durch_die_Galaxis",
+    "category": "humor"
+  },
+  {
+    "id": 1036,
+    "text": "Wat is’n Dampfmaschin? Da stellen wir uns mal janz dumm und sagen ’n Dampfmaschin, dat is e’ne jroße, runde, schwarze Raum.",
+    "lang": "de",
+    "author": "Professor Bömmel",
+    "author_info": "aus „Die Feuerzangenbowle“",
+    "source": "https://de.wikiquote.org/wiki/Die_Feuerzangenbowle",
+    "category": "humor"
+  },
+  {
+    "id": 1037,
+    "text": "Entschuldige, das ist mein erster Ruhestand. Ich übe noch.",
+    "lang": "de",
+    "author": "Heinrich Lohse",
+    "author_info": "aus „Pappa ante portas“",
+    "source": "https://de.wikiquote.org/wiki/Pappa_ante_portas",
+    "category": "humor"
+  },
+  {
+    "id": 1039,
+    "text": "Bin da, wer noch?",
+    "lang": "de",
+    "author": "Earl Sinclair",
+    "author_info": "aus „Die Dinos“",
+    "source": "https://de.wikiquote.org/wiki/Die_Dinos",
+    "category": "humor"
+  },
+  {
+    "id": 1041,
+    "text": "Mein Luftkissenfahrzeug ist voller Aale.",
+    "lang": "de",
+    "author": "Ungar",
+    "author_info": "aus „Monty Python’s Flying Circus“",
+    "source": "https://de.wikiquote.org/wiki/Monty_Python's_Flying_Circus",
+    "category": "humor"
+  },
+  {
+    "id": 1044,
+    "text": "Houston, wir haben ein Problem.",
+    "lang": "de",
+    "author": "James Lovell",
+    "author_info": "aus „Apollo 13“",
+    "source": "https://de.wikiquote.org/wiki/Apollo_13",
+    "category": "humor"
+  },
+  {
+    "id": 1046,
+    "text": "Ich irre mich nie. Wenn ich mich nicht irre.",
+    "lang": "de",
+    "author": "Sam Hawkens",
+    "author_info": "aus „Der Schatz im Silbersee“",
+    "source": "https://de.wikiquote.org/wiki/Der_Schatz_im_Silbersee",
+    "category": "humor"
+  },
+  {
+    "id": 1047,
+    "text": "Vertrauen Sie mir, ich weiß, was ich tue!",
+    "lang": "de",
+    "author": "Sledge Hammer",
+    "author_info": "aus „Sledge Hammer!“",
+    "source": "https://de.wikiquote.org/wiki/Sledge_Hammer!",
+    "category": "humor"
+  },
+  {
+    "id": 1050,
+    "text": "Pommes sind die langen fritierten Finger des Teufels.",
+    "lang": "de",
+    "author": "Lorelai",
+    "author_info": "aus „Gilmore Girls“",
+    "source": "https://de.wikiquote.org/wiki/Gilmore_Girls",
+    "category": "humor"
+  },
+  {
+    "id": 1051,
+    "text": "Ich hatte mal einen englischen Mietwagen, da war das Lenkrad auf der falschen Seite. Da hab ich immer rechts aus dem Fenster gegriffen, wenn ich was aus dem Handschuhfach holen wollte!",
+    "lang": "de",
+    "author": "Thomas Kunze",
+    "author_info": "aus „Bully & Rick“",
+    "source": "https://de.wikiquote.org/wiki/Bully_&_Rick",
+    "category": "humor"
+  },
+  {
+    "id": 1052,
+    "text": "Der frühe Vogel fängt den Wurm; die Deutsche Bahn wartet nicht.",
+    "lang": "de",
+    "author": "Erwin Falthauser",
+    "author_info": "aus „Bully & Rick“",
+    "source": "https://de.wikiquote.org/wiki/Bully_&_Rick",
+    "category": "humor"
+  },
+  {
+    "id": 1058,
+    "text": "Das Leben ist voller Möglichkeiten, aber du kriegst nie eine.",
+    "lang": "de",
+    "author": "Charlie Brown",
+    "author_info": "aus „Peanuts“",
+    "source": "https://de.wikiquote.org/wiki/Peanuts",
+    "category": "humor"
+  },
+  {
+    "id": 1062,
+    "text": "Ich bin wie ein Hund, der Autos hinterherjagt. Ich wüsste gar nicht, was ich machen sollte, wenn ich eins erwische!",
+    "lang": "de",
+    "author": "Joker",
+    "author_info": "aus „The Dark Knight“",
+    "source": "https://de.wikiquote.org/wiki/The_Dark_Knight",
+    "category": "humor"
+  },
+  {
+    "id": 1064,
+    "text": "Chaos braucht Zeit.",
+    "lang": "de",
+    "author": "Kjeld Jensen",
+    "author_info": "aus „Die Olsenbande“",
+    "source": "https://de.wikiquote.org/wiki/Olsenbande",
+    "category": "humor"
+  },
+  {
+    "id": 1065,
+    "text": "Kann man eigentlich seine Eltern zur Adoption freigeben?",
+    "lang": "de",
+    "author": "Alex",
+    "author_info": "aus „Mein Leben und ich“",
+    "source": "https://de.wikiquote.org/wiki/Mein_Leben_und_ich",
+    "category": "humor"
+  },
+  {
+    "id": 1067,
+    "text": "Fische sind Freunde, kein Futter!",
+    "lang": "de",
+    "author": "Bruce, Hammer & Hart",
+    "author_info": "aus „Findet Nemo“",
+    "source": "https://de.wikiquote.org/wiki/Findet_Nemo",
+    "category": "humor"
+  },
+  {
+    "id": 1068,
+    "text": "Hah! Ich hab' keine Angst vor Gefahr. Hörst du mich Gefahr, ich lach' dir ins Gesicht. Ha ha ha ha!",
+    "lang": "de",
+    "author": "Simba",
+    "author_info": "aus „Der König der Löwen“",
+    "source": "https://de.wikiquote.org/wiki/Der_König_der_Löwen",
+    "category": "humor"
+  },
+  {
+    "id": 1070,
+    "text": "Ich bin vielleicht keine Forscherin, oder Abenteurerin, oder Schatzsucherin, oder Revolverheldin, Mister O'Connell. Aber ich bin stolz auf das was ich bin. Ich bin Bibliothekarin!",
+    "lang": "de",
+    "author": "Evelyn Carnahan",
+    "author_info": "aus „Die Mumie“",
+    "source": "https://de.wikiquote.org/wiki/Die_Mumie",
+    "category": "humor"
+  },
+  {
+    "id": 2001,
+    "text": "Ich habe fertig!",
+    "lang": "de",
+    "author": "Giovanni Trapattoni",
+    "author_info": "italienischer Trainer des FC Bayern, zum Ende seiner legendären Wut-Pressekonferenz 1998",
+    "source": "https://de.wikiquote.org/wiki/Giovanni_Trapattoni",
+    "category": "humor"
+  },
+  {
+    "id": 2002,
+    "text": "Struuunz! Strunz is zwei Jahre hier und hat gespielt zehn Spiel. Is immer verletzt. Was erlauben Strunz?",
+    "lang": "de",
+    "author": "Giovanni Trapattoni",
+    "author_info": "italienischer Trainer des FC Bayern, Pressekonferenz 1998 über Thomas Strunz",
+    "source": "https://de.wikiquote.org/wiki/Giovanni_Trapattoni",
+    "category": "humor"
+  },
+  {
+    "id": 2003,
+    "text": "Es gibt Spieler, die zwei oder drei oder vier Spiele waren schwach wie eine Flasche leer!",
+    "lang": "de",
+    "author": "Giovanni Trapattoni",
+    "author_info": "italienischer Trainer des FC Bayern, Pressekonferenz 1998 über seine Mannschaft",
+    "source": "https://de.wikiquote.org/wiki/Giovanni_Trapattoni",
+    "category": "humor"
+  },
+  {
+    "id": 2004,
+    "text": "Guten Tag, ich schon wieder da.",
+    "lang": "de",
+    "author": "Giovanni Trapattoni",
+    "author_info": "italienischer Fußballtrainer, erste Pressekonferenz beim VfB Stuttgart 2005",
+    "source": "https://de.wikiquote.org/wiki/Giovanni_Trapattoni",
+    "category": "humor"
+  },
+  {
+    "id": 2005,
+    "text": "Ich wollte mir heute die Bälle erst selber aufs Tor schießen, damit ich mich endlich mal auszeichnen kann, aber das kann ich ja auch nicht machen.",
+    "lang": "de",
+    "author": "Oliver Kahn",
+    "author_info": "Torwart des FC Bayern, nach einem ereignislosen Spiel",
+    "source": "https://de.wikiquote.org/wiki/Oliver_Kahn",
+    "category": "humor"
+  },
+  {
+    "id": 2006,
+    "text": "Ich dachte, der Torwart darf im Strafraum die Hände benutzen.",
+    "lang": "de",
+    "author": "Oliver Kahn",
+    "author_info": "Torwart des FC Bayern, nachdem er im gegnerischen Strafraum ein Tor mit der Hand erzielt hatte",
+    "source": "https://de.wikiquote.org/wiki/Oliver_Kahn",
+    "category": "humor"
+  },
+  {
+    "id": 2009,
+    "text": "Wenn ich ein paar Spiele verliere, lassen die Leute an den Blumen, die sie mir zuwerfen, plötzlich die Töpfe dran.",
+    "lang": "de",
+    "author": "Otto Rehhagel",
+    "author_info": "Fußballtrainer, Europameister 2004 mit Griechenland",
+    "source": "https://de.wikiquote.org/wiki/Otto_Rehhagel",
+    "category": "humor"
+  },
+  {
+    "id": 2011,
+    "text": "Die Breite an der Spitze ist dichter geworden.",
+    "lang": "de",
+    "author": "Berti Vogts",
+    "author_info": "Bundestrainer, Europameister 1996",
+    "source": "https://de.wikiquote.org/wiki/Berti_Vogts",
+    "category": "humor"
+  },
+  {
+    "id": 2012,
+    "text": "Nichts. Leider nichts. Es gibt weder Punkte noch Geld noch Weltfrieden.",
+    "lang": "de",
+    "author": "Julian Nagelsmann",
+    "author_info": "Fußballtrainer, auf die Frage, was es Hoffenheim bringt, als einzige Mannschaft der europäischen Topligen noch ungeschlagen zu sein",
+    "source": "https://de.wikiquote.org/wiki/Julian_Nagelsmann",
+    "category": "humor"
+  },
+  {
+    "id": 2013,
+    "text": "Zwei Mittelklasseautos miteinander zu vergleichen, ist auch schwer. Einer hat eine Sitzheizung, der andere eine Belüftung, jeder muss wissen, was er lieber mag, schwitzen oder frieren.",
+    "lang": "de",
+    "author": "Julian Nagelsmann",
+    "author_info": "Fußballtrainer, auf die Frage, welcher seiner zwei Stürmer der bessere sei",
+    "source": "https://de.wikiquote.org/wiki/Julian_Nagelsmann",
+    "category": "humor"
+  },
+  {
+    "id": 2016,
+    "text": "Konzepte sind Kokolores. Wir spielen mit Libero, zwei Mann davor, dazwischen oder dahinter.",
+    "lang": "de",
+    "author": "Erich Ribbeck",
+    "author_info": "Bundestrainer 1998–2000",
+    "source": "https://de.wikiquote.org/wiki/Erich_Ribbeck",
+    "category": "humor"
+  },
+  {
+    "id": 2018,
+    "text": "Muss ich das jetzt als Frage verstehen oder die Antwort so beantworten, wie Sie sie in Ihre Frage reingelegt haben? Sie haben Ihre Frage so gestellt, dass ich das Gefühl haben muss, als wenn ich das, was Sie gerade gesagt haben, vorher schon gesagt hätte. Das habe ich aber nicht gesagt. Dem was ich gesagt habe, möchte ich nichts hinzufügen.",
+    "lang": "de",
+    "author": "Erich Ribbeck",
+    "author_info": "Bundestrainer 1998–2000, auf eine Reporterfrage",
+    "source": "https://de.wikiquote.org/wiki/Erich_Ribbeck",
+    "category": "humor"
+  },
+  {
+    "id": 2019,
+    "text": "Anne Grenzstraße, Majestät.",
+    "lang": "de",
+    "author": "Ernst Kuzorra",
+    "author_info": "Schalke-Legende, auf die Frage des schwedischen Königs, wo denn Schalke liege",
+    "source": "https://de.wikiquote.org/wiki/Ernst_Kuzorra",
+    "category": "humor"
+  },
+  {
+    "id": 2020,
+    "text": "Da haben Spieler auf dem Platz gestanden, gestandene Spieler.",
+    "lang": "de",
+    "author": "Günter Netzer",
+    "author_info": "Fußball-Europameister 1972 und TV-Experte",
+    "source": "https://de.wikiquote.org/wiki/Günter_Netzer",
+    "category": "humor"
+  },
+  {
+    "id": 2021,
+    "text": "Vom Resultat her hätten wir gerne gewonnen.",
+    "lang": "de",
+    "author": "Jürgen Klinsmann",
+    "author_info": "Bundestrainer, nach einem Spiel des FC Bayern 2008",
+    "source": "https://de.wikiquote.org/wiki/Jürgen_Klinsmann",
+    "category": "humor"
+  },
+  {
+    "id": 2023,
+    "text": "Der König hat zu mir gesagt: Großartiges Spiel. Und ich habe geschwiegen, denn dem König widerspricht man nicht.",
+    "lang": "de",
+    "author": "Karl-Heinz Rummenigge",
+    "author_info": "Fußball-Europameister 1980, nachdem er dem spanischen König vorgestellt worden war",
+    "source": "https://de.wikiquote.org/wiki/Karl-Heinz_Rummenigge",
+    "category": "humor"
+  },
+  {
+    "id": 2024,
+    "text": "Ich kann nicht viel falsch machen. Ich hole den Würfelbecher raus und ermittele so die Spieler, die ich in der Abwehr aufbiete.",
+    "lang": "de",
+    "author": "Klaus Toppmöller",
+    "author_info": "Trainer von Bayer Leverkusen, als fast die ganze Abwehr verletzt war",
+    "source": "https://de.wikiquote.org/wiki/Klaus_Toppmöller",
+    "category": "humor"
+  },
+  {
+    "id": 2025,
+    "text": "Je länger das Spiel dauert, desto weniger Zeit bleibt.",
+    "lang": "de",
+    "author": "Marcel Reif",
+    "author_info": "Sportreporter",
+    "source": "https://de.wikiquote.org/wiki/Marcel_Reif",
+    "category": "humor"
+  },
+  {
+    "id": 2026,
+    "text": "Wenn Sie dieses Spiel atemberaubend finden, haben Sie es an den Bronchien.",
+    "lang": "de",
+    "author": "Marcel Reif",
+    "author_info": "Sportreporter",
+    "source": "https://de.wikiquote.org/wiki/Marcel_Reif",
+    "category": "humor"
+  },
+  {
+    "id": 2027,
+    "text": "Noch nie hätte ein Tor einem Spiel so gut getan wie heute.",
+    "lang": "de",
+    "author": "Marcel Reif",
+    "author_info": "Sportreporter, als 1998 vor Real Madrid gegen Dortmund ein Tor umgefallen war und er 76 Minuten überbrücken musste",
+    "source": "https://de.wikiquote.org/wiki/Marcel_Reif",
+    "category": "humor"
+  },
+  {
+    "id": 2028,
+    "text": "Mit welcher Kette, ob Dreierkette, Achterkette oder Fahrradkette, wir spielen, war nicht entscheidend, sondern das Zweikampfverhalten in verschiedenen Situationen.",
+    "lang": "de",
+    "author": "Peter Pacult",
+    "author_info": "österreichischer Fußballtrainer",
+    "source": "https://de.wikiquote.org/wiki/Peter_Pacult",
+    "category": "humor"
+  },
+  {
+    "id": 2029,
+    "text": "Sie sollten das Spiel nicht zu früh abschalten. Es kann noch schlimmer werden.",
+    "lang": "de",
+    "author": "Heribert Faßbender",
+    "author_info": "Sportreporter",
+    "source": "https://de.wikiquote.org/wiki/Heribert_Faßbender",
+    "category": "humor"
+  },
+  {
+    "id": 2030,
+    "text": "Ich habe mit Golf angefangen, spiele Tennis und jogge. Das muss ich auch, weil der Änderungsschneider nix mehr rauslassen kann.",
+    "lang": "de",
+    "author": "Heribert Faßbender",
+    "author_info": "Sportreporter, über seinen Sport im Ruhestand",
+    "source": "https://de.wikiquote.org/wiki/Heribert_Faßbender",
+    "category": "humor"
+  },
+  {
+    "id": 2031,
+    "text": "Die deutsche Nationalmannschaft ist wie die Schlange an der Aldi-Kasse: da bewegt sich einfach nichts.",
+    "lang": "de",
+    "author": "Gabi Decker",
+    "author_info": "Kabarettistin",
+    "source": "https://de.wikiquote.org/wiki/Gabi_Decker",
+    "category": "humor"
+  },
+  {
+    "id": 2032,
+    "text": "Die Augen sind nicht nur zum Sehen, sind auch zum Singen eingericht' - wie soll man es denn sonst verstehen, daß man von AugenLIEDERN spricht?",
+    "lang": "de",
+    "author": "Heinz Erhardt",
+    "author_info": "Komiker und Dichter",
+    "source": "https://de.wikiquote.org/wiki/Heinz_Erhardt",
+    "category": "humor"
+  },
+  {
+    "id": 2033,
+    "text": "Wenn dir ein Fels vom Herzen fällt, so fällt er auf den Fuß dir prompt! So ist es nun mal auf der Welt: ein Kummer geht, ein Kummer kommt...",
+    "lang": "de",
+    "author": "Heinz Erhardt",
+    "author_info": "Komiker und Dichter",
+    "source": "https://de.wikiquote.org/wiki/Heinz_Erhardt",
+    "category": "humor"
+  },
+  {
+    "id": 2034,
+    "text": "Nachrichtensprecher fangen stets mit »Guten Abend« an und brauchen dann 15 Minuten, um zu erklären, daß es kein guter Abend ist.",
+    "lang": "de",
+    "author": "Rudi Carrell",
+    "author_info": "Showmaster",
+    "source": "https://de.wikiquote.org/wiki/Rudi_Carrell",
+    "category": "humor"
+  },
+  {
+    "id": 2035,
+    "text": "Für mich ist ein Intellektueller einer, der morgens ausschlafen kann, nicht körperlich arbeiten und vor keinem Chef buckeln muss. In diesem Sinn bin ich auch ein Intellektueller.",
+    "lang": "de",
+    "author": "Karl Dall",
+    "author_info": "Komiker und Fernsehmoderator",
+    "source": "https://de.wikiquote.org/wiki/Karl_Dall",
+    "category": "humor"
+  },
+  {
+    "id": 2036,
+    "text": "Viele Ausdauersportler sind Vegetarier, sie lehnen sogar das Sitzfleisch ab.",
+    "lang": "de",
+    "author": "Gerhard Uhlenbruck",
+    "author_info": "Immunologe und Aphoristiker",
+    "source": "https://de.wikiquote.org/wiki/Gerhard_Uhlenbruck",
+    "category": "humor"
+  },
+  {
+    "id": 2038,
+    "text": "Ich habe schon viele Hände gebrochen.",
+    "lang": "de",
+    "author": "Lukas Podolski",
+    "author_info": "Fußball-Weltmeister 2014, über seinen harten Schuss",
+    "source": "https://de.wikiquote.org/wiki/Lukas_Podolski",
+    "category": "humor"
+  },
+  {
+    "id": 2039,
+    "text": "Ich bin der Normale.",
+    "original": "I am the Normal One.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Jürgen Klopp",
+    "author_info": "Fußballtrainer, bei seiner Vorstellung in England – José Mourinho hatte sich dort einst „The Special One“ genannt",
+    "source": "https://de.wikiquote.org/wiki/Jürgen_Klopp",
+    "category": "humor"
+  },
+  {
+    "id": 2041,
+    "text": "Ich bin von Beruf Udo Lindenberg. Meinen Job gibt es nur einmal auf der Welt!",
+    "lang": "de",
+    "author": "Udo Lindenberg",
+    "author_info": "Rockmusiker",
+    "source": "https://de.wikiquote.org/wiki/Udo_Lindenberg",
+    "category": "humor"
+  },
+  {
+    "id": 3001,
+    "text": "Ich liebe Deadlines. Ich liebe das zischende Geräusch, das sie machen, wenn sie an mir vorbeifliegen.",
+    "original": "I love deadlines. I love the whooshing noise they make as they go by.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Douglas Adams",
+    "author_info": "britischer Autor („Per Anhalter durch die Galaxis“)",
+    "source": "https://en.wikiquote.org/wiki/Douglas_Adams",
+    "category": "humor"
+  },
+  {
+    "id": 3002,
+    "text": "Meine Strategie ist, mir ein Auto zu suchen – oder das Nächstbeste –, das so aussieht, als wüsste es, wo es hinwill, und ihm zu folgen. Selten lande ich da, wo ich hinwollte, aber oft dort, wo ich sein musste.",
+    "original": "My own strategy is to find a car, or the nearest equivalent, which looks as if it knows where it's going and follow it. I rarely end up where I was intending to go, but often I end up somewhere I needed to be.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Douglas Adams",
+    "author_info": "britischer Autor („Per Anhalter durch die Galaxis“)",
+    "source": "https://en.wikiquote.org/wiki/Douglas_Adams",
+    "category": "humor"
+  },
+  {
+    "id": 3004,
+    "text": "Das ist kein Leben auf der Überholspur, das ist ein Leben im Gegenverkehr.",
+    "original": "This isn't life in the fast lane, it's life in the oncoming traffic.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Terry Pratchett",
+    "author_info": "britischer Fantasy-Autor („Scheibenwelt“)",
+    "source": "https://en.wikiquote.org/wiki/Terry_Pratchett",
+    "category": "humor"
+  },
+  {
+    "id": 3006,
+    "text": "Das Problem an einem offenen Geist ist natürlich, dass ständig Leute vorbeikommen und versuchen, etwas hineinzutun.",
+    "original": "The trouble with having an open mind, of course, is that people will insist on coming along and trying to put things in it.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Terry Pratchett",
+    "author_info": "britischer Fantasy-Autor („Scheibenwelt“)",
+    "source": "https://en.wikiquote.org/wiki/Terry_Pratchett",
+    "category": "humor"
+  },
+  {
+    "id": 3008,
+    "text": "Ich finde Fernsehen sehr lehrreich. Jedes Mal, wenn jemand es einschaltet, gehe ich in ein anderes Zimmer und lese ein gutes Buch.",
+    "original": "I find television very educational. Every time someone switches it on I go into another room and read a good book.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Groucho Marx",
+    "author_info": "US-Komiker",
+    "source": "https://en.wikiquote.org/wiki/Groucho_Marx",
+    "category": "humor"
+  },
+  {
+    "id": 3009,
+    "text": "Von dem Moment an, als ich Ihr Buch in die Hand nahm, bis zu dem Moment, als ich es weglegte, habe ich mich vor Lachen gekrümmt. Eines Tages habe ich vor, es zu lesen.",
+    "original": "From the moment I picked your book up until I laid it down I was convulsed with laughter. Someday I intend on reading it.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Groucho Marx",
+    "author_info": "US-Komiker",
+    "source": "https://en.wikiquote.org/wiki/Groucho_Marx",
+    "category": "humor"
+  },
+  {
+    "id": 3010,
+    "text": "Obwohl es allgemein bekannt ist, wird es wohl Zeit, zu verkünden, dass ich in sehr jungen Jahren geboren wurde.",
+    "original": "Although it is generally known, I think it's about time to announce that I was born at a very early age.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Groucho Marx",
+    "author_info": "US-Komiker",
+    "source": "https://en.wikiquote.org/wiki/Groucho_Marx",
+    "category": "humor"
+  },
+  {
+    "id": 3013,
+    "text": "Wenn du nicht weißt, wo du hinwillst, kommst du vielleicht nicht dort an.",
+    "original": "If you don't know where you're going, you might not get there.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Yogi Berra",
+    "author_info": "US-Baseballlegende",
+    "source": "https://en.wikiquote.org/wiki/Yogi_Berra",
+    "category": "humor"
+  },
+  {
+    "id": 3015,
+    "text": "Ich mag Menschen. Sie sind unterhaltsam. Ich lache vielleicht nur über andere Dinge als die meisten. Ich lache über Fehler. Ich lache darüber, wie man sich von Fehlern wieder erholt.",
+    "original": "I like people. They're entertaining. I just may laugh at different things than most people. I laugh at mistakes. I laugh at how you recover from mistakes.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Jim Carrey",
+    "author_info": "kanadisch-US-amerikanischer Komiker und Schauspieler",
+    "source": "https://en.wikiquote.org/wiki/Jim_Carrey",
+    "category": "humor"
+  },
+  {
+    "id": 3017,
+    "text": "Ein Comiczeichner ist jemand, der Tag für Tag dasselbe zeichnen muss, ohne sich zu wiederholen.",
+    "original": "A cartoonist is someone who has to draw the same thing day after day without repeating himself.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Charles M. Schulz",
+    "author_info": "US-Comiczeichner („Die Peanuts“)",
+    "source": "https://en.wikiquote.org/wiki/Charles_M._Schulz",
+    "category": "humor"
+  },
+  {
+    "id": 3018,
+    "text": "Es ist ein interessanter Ort. Ich kann ihn empfehlen.",
+    "original": "It's an interesting place to be. I recommend it.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Neil Armstrong",
+    "author_info": "US-Astronaut, erster Mensch auf dem Mond (über den Mond)",
+    "source": "https://en.wikiquote.org/wiki/Neil_Armstrong",
+    "category": "humor"
+  },
+  {
+    "id": 3019,
+    "text": "Piloten haben keine besondere Freude am Laufen: Piloten fliegen gern.",
+    "original": "Pilots take no special joy in walking: pilots like flying.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Neil Armstrong",
+    "author_info": "US-Astronaut, erster Mensch auf dem Mond",
+    "source": "https://en.wikiquote.org/wiki/Neil_Armstrong",
+    "category": "humor"
+  },
+  {
+    "id": 3024,
+    "text": "Der Frühling ist die Art der Natur zu sagen: „Lasst uns feiern!“",
+    "original": "Spring is nature's way of saying, \"Let's party!\"",
+    "lang": "en",
+    "translation": "own",
+    "author": "Robin Williams",
+    "author_info": "US-Komiker und Schauspieler",
+    "source": "https://en.wikiquote.org/wiki/Robin_Williams",
+    "category": "humor"
+  },
+  {
+    "id": 3026,
+    "text": "Wir haben die Knöpfe auf dem Bildschirm so gut aussehen lassen, dass man sie ablecken möchte.",
+    "original": "We made the buttons on the screen look so good you'll want to lick them.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Steve Jobs",
+    "author_info": "Apple-Mitgründer",
+    "source": "https://en.wikiquote.org/wiki/Steve_Jobs",
+    "category": "humor"
+  },
+  {
+    "id": 3030,
+    "text": "Das ist kein Fliegen. Das ist Fallen – mit Stil!",
+    "original": "This isn't flying. This is falling -- with style!",
+    "lang": "en",
+    "translation": "own",
+    "author": "Buzz Lightyear",
+    "author_info": "aus „Toy Story“",
+    "source": "https://en.wikiquote.org/wiki/Toy_Story",
+    "category": "humor"
+  },
+  {
+    "id": 3032,
+    "text": "Okay, los geht's. Konzentration. Tempo. Ich bin Tempo. Ein Gewinner, zweiundvierzig Verlierer. Ich fresse Verlierer zum Frühstück. Frühstück? Moment, hätte ich vielleicht frühstücken sollen? Ein kleines Frühstück könnte mir guttun – nein, nein, nein, bleib konzentriert. Tempo.",
+    "original": "Okay, here we go. Focus. Speed. I am speed. One winner, forty-two losers. I eat losers for breakfast. Breakfast? Wait, maybe I should have had breakfast? A little breaky could be good for me- no, no, no, stay focused. Speed.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Lightning McQueen",
+    "author_info": "aus „Cars“",
+    "source": "https://en.wikiquote.org/wiki/Cars_(film)",
+    "category": "humor"
+  },
+  {
+    "id": 3036,
+    "text": "Mein Herrchen hat mir dieses Halsband gemacht. Er ist ein gutes und kluges Herrchen, und er hat mir dieses Halsband gemacht, damit ich sprechen kann. EICHHÖRNCHEN! Mein Herrchen ist gut und klug.",
+    "original": "My master made me this collar. He is a good and smart master and he made me this collar so that I may talk. SQUIRREL! My master is good and smart.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Dug",
+    "author_info": "aus „Oben“ (Up)",
+    "source": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+    "category": "humor"
+  },
+  {
+    "id": 3038,
+    "text": "Komm schon, bekämpf den Zahnbelag! Bekämpf den Zahnbelag! Gruselige Monster haben keinen Zahnbelag!",
+    "original": "C'mon, fight that plaque! Fight that plaque! Scary monsters don't have plaque!",
+    "lang": "en",
+    "translation": "own",
+    "author": "Mike Glotzkowski",
+    "author_info": "aus „Die Monster AG“",
+    "source": "https://en.wikiquote.org/wiki/Monsters,_Inc.",
+    "category": "humor"
+  },
+  {
+    "id": 3039,
+    "text": "Das wird lustig. Wir können lange aufbleiben, uns Männergeschichten erzählen, und morgen früh mach ich Waffeln!",
+    "original": "This is gonna be fun. We can stay up late, swappin' manly stories, and in the mornin', I'm makin' waffles!",
+    "lang": "en",
+    "translation": "own",
+    "author": "Esel",
+    "author_info": "aus „Shrek“",
+    "source": "https://en.wikiquote.org/wiki/Shrek",
+    "category": "humor"
+  },
+  {
+    "id": 3040,
+    "text": "Nein! Schichten! Zwiebeln haben Schichten. Oger haben Schichten! Zwiebeln haben Schichten. Kapiert? Wir haben beide Schichten.",
+    "original": "No! Layers! Onions have layers. Ogres have layers! Onions have layers. You get it? We both have layers.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Shrek",
+    "author_info": "aus „Shrek“",
+    "source": "https://en.wikiquote.org/wiki/Shrek",
+    "category": "humor"
+  },
+  {
+    "id": 3044,
+    "text": "Das Schwert der Helden! Angeblich so scharf, dass man sich schon beim Hinsehen schneiden kann – Au!",
+    "original": "The Sword of Heroes! Said to be so sharp you can cut yourself just by looking - Ow!",
+    "lang": "en",
+    "translation": "own",
+    "author": "Po",
+    "author_info": "aus „Kung Fu Panda“",
+    "source": "https://en.wikiquote.org/wiki/Kung_Fu_Panda",
+    "category": "humor"
+  },
+  {
+    "id": 3045,
+    "text": "Es ist so flauschig!",
+    "original": "It's so fluffy!",
+    "lang": "en",
+    "translation": "own",
+    "author": "Agnes",
+    "author_info": "aus „Ich – Einfach unverbesserlich“",
+    "source": "https://en.wikiquote.org/wiki/Despicable_Me_(film)",
+    "category": "humor"
+  },
+  {
+    "id": 3046,
+    "text": "Das ist kein Schlafanzug. Das ist ein Trainingsanzug.",
+    "original": "These aren't pajamas. It's a warm-up suit.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Vector",
+    "author_info": "aus „Ich – Einfach unverbesserlich“",
+    "source": "https://en.wikiquote.org/wiki/Despicable_Me_(film)",
+    "category": "humor"
+  },
+  {
+    "id": 3048,
+    "text": "Helen: Jeder ist etwas Besonderes, Dash.\nDash: Was nur eine andere Art ist zu sagen, dass es keiner ist.",
+    "original": "Helen: Everyone's special, Dash.\nDash: Which is another way of saying no one is.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Dash Parr",
+    "author_info": "aus „Die Unglaublichen“ (Dialog mit seiner Mutter Helen)",
+    "source": "https://en.wikiquote.org/wiki/The_Incredibles",
+    "category": "humor"
+  },
+  {
+    "id": 3050,
+    "text": "Das ist mal wieder so ein Fall, in dem das Fernsehen die wahre Spannung eines großen Eichhörnchens, das das Wetter vorhersagt, einfach nicht einfangen kann.",
+    "original": "This is one time where television really fails to capture the true excitement of a large squirrel predicting the weather.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Phil Connors",
+    "author_info": "aus „Und täglich grüßt das Murmeltier“",
+    "source": "https://en.wikiquote.org/wiki/Groundhog_Day_(film)",
+    "category": "humor"
+  },
+  {
+    "id": 3051,
+    "text": "Phil: Was würdet ihr tun, wenn ihr an einem Ort festsitzen würdet und jeder Tag genau gleich wäre und nichts, was ihr tut, irgendeine Rolle spielt?\nRalph: Das fasst mein Leben ziemlich gut zusammen.",
+    "original": "Phil: What would you do if you were stuck in one place, and every day was exactly the same, and nothing that you did mattered?\nRalph: That about sums it up for me.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Ralph",
+    "author_info": "aus „Und täglich grüßt das Murmeltier“ (Dialog mit Phil)",
+    "source": "https://en.wikiquote.org/wiki/Groundhog_Day_(film)",
+    "category": "humor"
+  },
+  {
+    "id": 3052,
+    "text": "Vizzini: Er ist nicht gefallen?! Unvorstellbar!\nInigo: Du benutzt dieses Wort ständig. Ich glaube nicht, dass es bedeutet, was du glaubst, dass es bedeutet.",
+    "original": "Vizzini: He didn't fall?! Inconceivable!\nInigo: You keep using that word. I do not think it means what you think it means.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Inigo Montoya",
+    "author_info": "aus „Die Braut des Prinzen“ (Dialog mit Vizzini)",
+    "source": "https://en.wikiquote.org/wiki/The_Princess_Bride_(film)",
+    "category": "humor"
+  },
+  {
+    "id": 3053,
+    "text": "Max: Viel Spaß beim Stürmen der Burg!\nValerie: Glaubst du, das klappt?\nMax: Dafür bräuchte es ein Wunder.",
+    "original": "Max: Have fun storming the castle!\nValerie: Think it'll work?\nMax: It would take a miracle.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Miracle Max",
+    "author_info": "aus „Die Braut des Prinzen“ (mit seiner Frau Valerie)",
+    "source": "https://en.wikiquote.org/wiki/The_Princess_Bride_(film)",
+    "category": "humor"
+  },
+  {
+    "id": 3055,
+    "text": "Garfield: Was für ein trüber Tag. Ich glaube, ich bleibe den ganzen Tag im Bett.\nJon: Guten Morgen, Garfield. Heute ist ein wunderschöner Tag.\nGarfield: Was für ein wunderschöner Tag. Ich glaube, ich bleibe den ganzen Tag im Bett.",
+    "original": "Garfield: What a dismal day. I think I'll stay in bed all day.\nJon: Good morning, Garfield. It's a beautiful day today.\nGarfield: What a beautiful day. I think I'll stay in bed all day.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Garfield",
+    "author_info": "Comic-Kater von Jim Davis",
+    "source": "https://en.wikiquote.org/wiki/Garfield",
+    "category": "humor"
+  },
+  {
+    "id": 3057,
+    "text": "Calvin: Für ein Thunfischsandwich tun Tiger alles!\nHobbes: Wir sind in der Hinsicht ein bisschen blöd.",
+    "original": "Calvin: Tigers will do anything for a tuna fish sandwich!\nHobbes: We're kind of stupid that way.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Hobbes",
+    "author_info": "aus „Calvin und Hobbes“ von Bill Watterson",
+    "source": "https://en.wikiquote.org/wiki/Bill_Watterson",
+    "category": "humor"
+  },
+  {
+    "id": 3058,
+    "text": "Hobbes: Das Geheimnis eines guten Selbstwertgefühls ist also, die Erwartungen so weit herunterzuschrauben, dass sie schon erfüllt sind?\nCalvin: Genau. Wir sollten stolz auf unser Mittelmaß sein.",
+    "original": "Hobbes: So the secret to good self-esteem is to lower your expectations to the point where they're already met?\nCalvin: Right. We should take pride in our mediocrity.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Calvin",
+    "author_info": "aus „Calvin und Hobbes“ von Bill Watterson",
+    "source": "https://en.wikiquote.org/wiki/Bill_Watterson",
+    "category": "humor"
+  },
+  {
+    "id": 3059,
+    "text": "Mama: CALVIN!!! Was MACHST du mit dem Couchtisch?!?\nCalvin: Ist das so eine Fangfrage, oder was?",
+    "original": "Calvin's Mom: CALVIN!!! What are you DOING to the coffee table?!?\nCalvin: Is this some sort of trick question, or what?",
+    "lang": "en",
+    "translation": "own",
+    "author": "Calvin",
+    "author_info": "aus „Calvin und Hobbes“ von Bill Watterson",
+    "source": "https://en.wikiquote.org/wiki/Bill_Watterson",
+    "category": "humor"
   }
 ]

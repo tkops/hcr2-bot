@@ -1,5 +1,68 @@
 [
   {
+    "id": 12001,
+    "day": "12-01",
+    "year": 1990,
+    "text": "Beim Bau des Eurotunnels erfolgt der Durchbruch – erstmals seit der letzten Eiszeit kommt man trockenen Fußes vom Festland nach Großbritannien.",
+    "source": "https://de.wikipedia.org/wiki/1._Dezember"
+  },
+  {
+    "id": 12002,
+    "day": "12-01",
+    "year": 1903,
+    "text": "„The Great Train Robbery“, der erste Western der Filmgeschichte, wird in den USA uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/1._Dezember"
+  },
+  {
+    "id": 12003,
+    "day": "12-01",
+    "year": 1978,
+    "text": "In Österreich wird der 14 Kilometer lange Arlberg-Straßentunnel eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/1._Dezember"
+  },
+  {
+    "id": 12004,
+    "day": "12-02",
+    "year": 1993,
+    "text": "Das Space Shuttle Endeavour startet zur ersten Wartung des Hubble-Weltraumteleskops.",
+    "source": "https://de.wikipedia.org/wiki/2._Dezember"
+  },
+  {
+    "id": 12005,
+    "day": "12-02",
+    "year": 1931,
+    "text": "Der Film „Emil und die Detektive“ nach Erich Kästner wird in Berlin uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/2._Dezember"
+  },
+  {
+    "id": 12006,
+    "day": "12-02",
+    "year": 1980,
+    "text": "In Alaska entstehen auf einen Schlag sieben Nationalparks, darunter Glacier Bay, Katmai und Kenai Fjords.",
+    "source": "https://de.wikipedia.org/wiki/2._Dezember"
+  },
+  {
+    "id": 12007,
+    "day": "12-03",
+    "year": 1992,
+    "text": "Neil Papworth verschickt die weltweit erste SMS mit dem Text „Merry Christmas“.",
+    "source": "https://de.wikipedia.org/wiki/3._Dezember"
+  },
+  {
+    "id": 12008,
+    "day": "12-03",
+    "year": 1973,
+    "text": "Die Raumsonde Pioneer 10 erreicht den Jupiter und sendet Nahaufnahmen zur Erde.",
+    "source": "https://de.wikipedia.org/wiki/3._Dezember"
+  },
+  {
+    "id": 12009,
+    "day": "12-03",
+    "year": 1965,
+    "text": "Die Beatles veröffentlichen ihr Album „Rubber Soul“.",
+    "source": "https://de.wikipedia.org/wiki/3._Dezember"
+  },
+  {
     "id": 1,
     "day": "12-04",
     "year": 1926,
@@ -355,5 +418,215 @@
     "year": 1937,
     "text": "Walt Disneys „Schneewittchen und die sieben Zwerge“, der erste abendfüllende Zeichentrickfilm des Studios, hat Premiere.",
     "source": "https://de.wikipedia.org/wiki/21._Dezember"
+  },
+  {
+    "id": 12010,
+    "day": "12-22",
+    "year": 2015,
+    "text": "SpaceX gelingt erstmals die Landung einer Raketenstufe auf der Erde nach einer Orbitalmission.",
+    "source": "https://de.wikipedia.org/wiki/22._Dezember"
+  },
+  {
+    "id": 12011,
+    "day": "12-22",
+    "year": 1920,
+    "text": "In Deutschland beginnen regelmäßige Rundfunksendungen über den Sender Königs Wusterhausen.",
+    "source": "https://de.wikipedia.org/wiki/22._Dezember"
+  },
+  {
+    "id": 12012,
+    "day": "12-22",
+    "year": 2001,
+    "text": "In den USA wird die geklonte Katze CC geboren.",
+    "source": "https://de.wikipedia.org/wiki/22._Dezember"
+  },
+  {
+    "id": 12013,
+    "day": "12-23",
+    "year": 1986,
+    "text": "Richard Glenn Rutan und Jeana Yeager beenden mit dem Flugzeug Voyager den ersten Nonstop-Flug ohne Auftanken rund um die Welt.",
+    "source": "https://de.wikipedia.org/wiki/23._Dezember"
+  },
+  {
+    "id": 12014,
+    "day": "12-23",
+    "year": 1947,
+    "text": "In den Bell Laboratories wird der Transistor von Shockley, Bardeen und Brattain vorgeführt.",
+    "source": "https://de.wikipedia.org/wiki/23._Dezember"
+  },
+  {
+    "id": 12015,
+    "day": "12-23",
+    "year": 1958,
+    "text": "Der Tokyo Tower öffnet und löst mit 332,6 Metern den Eiffelturm als weltweit höchstes Bauwerk seiner Art ab.",
+    "source": "https://de.wikipedia.org/wiki/23._Dezember"
+  },
+  {
+    "id": 12016,
+    "day": "12-24",
+    "year": 1968,
+    "text": "Apollo 8 umkreist als erste bemannte Mission den Mond, William Anders fotografiert dabei den berühmten Erdaufgang.",
+    "source": "https://de.wikipedia.org/wiki/24._Dezember"
+  },
+  {
+    "id": 12017,
+    "day": "12-24",
+    "year": 1979,
+    "text": "In Kourou startet erfolgreich die erste europäische Trägerrakete Ariane.",
+    "source": "https://de.wikipedia.org/wiki/24._Dezember"
+  },
+  {
+    "id": 12018,
+    "day": "12-24",
+    "year": 1906,
+    "text": "Reginald Fessenden strahlt in Brant Rock, Massachusetts, die erste Rundfunksendung aus.",
+    "source": "https://de.wikipedia.org/wiki/24._Dezember"
+  },
+  {
+    "id": 12019,
+    "day": "12-25",
+    "year": 2021,
+    "text": "Das James-Webb-Weltraumteleskop startet mit einer Ariane-5-Rakete ins All.",
+    "source": "https://de.wikipedia.org/wiki/25._Dezember"
+  },
+  {
+    "id": 12020,
+    "day": "12-25",
+    "year": 1758,
+    "text": "Der von Edmond Halley vorhergesagte Halleysche Komet erscheint.",
+    "source": "https://de.wikipedia.org/wiki/25._Dezember"
+  },
+  {
+    "id": 12021,
+    "day": "12-25",
+    "year": 1943,
+    "text": "In Toledo (Ohio) hat Holiday on Ice Premiere, die erfolgreichste Eisshow aller Zeiten.",
+    "source": "https://de.wikipedia.org/wiki/25._Dezember"
+  },
+  {
+    "id": 12022,
+    "day": "12-26",
+    "year": 1978,
+    "text": "In Paris startet die erste Rallye Paris–Dakar.",
+    "source": "https://de.wikipedia.org/wiki/26._Dezember"
+  },
+  {
+    "id": 12023,
+    "day": "12-26",
+    "year": 2015,
+    "text": "LIGO misst mit GW151226 das zweite direkt nachgewiesene Gravitationswellen-Signal.",
+    "source": "https://de.wikipedia.org/wiki/26._Dezember"
+  },
+  {
+    "id": 12024,
+    "day": "12-26",
+    "year": 1935,
+    "text": "In den Blue Ridge Mountains in Virginia wird der Shenandoah-Nationalpark ausgewiesen.",
+    "source": "https://de.wikipedia.org/wiki/26._Dezember"
+  },
+  {
+    "id": 12025,
+    "day": "12-27",
+    "year": 1831,
+    "text": "Charles Darwin bricht an Bord der Beagle zu seiner fünfjährigen Forschungsreise auf.",
+    "source": "https://de.wikipedia.org/wiki/27._Dezember"
+  },
+  {
+    "id": 12026,
+    "day": "12-27",
+    "year": 1979,
+    "text": "Toni Innauer gewinnt in Cortina d’Ampezzo das erste Springen des Skisprung-Weltcups.",
+    "source": "https://de.wikipedia.org/wiki/27._Dezember"
+  },
+  {
+    "id": 12027,
+    "day": "12-27",
+    "year": 1904,
+    "text": "Das Bühnenstück „Peter Pan“ von James Matthew Barrie wird in London uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/27._Dezember"
+  },
+  {
+    "id": 12028,
+    "day": "12-28",
+    "year": 1895,
+    "text": "Die Brüder Lumière zeigen in Paris erstmals Filme vor zahlendem Publikum – die Geburtsstunde des Kinos.",
+    "source": "https://de.wikipedia.org/wiki/28._Dezember"
+  },
+  {
+    "id": 12029,
+    "day": "12-28",
+    "year": 1886,
+    "text": "Josephine Cochrane erhält das Patent auf die erste gebrauchsfähige Geschirrspülmaschine.",
+    "source": "https://de.wikipedia.org/wiki/28._Dezember"
+  },
+  {
+    "id": 12030,
+    "day": "12-28",
+    "year": 1612,
+    "text": "Galileo Galilei sieht als erster Astronom den Neptun im Teleskop, hält ihn aber für einen Fixstern.",
+    "source": "https://de.wikipedia.org/wiki/28._Dezember"
+  },
+  {
+    "id": 12031,
+    "day": "12-29",
+    "year": 1962,
+    "text": "Graham Hill gewinnt den Großen Preis von Südafrika und wird erstmals Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/29._Dezember"
+  },
+  {
+    "id": 12032,
+    "day": "12-29",
+    "year": 1862,
+    "text": "Im Bramall-Lane-Stadion in Sheffield, dem ältesten noch bespielten Fußballstadion der Welt, findet das erste Fußballspiel statt.",
+    "source": "https://de.wikipedia.org/wiki/29._Dezember"
+  },
+  {
+    "id": 12033,
+    "day": "12-29",
+    "year": 1959,
+    "text": "Richard Feynman deutet in seiner Rede „There’s Plenty of Room at the Bottom“ erstmals die Möglichkeiten der Nanotechnologie an.",
+    "source": "https://de.wikipedia.org/wiki/29._Dezember"
+  },
+  {
+    "id": 12034,
+    "day": "12-30",
+    "year": 1948,
+    "text": "Cole Porters Musical „Kiss Me, Kate“ feiert in New York seine Uraufführung.",
+    "source": "https://de.wikipedia.org/wiki/30._Dezember"
+  },
+  {
+    "id": 12035,
+    "day": "12-30",
+    "year": 1901,
+    "text": "Scott, Wilson und Shackleton stellen auf der Discovery-Expedition einen neuen Rekord in der größten Annäherung an den geographischen Südpol auf.",
+    "source": "https://de.wikipedia.org/wiki/30._Dezember"
+  },
+  {
+    "id": 12036,
+    "day": "12-30",
+    "year": 1816,
+    "text": "Mit der „Weser“ läuft das erste von einem deutschen Schiffbauer gebaute Dampfschiff vom Stapel.",
+    "source": "https://de.wikipedia.org/wiki/30._Dezember"
+  },
+  {
+    "id": 12037,
+    "day": "12-31",
+    "year": 2002,
+    "text": "In Shanghai geht der Transrapid in Betrieb, die erste kommerzielle Transrapid-Strecke.",
+    "source": "https://de.wikipedia.org/wiki/31._Dezember"
+  },
+  {
+    "id": 12038,
+    "day": "12-31",
+    "year": 1972,
+    "text": "Der NDR zeigt den Sketch „Dinner for One“ zum ersten Mal am Silvesterabend.",
+    "source": "https://de.wikipedia.org/wiki/31._Dezember"
+  },
+  {
+    "id": 12039,
+    "day": "12-31",
+    "year": 1879,
+    "text": "Thomas Alva Edison führt in Menlo Park erstmals seine elektrische Beleuchtung vor.",
+    "source": "https://de.wikipedia.org/wiki/31._Dezember"
   }
 ]

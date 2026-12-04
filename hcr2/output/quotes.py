@@ -5,6 +5,7 @@ stay English like the rest of the CLI.
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import date
 
@@ -28,11 +29,20 @@ def format_post(quote: Quote, day: date, event: HistoryEvent | None = None) -> s
     """The message as it goes to Discord: greeting, quote, author, original if translated,
     and the day's event underneath when there is one."""
     lines = [f"☀️ **{GREETINGS.get(day.weekday(), DEFAULT_GREETING)}**", ""]
-    quoted = quote.text.splitlines() or [quote.text]
-    quoted[0] = "„" + quoted[0]
-    quoted[-1] = quoted[-1] + "“"
-    lines += [f"> {line}" for line in quoted]
-    author = f"— **{quote.author}**" + (f", {quote.author_info}" if quote.author_info else "")
+    speakers = _dialog(quote.text)
+    author_info = quote.author_info
+    if speakers:
+        # A dialog has no single speaker to put in quotation marks: each line gets its
+        # name in bold, and "(Dialog mit …)" in the author line would only repeat it.
+        lines += [f"> **{name}:** {line}" for name, line in speakers]
+        if author_info:
+            author_info = re.sub(r"\s*\([^)]*\)\s*$", "", author_info) or None
+    else:
+        quoted = quote.text.splitlines() or [quote.text]
+        quoted[0] = "„" + quoted[0]
+        quoted[-1] = quoted[-1] + "“"
+        lines += [f"> {line}" for line in quoted]
+    author = f"— **{quote.author}**" + (f", {author_info}" if author_info else "")
     lines.append(f"> {author}")
     if quote.original:
         original = " ".join(quote.original.split())
@@ -41,6 +51,20 @@ def format_post(quote: Quote, day: date, event: HistoryEvent | None = None) -> s
     if event is not None:
         lines += ["", format_event(event, day)]
     return "\n".join(lines)
+
+
+_DIALOG_LINE = re.compile(r"^([^:\n]{1,40}):\s+(.+)$")
+
+
+def _dialog(text: str) -> list[tuple[str, str]] | None:
+    """Speaker/line pairs when every line is `Name: text`, else None (a plain quote)."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    if len(lines) < 2:
+        return None
+    matches = [_DIALOG_LINE.match(line) for line in lines]
+    if not all(matches):
+        return None
+    return [(match.group(1).strip(), match.group(2).strip()) for match in matches]
 
 
 def format_event(event: HistoryEvent, day: date) -> str:

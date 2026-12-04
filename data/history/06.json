@@ -1,0 +1,611 @@
+[
+  {
+    "id": 6001,
+    "day": "06-01",
+    "year": 1927,
+    "text": "Der Hindenburgdamm, der die Insel Sylt mit dem Festland verbindet, wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/1._Juni"
+  },
+  {
+    "id": 6002,
+    "day": "06-01",
+    "year": 2013,
+    "text": "Der FC Bayern München gewinnt als erste deutsche Fußballmannschaft das „Triple“ aus Meisterschaft, Pokal und Champions League.",
+    "source": "https://de.wikipedia.org/wiki/1._Juni"
+  },
+  {
+    "id": 6003,
+    "day": "06-01",
+    "year": 2000,
+    "text": "Der Unterwasserarchäologe Franck Goddio entdeckt im Mittelmeer vor der Küste Ägyptens die Reste der versunkenen Stadt Herakleion.",
+    "source": "https://de.wikipedia.org/wiki/1._Juni"
+  },
+  {
+    "id": 6004,
+    "day": "06-02",
+    "year": 1966,
+    "text": "Mit Surveyor 1 gelingt den Amerikanern die erste weiche Mondlandung.",
+    "source": "https://de.wikipedia.org/wiki/2._Juni"
+  },
+  {
+    "id": 6005,
+    "day": "06-02",
+    "year": 1991,
+    "text": "Die Deutsche Bundesbahn setzt erstmals fahrplanmäßig den Intercity-Express, den ICE 1, ein.",
+    "source": "https://de.wikipedia.org/wiki/2._Juni"
+  },
+  {
+    "id": 6006,
+    "day": "06-02",
+    "year": 2003,
+    "text": "Vom kasachischen Weltraumbahnhof Baikonur aus startet die Raumsonde Mars-Express.",
+    "source": "https://de.wikipedia.org/wiki/2._Juni"
+  },
+  {
+    "id": 6007,
+    "day": "06-03",
+    "year": 1965,
+    "text": "Im Rahmen der Mission Gemini 4 absolviert Edward White als erster amerikanischer Astronaut einen Außenbordeinsatz.",
+    "source": "https://de.wikipedia.org/wiki/3._Juni"
+  },
+  {
+    "id": 6008,
+    "day": "06-03",
+    "year": 1950,
+    "text": "Maurice Herzog und Louis Lachenal besteigen die Annapurna – zum ersten Mal erklimmen Bergsteiger einen Achttausender.",
+    "source": "https://de.wikipedia.org/wiki/3._Juni"
+  },
+  {
+    "id": 6009,
+    "day": "06-03",
+    "year": 1801,
+    "text": "Robert Fulton führt in Le Havre sein Nautilus genanntes U-Boot vor.",
+    "source": "https://de.wikipedia.org/wiki/3._Juni"
+  },
+  {
+    "id": 6010,
+    "day": "06-04",
+    "year": 1783,
+    "text": "In Annonay führen die Gebrüder Montgolfier ihren ersten unbemannten Heißluftballon öffentlich vor.",
+    "source": "https://de.wikipedia.org/wiki/4._Juni"
+  },
+  {
+    "id": 6011,
+    "day": "06-04",
+    "year": 1961,
+    "text": "Die ARD strahlt erstmals die Sportschau aus.",
+    "source": "https://de.wikipedia.org/wiki/4._Juni"
+  },
+  {
+    "id": 6012,
+    "day": "06-04",
+    "year": 1917,
+    "text": "Der erste Pulitzer-Preis wird verliehen.",
+    "source": "https://de.wikipedia.org/wiki/4._Juni"
+  },
+  {
+    "id": 6013,
+    "day": "06-05",
+    "year": 1924,
+    "text": "Ernst Fredrik Werner Alexanderson schickt das erste Fax über den Atlantik.",
+    "source": "https://de.wikipedia.org/wiki/5._Juni"
+  },
+  {
+    "id": 6014,
+    "day": "06-05",
+    "year": 2005,
+    "text": "In Vietnam wird der 6,3 km lange Hai-Van-Tunnel, damals der längste Tunnel Südostasiens, eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/5._Juni"
+  },
+  {
+    "id": 6015,
+    "day": "06-06",
+    "year": 1984,
+    "text": "Alexei Paschitnow stellt die erste spielbare Version von Tetris fertig.",
+    "source": "https://de.wikipedia.org/wiki/6._Juni"
+  },
+  {
+    "id": 6016,
+    "day": "06-06",
+    "year": 1933,
+    "text": "In Camden (New Jersey) eröffnet das erste Autokino; das Camden Drive-In Theatre hat Platz für 335 Kraftfahrzeuge.",
+    "source": "https://de.wikipedia.org/wiki/6._Juni"
+  },
+  {
+    "id": 6017,
+    "day": "06-06",
+    "year": 2012,
+    "text": "Mit der Landung des Solarflugzeugs Solar Impulse in Marokko gelingt der erste Interkontinentalflug in der Geschichte des Solar-Flugzeugbaus.",
+    "source": "https://de.wikipedia.org/wiki/6._Juni"
+  },
+  {
+    "id": 6018,
+    "day": "06-07",
+    "year": 1913,
+    "text": "Der Denali in Alaska, mit 6194 m der höchste Berg Nordamerikas, wird durch Hudson Stuck erstmals bestiegen.",
+    "source": "https://de.wikipedia.org/wiki/7._Juni"
+  },
+  {
+    "id": 6019,
+    "day": "06-07",
+    "year": 1911,
+    "text": "Deutschen Funkern in Togoland glückt eine drahtlose Verbindung mit der Großfunkstelle Nauen bei Berlin über 5000 Kilometer.",
+    "source": "https://de.wikipedia.org/wiki/7._Juni"
+  },
+  {
+    "id": 6020,
+    "day": "06-07",
+    "year": 2008,
+    "text": "Die Fußball-Europameisterschaft 2008 in Österreich und der Schweiz beginnt.",
+    "source": "https://de.wikipedia.org/wiki/7._Juni"
+  },
+  {
+    "id": 6021,
+    "day": "06-08",
+    "year": 1948,
+    "text": "Der Porsche 356 Nr. 1 Roadster, das erste Fahrzeug, das den Namen Porsche trägt, erhält seine Einzelgenehmigung und startet zu seiner Jungfernfahrt.",
+    "source": "https://de.wikipedia.org/wiki/8._Juni"
+  },
+  {
+    "id": 6022,
+    "day": "06-08",
+    "year": 1912,
+    "text": "Marc Wright bewältigt als erster Stabhochspringer die Höhe von vier Metern; seine 4,02 m gelten als erster offizieller Weltrekord in dieser Disziplin.",
+    "source": "https://de.wikipedia.org/wiki/8._Juni"
+  },
+  {
+    "id": 6023,
+    "day": "06-08",
+    "year": 2006,
+    "text": "Raphaëla le Gouvello erreicht die Insel Réunion nach der ersten Überquerung des Indischen Ozeans auf einem Surfbrett.",
+    "source": "https://de.wikipedia.org/wiki/8._Juni"
+  },
+  {
+    "id": 6024,
+    "day": "06-09",
+    "year": 1934,
+    "text": "Donald Duck hat seinen ersten Auftritt in dem Zeichentrickfilm Die kluge kleine Henne.",
+    "source": "https://de.wikipedia.org/wiki/9._Juni"
+  },
+  {
+    "id": 6026,
+    "day": "06-09",
+    "year": 2006,
+    "text": "Mit einem 4:2 zwischen Deutschland und Costa Rica, dem torreichsten Eröffnungsspiel der WM-Geschichte, beginnt in München die Fußball-Weltmeisterschaft 2006.",
+    "source": "https://de.wikipedia.org/wiki/9._Juni"
+  },
+  {
+    "id": 6027,
+    "day": "06-10",
+    "year": 1930,
+    "text": "In Oberstdorf wird die Nebelhornbahn als weltweit längste Personenseilschwebebahn eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/10._Juni"
+  },
+  {
+    "id": 6028,
+    "day": "06-10",
+    "year": 2003,
+    "text": "Die US-Raumsonde Mars Exploration Rover A startet zum Mars; nach dem Start wird sie in Spirit umbenannt.",
+    "source": "https://de.wikipedia.org/wiki/10._Juni"
+  },
+  {
+    "id": 6029,
+    "day": "06-10",
+    "year": 2007,
+    "text": "Der spanische Tennisspieler Rafael Nadal gewinnt zum dritten Mal in Folge die French Open.",
+    "source": "https://de.wikipedia.org/wiki/10._Juni"
+  },
+  {
+    "id": 6030,
+    "day": "06-11",
+    "year": 1982,
+    "text": "In den Vereinigten Staaten kommt Steven Spielbergs Film E.T. – Der Außerirdische in die Filmtheater.",
+    "source": "https://de.wikipedia.org/wiki/11._Juni"
+  },
+  {
+    "id": 6031,
+    "day": "06-11",
+    "year": 1993,
+    "text": "In den USA startet Steven Spielbergs Kinofilm Jurassic Park.",
+    "source": "https://de.wikipedia.org/wiki/11._Juni"
+  },
+  {
+    "id": 6032,
+    "day": "06-11",
+    "year": 1928,
+    "text": "Fritz Stamer führt mit einem raketengetriebenen Segelflugzeug vom Typ Lippisch-Ente den ersten bemannten Raketenflug durch.",
+    "source": "https://de.wikipedia.org/wiki/11._Juni"
+  },
+  {
+    "id": 6033,
+    "day": "06-12",
+    "year": 1817,
+    "text": "Karl von Drais unternimmt in Mannheim die erste öffentliche Fahrt mit der von ihm erfundenen Draisine, dem Vorläufer des Fahrrads.",
+    "source": "https://de.wikipedia.org/wiki/12._Juni"
+  },
+  {
+    "id": 6034,
+    "day": "06-12",
+    "year": 1932,
+    "text": "Der FC Bayern München wird zum ersten Mal Deutscher Fußballmeister.",
+    "source": "https://de.wikipedia.org/wiki/12._Juni"
+  },
+  {
+    "id": 6035,
+    "day": "06-12",
+    "year": 1962,
+    "text": "Venezuela gründet an der Grenze zu Brasilien und Guyana den Nationalpark Canaima, den Tafelberge aus Sandstein prägen.",
+    "source": "https://de.wikipedia.org/wiki/12._Juni"
+  },
+  {
+    "id": 6036,
+    "day": "06-13",
+    "year": 1983,
+    "text": "Motorola stellt mit dem DynaTAC 8000X das weltweit erste kommerzielle Mobiltelefon vor.",
+    "source": "https://de.wikipedia.org/wiki/13._Juni"
+  },
+  {
+    "id": 6037,
+    "day": "06-13",
+    "year": 1956,
+    "text": "Real Madrid gewinnt durch ein 4:3 im Finale gegen Stade Reims in Paris den ersten Europapokal der Landesmeister.",
+    "source": "https://de.wikipedia.org/wiki/13._Juni"
+  },
+  {
+    "id": 6038,
+    "day": "06-13",
+    "year": 2019,
+    "text": "Die Toronto Raptors gewinnen als erstes kanadisches Franchiseteam den NBA-Titel.",
+    "source": "https://de.wikipedia.org/wiki/13._Juni"
+  },
+  {
+    "id": 6039,
+    "day": "06-14",
+    "year": 2013,
+    "text": "Der Airbus A350 absolviert erfolgreich seinen Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/14._Juni"
+  },
+  {
+    "id": 6040,
+    "day": "06-14",
+    "year": 1998,
+    "text": "Die Storebæltsbroen zwischen den dänischen Inseln Seeland und Fünen, Europas längste Hängebrücke, wird für den Verkehr freigegeben.",
+    "source": "https://de.wikipedia.org/wiki/14._Juni"
+  },
+  {
+    "id": 6041,
+    "day": "06-14",
+    "year": 1998,
+    "text": "Die Chicago Bulls gewinnen mit Michael Jordan ihre sechste NBA-Meisterschaft in acht Jahren.",
+    "source": "https://de.wikipedia.org/wiki/14._Juni"
+  },
+  {
+    "id": 6042,
+    "day": "06-15",
+    "year": 1919,
+    "text": "John Alcock und Arthur Whitten Brown beenden den ersten Nonstop-Transatlantik-Flug.",
+    "source": "https://de.wikipedia.org/wiki/15._Juni"
+  },
+  {
+    "id": 6043,
+    "day": "06-15",
+    "year": 2012,
+    "text": "Nik Wallenda überquert als erster Mensch die Niagarafälle an den Horseshoe Falls auf einem Drahtseil.",
+    "source": "https://de.wikipedia.org/wiki/15._Juni"
+  },
+  {
+    "id": 6044,
+    "day": "06-15",
+    "year": 1916,
+    "text": "William Boeing führt den Erstflug mit seiner ersten eigenen Konstruktion, der B & W Seaplane, durch.",
+    "source": "https://de.wikipedia.org/wiki/15._Juni"
+  },
+  {
+    "id": 6045,
+    "day": "06-16",
+    "year": 1963,
+    "text": "Walentina Tereschkowa startet mit dem Raumschiff Wostok 6 als erste Frau ins Weltall.",
+    "source": "https://de.wikipedia.org/wiki/16._Juni"
+  },
+  {
+    "id": 6046,
+    "day": "06-16",
+    "year": 1935,
+    "text": "Der französische Luxusdampfer Normandie erreicht nach vier Tagen und drei Stunden New York und erringt damit das Blaue Band.",
+    "source": "https://de.wikipedia.org/wiki/16._Juni"
+  },
+  {
+    "id": 6047,
+    "day": "06-16",
+    "year": 1960,
+    "text": "In den US-amerikanischen Kinos wird der Film Psycho von Alfred Hitchcock erstmals gezeigt.",
+    "source": "https://de.wikipedia.org/wiki/16._Juni"
+  },
+  {
+    "id": 6048,
+    "day": "06-17",
+    "year": 1970,
+    "text": "Land Rover stellt mit dem Range Rover erstmals einen Geländewagen mit permanentem Allradantrieb vor.",
+    "source": "https://de.wikipedia.org/wiki/17._Juni"
+  },
+  {
+    "id": 6049,
+    "day": "06-17",
+    "year": 1885,
+    "text": "Die Freiheitsstatue, ein Geschenk Frankreichs an die USA, kommt im Hafen von New York an.",
+    "source": "https://de.wikipedia.org/wiki/17._Juni"
+  },
+  {
+    "id": 6050,
+    "day": "06-17",
+    "year": 1999,
+    "text": "Der Science-Fiction-Film Matrix startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/17._Juni"
+  },
+  {
+    "id": 6051,
+    "day": "06-18",
+    "year": 1927,
+    "text": "Der Nürburgring wird im Rahmen des Eifelrennens mit einem Motorradrennen eingeweiht.",
+    "source": "https://de.wikipedia.org/wiki/18._Juni"
+  },
+  {
+    "id": 6052,
+    "day": "06-18",
+    "year": 1983,
+    "text": "Sally Ride startet mit dem Space Shuttle Challenger zur Mission STS-7 und wird damit die erste US-Astronautin.",
+    "source": "https://de.wikipedia.org/wiki/18._Juni"
+  },
+  {
+    "id": 6053,
+    "day": "06-18",
+    "year": 1972,
+    "text": "Die deutsche Fußballnationalmannschaft gewinnt mit einem 3:0 gegen die Sowjetunion ihren ersten EM-Titel.",
+    "source": "https://de.wikipedia.org/wiki/18._Juni"
+  },
+  {
+    "id": 6054,
+    "day": "06-19",
+    "year": 1999,
+    "text": "Das Computerspiel Counter-Strike wird veröffentlicht, eines der meistgespielten Online-Actionspiele und das meistgespielte Spiel im E-Sport.",
+    "source": "https://de.wikipedia.org/wiki/19._Juni"
+  },
+  {
+    "id": 6055,
+    "day": "06-19",
+    "year": 1978,
+    "text": "Der erste Garfield-Comic-Strip wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/19._Juni"
+  },
+  {
+    "id": 6057,
+    "day": "06-20",
+    "year": 1939,
+    "text": "Die Heinkel He 176 absolviert als erstes funktionsfähiges Raketenflugzeug ihren Jungfernflug.",
+    "source": "https://de.wikipedia.org/wiki/20._Juni"
+  },
+  {
+    "id": 6058,
+    "day": "06-20",
+    "year": 1982,
+    "text": "Der Belgier Jacky Ickx gewinnt zum sechsten Mal das 24-Stunden-Rennen von Le Mans.",
+    "source": "https://de.wikipedia.org/wiki/20._Juni"
+  },
+  {
+    "id": 6059,
+    "day": "06-20",
+    "year": 2009,
+    "text": "In Athen wird das neue Akropolismuseum eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/20._Juni"
+  },
+  {
+    "id": 6060,
+    "day": "06-21",
+    "year": 2004,
+    "text": "Mit SpaceShipOne wird erstmals ein privater Weltraumflug durchgeführt; der erste private Astronaut ist Michael Melvill.",
+    "source": "https://de.wikipedia.org/wiki/21._Juni"
+  },
+  {
+    "id": 6061,
+    "day": "06-21",
+    "year": 1960,
+    "text": "Armin Hary läuft in Zürich als erster Sprinter die 100 Meter in einer offiziell anerkannten Zeit von 10,0 Sekunden.",
+    "source": "https://de.wikipedia.org/wiki/21._Juni"
+  },
+  {
+    "id": 6062,
+    "day": "06-21",
+    "year": 1931,
+    "text": "Der Schienenzeppelin von Franz Kruckenberg fährt mit 230,2 km/h Weltrekord.",
+    "source": "https://de.wikipedia.org/wiki/21._Juni"
+  },
+  {
+    "id": 6063,
+    "day": "06-22",
+    "year": 1978,
+    "text": "Der Astronom James W. Christy entdeckt Charon, den größten Mond des Pluto.",
+    "source": "https://de.wikipedia.org/wiki/22._Juni"
+  },
+  {
+    "id": 6064,
+    "day": "06-22",
+    "year": 1996,
+    "text": "In Nordamerika wird der Ego-Shooter Quake veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/22._Juni"
+  },
+  {
+    "id": 6065,
+    "day": "06-22",
+    "year": 1980,
+    "text": "Im Finale der Fußball-Europameisterschaft besiegt Deutschland durch zwei Tore von Horst Hrubesch Belgien mit 2:1.",
+    "source": "https://de.wikipedia.org/wiki/22._Juni"
+  },
+  {
+    "id": 6066,
+    "day": "06-23",
+    "year": 1905,
+    "text": "Das dritte Motorflugzeug Wright Flyer III der Brüder Wright startet mit Orville Wright am Steuer zum Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/23._Juni"
+  },
+  {
+    "id": 6067,
+    "day": "06-23",
+    "year": 1894,
+    "text": "Auf Initiative von Pierre de Coubertin wird in Paris das Internationale Olympische Komitee gegründet.",
+    "source": "https://de.wikipedia.org/wiki/23._Juni"
+  },
+  {
+    "id": 6068,
+    "day": "06-23",
+    "year": 1887,
+    "text": "In Kanada entsteht mit dem „Rocky Mountains Park Act“ die gesetzliche Grundlage für den Banff-Nationalpark.",
+    "source": "https://de.wikipedia.org/wiki/23._Juni"
+  },
+  {
+    "id": 6069,
+    "day": "06-24",
+    "year": 2010,
+    "text": "Nach 11 Stunden und 5 Minuten endet das längste Tennismatch der Geschichte mit dem Sieg von John Isner über Nicolas Mahut (70:68 im letzten Satz).",
+    "source": "https://de.wikipedia.org/wiki/24._Juni"
+  },
+  {
+    "id": 6070,
+    "day": "06-24",
+    "year": 1990,
+    "text": "Martina Navratilova gewinnt ihren neunten Wimbledon-Titel und wird damit alleinige Rekordhalterin des Turniers.",
+    "source": "https://de.wikipedia.org/wiki/24._Juni"
+  },
+  {
+    "id": 6071,
+    "day": "06-24",
+    "year": 1982,
+    "text": "Mit Jean-Loup Chrétien startet an Bord von Sojus T-6 der erste Franzose in den Weltraum.",
+    "source": "https://de.wikipedia.org/wiki/24._Juni"
+  },
+  {
+    "id": 6072,
+    "day": "06-25",
+    "year": 1919,
+    "text": "Die Junkers F 13 absolviert als erstes Ganzmetallflugzeug der zivilen Luftfahrt ihren Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/25._Juni"
+  },
+  {
+    "id": 6073,
+    "day": "06-25",
+    "year": 1967,
+    "text": "Die BBC-Sendung Our World wird als erste Fernsehsendung weltweit über Satellit ausgestrahlt, mit dem Beatles-Song All You Need Is Love.",
+    "source": "https://de.wikipedia.org/wiki/25._Juni"
+  },
+  {
+    "id": 6074,
+    "day": "06-25",
+    "year": 2022,
+    "text": "In Bangladesch wird die 6,15 Kilometer lange Padma-Brücke als längste Brücke Südasiens eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/25._Juni"
+  },
+  {
+    "id": 6075,
+    "day": "06-26",
+    "year": 1997,
+    "text": "Das erste Harry-Potter-Buch, Harry Potter und der Stein der Weisen, erscheint in Großbritannien mit einer Startauflage von 500 Exemplaren.",
+    "source": "https://de.wikipedia.org/wiki/26._Juni"
+  },
+  {
+    "id": 6076,
+    "day": "06-26",
+    "year": 1976,
+    "text": "In Toronto wird der CN Tower eröffnet, bis 2007 das höchste freistehende Bauwerk der Welt.",
+    "source": "https://de.wikipedia.org/wiki/26._Juni"
+  },
+  {
+    "id": 6077,
+    "day": "06-26",
+    "year": 1906,
+    "text": "Im französischen Le Mans starten 32 Wagen zum ersten Grand-Prix-Rennen der Welt.",
+    "source": "https://de.wikipedia.org/wiki/26._Juni"
+  },
+  {
+    "id": 6078,
+    "day": "06-27",
+    "year": 1967,
+    "text": "In Enfield Town bei London nimmt die Barclays Bank den ersten Geldautomaten der Welt in Betrieb.",
+    "source": "https://de.wikipedia.org/wiki/27._Juni"
+  },
+  {
+    "id": 6079,
+    "day": "06-27",
+    "year": 1898,
+    "text": "Joshua Slocum vollendet als erster Einhandsegler eine Weltumrundung und trifft mit seinem Boot Spray in Newport (Rhode Island) ein.",
+    "source": "https://de.wikipedia.org/wiki/27._Juni"
+  },
+  {
+    "id": 6080,
+    "day": "06-27",
+    "year": 1970,
+    "text": "Das erste 24-Stunden-Rennen auf dem Nürburgring wird gestartet; es gewinnen Hans-Joachim Stuck und Clemens Schickentanz auf einem BMW 2002 ti.",
+    "source": "https://de.wikipedia.org/wiki/27._Juni"
+  },
+  {
+    "id": 6081,
+    "day": "06-28",
+    "year": 1903,
+    "text": "In München wird auf Initiative Oskar von Millers der Verein gegründet, der die Errichtung des Deutschen Museums einleitet.",
+    "source": "https://de.wikipedia.org/wiki/28._Juni"
+  },
+  {
+    "id": 6082,
+    "day": "06-28",
+    "year": 1945,
+    "text": "Das Sportflugzeug Cessna 140 absolviert in den Vereinigten Staaten seinen Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/28._Juni"
+  },
+  {
+    "id": 6083,
+    "day": "06-28",
+    "year": 2001,
+    "text": "Auf der isländischen Halbinsel Snæfellsnes wird der Snæfellsjökull-Nationalpark ausgewiesen.",
+    "source": "https://de.wikipedia.org/wiki/28._Juni"
+  },
+  {
+    "id": 6084,
+    "day": "06-29",
+    "year": 1995,
+    "text": "Das Spaceshuttle Atlantis dockt erstmals an die russische Raumstation Mir an.",
+    "source": "https://de.wikipedia.org/wiki/29._Juni"
+  },
+  {
+    "id": 6085,
+    "day": "06-29",
+    "year": 1958,
+    "text": "Brasilien wird durch ein 5:2 über Schweden erstmals Fußballweltmeister; der 17-jährige Pelé erzielt dabei zwei Tore.",
+    "source": "https://de.wikipedia.org/wiki/29._Juni"
+  },
+  {
+    "id": 6086,
+    "day": "06-29",
+    "year": 2017,
+    "text": "Das große Eszett (ẞ) wird Bestandteil der amtlichen deutschen Rechtschreibung.",
+    "source": "https://de.wikipedia.org/wiki/29._Juni"
+  },
+  {
+    "id": 6087,
+    "day": "06-30",
+    "year": 1996,
+    "text": "Im Endspiel der Fußball-Europameisterschaft in England gewinnt Deutschland gegen Tschechien durch ein Golden Goal von Oliver Bierhoff.",
+    "source": "https://de.wikipedia.org/wiki/30._Juni"
+  },
+  {
+    "id": 6088,
+    "day": "06-30",
+    "year": 1827,
+    "text": "Zarafa, die erste Giraffe der neueren Zeit in Europa, erreicht Paris.",
+    "source": "https://de.wikipedia.org/wiki/30._Juni"
+  },
+  {
+    "id": 6089,
+    "day": "06-30",
+    "year": 1972,
+    "text": "Erstmals wird eine Schaltsekunde ans Tagesende angefügt.",
+    "source": "https://de.wikipedia.org/wiki/30._Juni"
+  }
+]
