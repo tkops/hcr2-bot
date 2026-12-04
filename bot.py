@@ -55,6 +55,7 @@ TOKEN = CONFIG[mode]["TOKEN"]
 CHANNEL_IDS = CONFIG[mode]["CHANNEL_IDS"]               # User-Channel(s)
 LEADER_ROLE_IDS = CONFIG[mode].get("LEADER_ROLE_IDS", [])
 BIRTHDAY_CHANNEL_ID = CONFIG[mode].get("BIRTHDAY_CHANNEL_ID")
+TEAMCHAT_CHANNEL_ID = CONFIG[mode].get("TEAMCHAT_CHANNEL_ID")  # Spruch des Tages, nur Schreibkanal
 ADMIN_CHANNEL_IDS = CONFIG[mode].get("ADMIN_CHANNEL_IDS", [])  # Admin-Channel(s), separat
 
 def validate_config():
@@ -651,13 +652,66 @@ SCHEDULE_TIME = time(hour=6, minute=30, tzinfo=SCHEDULE_TZ)
 async def birthday_job():
     await post_birthdays_now()
 
+# ===================== Spruch des Tages =====================================
+
+QUOTE_TIME = time(hour=7, minute=0, tzinfo=SCHEDULE_TZ)
+
+
+async def post_quote_now():
+    """Spruch des Tages in den Teamchat.
+
+    Die Sammlung kommt per Deploy als data/quotes/*.json, deshalb zuerst `quote sync`;
+    schlägt das fehl, wird trotzdem aus dem gepostet, was schon in der DB steht.
+    `quote today --for-post` ist leer, wenn der Spruch heute schon raus ist - ein
+    Neustart am selben Tag postet also nicht doppelt. `quote posted` erst nach dem
+    Senden, damit ein fehlgeschlagener Post nicht als erledigt gilt.
+    """
+    if not TEAMCHAT_CHANNEL_ID:
+        print("⚠️ TEAMCHAT_CHANNEL_ID not configured; skipping quote of the day.")
+        return
+    channel = client.get_channel(TEAMCHAT_CHANNEL_ID)
+    if channel is None:
+        print(f"⚠️ Could not resolve channel id {TEAMCHAT_CHANNEL_ID}")
+        return
+
+    synced = await run_hcr2(["quote", "sync"])
+    if synced is None or not synced.ok:
+        print(f"⚠️ quote sync failed, posting from the database as it is:\n{synced or ''}")
+
+    out = await run_hcr2(["quote", "today", "--for-post"])
+    if out is None or not out.ok:
+        print(f"⚠️ No quote of the day:\n{out or ''}")
+        return
+    text = out.strip()
+    if not text:
+        print("ℹ️ Quote of the day already posted.")
+        return
+
+    await channel.send(text, allowed_mentions=discord.AllowedMentions.none())
+    await run_hcr2(["quote", "posted"])
+
+    reminder = await run_hcr2(["quote", "reminder"])
+    if reminder and reminder.strip() and ADMIN_CHANNEL_IDS:
+        admin = client.get_channel(ADMIN_CHANNEL_IDS[0])
+        if admin is not None:
+            await admin.send(reminder.strip())
+
+
+@tasks.loop(time=QUOTE_TIME)
+async def quote_job():
+    await post_quote_now()
+
+
 @client.event
 async def on_ready():
     if not birthday_job.is_running():
         birthday_job.start()
+    if not quote_job.is_running():
+        quote_job.start()
     hh = str(SCHEDULE_TIME.hour).zfill(2)
     mm = str(SCHEDULE_TIME.minute).zfill(2)
-    print(f"✅ Logged in as {client.user} — birthday job scheduled for {hh}:{mm} Europe/Berlin.")
+    print(f"✅ Logged in as {client.user} — birthday job scheduled for {hh}:{mm} Europe/Berlin, "
+          f"quote of the day for {QUOTE_TIME.hour:02d}:{QUOTE_TIME.minute:02d}.")
 
 # ===================== MESSAGE HANDLING =====================================
 

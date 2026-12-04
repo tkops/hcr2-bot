@@ -1,0 +1,618 @@
+[
+  {
+    "id": 9001,
+    "day": "09-01",
+    "year": 1979,
+    "text": "Pioneer 11 fliegt als erste Raumsonde am Saturn vorbei und entdeckt dabei einen neuen Saturnmond.",
+    "source": "https://de.wikipedia.org/wiki/1._September"
+  },
+  {
+    "id": 9002,
+    "day": "09-01",
+    "year": 1902,
+    "text": "Im Pariser Olympia läuft der erste Science-Fiction-Film: Die Reise zum Mond von Georges Méliès wird ein großer Erfolg.",
+    "source": "https://de.wikipedia.org/wiki/1._September"
+  },
+  {
+    "id": 9003,
+    "day": "09-02",
+    "year": 1998,
+    "text": "Die Boeing 717 absolviert ihren Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/2._September"
+  },
+  {
+    "id": 9004,
+    "day": "09-02",
+    "year": 2006,
+    "text": "Eine Lokomotive vom Typ Siemens ES64U4 stellt auf der Schnellfahrstrecke Nürnberg–Ingolstadt mit 357 km/h einen neuen Geschwindigkeits-Weltrekord für konventionelle Elektrolokomotiven auf.",
+    "source": "https://de.wikipedia.org/wiki/2._September"
+  },
+  {
+    "id": 9005,
+    "day": "09-02",
+    "year": 1995,
+    "text": "Die von Ieoh Ming Pei entworfene Rock and Roll Hall of Fame öffnet in Cleveland ihre Pforten.",
+    "source": "https://de.wikipedia.org/wiki/2._September"
+  },
+  {
+    "id": 9006,
+    "day": "09-03",
+    "year": 1950,
+    "text": "Mit seinem Sieg beim Großen Preis von Italien in Monza wird Giuseppe Farina der erste Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/3._September"
+  },
+  {
+    "id": 9007,
+    "day": "09-03",
+    "year": 1976,
+    "text": "Die Raumsonde Viking 2 landet erfolgreich in der Ebene Utopia Planitia auf dem Mars.",
+    "source": "https://de.wikipedia.org/wiki/3._September"
+  },
+  {
+    "id": 9008,
+    "day": "09-03",
+    "year": 1999,
+    "text": "Die Quizsendung Wer wird Millionär? mit Günther Jauch als Moderator startet auf RTL.",
+    "source": "https://de.wikipedia.org/wiki/3._September"
+  },
+  {
+    "id": 9009,
+    "day": "09-04",
+    "year": 1813,
+    "text": "In der Kladde einer Altenburger Spielrunde taucht zum ersten Mal der Begriff „Scat“ auf – das gilt als Geburtsdatum des Skatspiels.",
+    "source": "https://de.wikipedia.org/wiki/4._September"
+  },
+  {
+    "id": 9010,
+    "day": "09-04",
+    "year": 1972,
+    "text": "Mark Spitz gewinnt bei den Olympischen Spielen in München seine siebte Goldmedaille und ist damit der erste Olympionike mit sieben Siegen.",
+    "source": "https://de.wikipedia.org/wiki/4._September"
+  },
+  {
+    "id": 9011,
+    "day": "09-04",
+    "year": 1882,
+    "text": "Thomas Alva Edison eröffnet in der New Yorker Pearl Street das erste Zentralkraftwerk für Elektrizität der USA.",
+    "source": "https://de.wikipedia.org/wiki/4._September"
+  },
+  {
+    "id": 9012,
+    "day": "09-05",
+    "year": 1977,
+    "text": "Die Raumsonde Voyager 1 startet von Cape Canaveral – sie wird als erstes von Menschen erzeugtes Objekt in den interstellaren Raum gelangen.",
+    "source": "https://de.wikipedia.org/wiki/5._September"
+  },
+  {
+    "id": 9013,
+    "day": "09-05",
+    "year": 1980,
+    "text": "Der Gotthard-Strassentunnel wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/5._September"
+  },
+  {
+    "id": 9014,
+    "day": "09-05",
+    "year": 1976,
+    "text": "Auf dem britischen Fernsehsender ITV läuft die erste Folge der Muppet Show.",
+    "source": "https://de.wikipedia.org/wiki/5._September"
+  },
+  {
+    "id": 9015,
+    "day": "09-06",
+    "year": 1891,
+    "text": "Das rund 1200 km lange Radrennen Paris–Brest–Paris startet mit 206 Teilnehmern; der Sieger trifft drei Tage später am Ziel ein.",
+    "source": "https://de.wikipedia.org/wiki/6._September"
+  },
+  {
+    "id": 9016,
+    "day": "09-06",
+    "year": 1997,
+    "text": "Die kleinen Uranus-Monde Caliban und Sycorax werden mit dem 5-m-Spiegelteleskop des Hale-Observatoriums entdeckt.",
+    "source": "https://de.wikipedia.org/wiki/6._September"
+  },
+  {
+    "id": 9017,
+    "day": "09-06",
+    "year": 1978,
+    "text": "Der Mesa-Verde-Nationalpark im Südwesten Colorados wird zum Weltnaturerbe erklärt.",
+    "source": "https://de.wikipedia.org/wiki/6._September"
+  },
+  {
+    "id": 9018,
+    "day": "09-07",
+    "year": 1911,
+    "text": "In Hamburg wird der Elbtunnel eröffnet, der erste Flusstunnel auf dem europäischen Kontinent.",
+    "source": "https://de.wikipedia.org/wiki/7._September"
+  },
+  {
+    "id": 9019,
+    "day": "09-07",
+    "year": 2004,
+    "text": "Wikimedia Commons startet, ein Aufbewahrungsort für freie Bilder, Musik, Videos und gesprochene Texte.",
+    "source": "https://de.wikipedia.org/wiki/7._September"
+  },
+  {
+    "id": 9020,
+    "day": "09-07",
+    "year": 1888,
+    "text": "Das Baby Edith Eleanor McLean wird als erstes Kind in den Vereinigten Staaten in einen Brutkasten gelegt.",
+    "source": "https://de.wikipedia.org/wiki/7._September"
+  },
+  {
+    "id": 9021,
+    "day": "09-08",
+    "year": 1966,
+    "text": "Die erste Folge der Fernsehserie Star Trek wird in den USA ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/8._September"
+  },
+  {
+    "id": 9022,
+    "day": "09-08",
+    "year": 1961,
+    "text": "Unter dem Titel Unternehmen Stardust erscheint Heft 1 der Science-Fiction-Serie Perry Rhodan.",
+    "source": "https://de.wikipedia.org/wiki/8._September"
+  },
+  {
+    "id": 9023,
+    "day": "09-08",
+    "year": 2016,
+    "text": "Die NASA-Raumsonde Osiris-Rex startet zur Erforschung des Asteroiden Bennu.",
+    "source": "https://de.wikipedia.org/wiki/8._September"
+  },
+  {
+    "id": 9024,
+    "day": "09-09",
+    "year": 1976,
+    "text": "Das ZDF beginnt mit der Ausstrahlung der Zeichentrickserie Die Biene Maja.",
+    "source": "https://de.wikipedia.org/wiki/9._September"
+  },
+  {
+    "id": 9025,
+    "day": "09-09",
+    "year": 2009,
+    "text": "Mit Hajime Isayamas Attack on Titan startet eine der einflussreichsten Mangareihen.",
+    "source": "https://de.wikipedia.org/wiki/9._September"
+  },
+  {
+    "id": 9026,
+    "day": "09-09",
+    "year": 1993,
+    "text": "In Trier wird beim Bau einer Tiefgarage ein Schatz mit 2558 römischen Goldmünzen gefunden.",
+    "source": "https://de.wikipedia.org/wiki/9._September"
+  },
+  {
+    "id": 9027,
+    "day": "09-10",
+    "year": 2008,
+    "text": "Am CERN bei Genf geht der Large Hadron Collider in Betrieb, der größte Teilchenbeschleuniger der Welt.",
+    "source": "https://de.wikipedia.org/wiki/10._September"
+  },
+  {
+    "id": 9028,
+    "day": "09-10",
+    "year": 1990,
+    "text": "Die erste Episode der Serie Der Prinz von Bel-Air mit Will Smith wird in den USA ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/10._September"
+  },
+  {
+    "id": 9029,
+    "day": "09-10",
+    "year": 2023,
+    "text": "Deutschland gewinnt die Basketball-Weltmeisterschaft gegen Serbien.",
+    "source": "https://de.wikipedia.org/wiki/10._September"
+  },
+  {
+    "id": 9030,
+    "day": "09-11",
+    "year": 1912,
+    "text": "In Berlin wird die Diesel-Klose-Sulzer-Thermolokomotive fertiggestellt, die weltweit erste Diesellokomotive.",
+    "source": "https://de.wikipedia.org/wiki/11._September"
+  },
+  {
+    "id": 9031,
+    "day": "09-11",
+    "year": 1962,
+    "text": "The Beatles nehmen ihre erste Single Love Me Do auf.",
+    "source": "https://de.wikipedia.org/wiki/11._September"
+  },
+  {
+    "id": 9032,
+    "day": "09-11",
+    "year": 1926,
+    "text": "Otto Peltzer besiegt den „Wundermenschen“ Paavo Nurmi in Weltrekordzeit über 1500 m in 3:51,0.",
+    "source": "https://de.wikipedia.org/wiki/11._September"
+  },
+  {
+    "id": 9033,
+    "day": "09-12",
+    "year": 1958,
+    "text": "Jack Kilby präsentiert den ersten integrierten Schaltkreis, ein Flipflop.",
+    "source": "https://de.wikipedia.org/wiki/12._September"
+  },
+  {
+    "id": 9034,
+    "day": "09-12",
+    "year": 1940,
+    "text": "Die Höhle von Lascaux mit ihren Höhlenmalereien wird entdeckt.",
+    "source": "https://de.wikipedia.org/wiki/12._September"
+  },
+  {
+    "id": 9035,
+    "day": "09-12",
+    "year": 1959,
+    "text": "Der US-Sender NBC strahlt die erste Folge der Westernserie Bonanza aus.",
+    "source": "https://de.wikipedia.org/wiki/12._September"
+  },
+  {
+    "id": 9036,
+    "day": "09-13",
+    "year": 1985,
+    "text": "In Japan erscheint das Videospiel Super Mario Bros. von Nintendo.",
+    "source": "https://de.wikipedia.org/wiki/13._September"
+  },
+  {
+    "id": 9037,
+    "day": "09-13",
+    "year": 1991,
+    "text": "Die erste Episode der Zeichentrickserie Die Simpsons wird in Deutschland ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/13._September"
+  },
+  {
+    "id": 9038,
+    "day": "09-13",
+    "year": 1959,
+    "text": "Die sowjetische Raumsonde Luna 2 schlägt als erster künstlicher Flugkörper auf dem Mond auf.",
+    "source": "https://de.wikipedia.org/wiki/13._September"
+  },
+  {
+    "id": 9039,
+    "day": "09-14",
+    "year": 2008,
+    "text": "Der 21-jährige Sebastian Vettel gewinnt den Großen Preis von Italien und wird zum jüngsten Grand-Prix-Sieger der Formel-1-Geschichte.",
+    "source": "https://de.wikipedia.org/wiki/14._September"
+  },
+  {
+    "id": 9040,
+    "day": "09-14",
+    "year": 1956,
+    "text": "Mit der IBM 350 wird die erste magnetische Festplatte vorgestellt.",
+    "source": "https://de.wikipedia.org/wiki/14._September"
+  },
+  {
+    "id": 9041,
+    "day": "09-14",
+    "year": 1938,
+    "text": "Das Starrluftschiff LZ 130 „Graf Zeppelin II“, der letzte große Zeppelin, macht seine Jungfernfahrt ab Friedrichshafen.",
+    "source": "https://de.wikipedia.org/wiki/14._September"
+  },
+  {
+    "id": 9042,
+    "day": "09-15",
+    "year": 1835,
+    "text": "Die Beagle mit dem Naturforscher Charles Darwin an Bord erreicht die Galapagosinseln.",
+    "source": "https://de.wikipedia.org/wiki/15._September"
+  },
+  {
+    "id": 9043,
+    "day": "09-15",
+    "year": 1994,
+    "text": "Der Schweizer Astronom Didier Queloz entdeckt den ersten Planeten außerhalb unseres Sonnensystems.",
+    "source": "https://de.wikipedia.org/wiki/15._September"
+  },
+  {
+    "id": 9044,
+    "day": "09-15",
+    "year": 1930,
+    "text": "In Berlin wird der Film Die Drei von der Tankstelle mit Heinz Rühmann uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/15._September"
+  },
+  {
+    "id": 9045,
+    "day": "09-16",
+    "year": 1984,
+    "text": "Die erste Episode der TV-Serie Miami Vice läuft auf NBC.",
+    "source": "https://de.wikipedia.org/wiki/16._September"
+  },
+  {
+    "id": 9046,
+    "day": "09-16",
+    "year": 1953,
+    "text": "Das Gewand von Henry Koster wird uraufgeführt, der erste Film im Cinemascope-Verfahren.",
+    "source": "https://de.wikipedia.org/wiki/16._September"
+  },
+  {
+    "id": 9047,
+    "day": "09-16",
+    "year": 2021,
+    "text": "Der Science-Fiction-Film Dune startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/16._September"
+  },
+  {
+    "id": 9048,
+    "day": "09-17",
+    "year": 1991,
+    "text": "Linus Torvalds veröffentlicht die erste Version von Linux (0.01) auf einem öffentlichen FTP-Server.",
+    "source": "https://de.wikipedia.org/wiki/17._September"
+  },
+  {
+    "id": 9049,
+    "day": "09-17",
+    "year": 2013,
+    "text": "Das Open-World-Spiel Grand Theft Auto V erscheint und wird zu einem der erfolgreichsten Computerspiele der 2010er Jahre.",
+    "source": "https://de.wikipedia.org/wiki/17._September"
+  },
+  {
+    "id": 9050,
+    "day": "09-17",
+    "year": 1959,
+    "text": "Das Experimentalflugzeug North American X-15 fliegt erstmals mit eigenem Raketenantrieb.",
+    "source": "https://de.wikipedia.org/wiki/17._September"
+  },
+  {
+    "id": 9051,
+    "day": "09-18",
+    "year": 1997,
+    "text": "Der erste Zeppelin NT belebt nach fast 60 Jahren die Zeppelin-Luftschifffahrt am Bodensee neu.",
+    "source": "https://de.wikipedia.org/wiki/18._September"
+  },
+  {
+    "id": 9052,
+    "day": "09-18",
+    "year": 1977,
+    "text": "Voyager 1 nimmt das erste Foto auf, auf dem Erde und Mond vollständig zusammen zu sehen sind.",
+    "source": "https://de.wikipedia.org/wiki/18._September"
+  },
+  {
+    "id": 9053,
+    "day": "09-18",
+    "year": 1887,
+    "text": "Carl Hagenbeck eröffnet seinen Internationalen Cirkus und Menagerie.",
+    "source": "https://de.wikipedia.org/wiki/18._September"
+  },
+  {
+    "id": 9054,
+    "day": "09-19",
+    "year": 1783,
+    "text": "In Paris startet die erste „bemannte“ Montgolfière – an Bord reisen ein Hammel, eine Ente und ein Hahn.",
+    "source": "https://de.wikipedia.org/wiki/19._September"
+  },
+  {
+    "id": 9055,
+    "day": "09-19",
+    "year": 1921,
+    "text": "In Berlin wird die AVUS eingeweiht.",
+    "source": "https://de.wikipedia.org/wiki/19._September"
+  },
+  {
+    "id": 9057,
+    "day": "09-20",
+    "year": 1896,
+    "text": "Auf der Strecke Paris–Nantes–Paris wird mit acht Teilnehmern das erste Motorradrennen der Welt ausgetragen.",
+    "source": "https://de.wikipedia.org/wiki/20._September"
+  },
+  {
+    "id": 9058,
+    "day": "09-20",
+    "year": 1904,
+    "text": "Mit dem Wright Flyer II gelingt den Brüdern Wright der erste Flug eines Vollkreises.",
+    "source": "https://de.wikipedia.org/wiki/20._September"
+  },
+  {
+    "id": 9059,
+    "day": "09-20",
+    "year": 1946,
+    "text": "Die 1. Internationalen Filmfestspiele von Cannes werden eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/20._September"
+  },
+  {
+    "id": 9060,
+    "day": "09-21",
+    "year": 1983,
+    "text": "Das 800 Gramm schwere DynaTAC 8000X von Motorola wird in den USA als weltweit erstes Handy zugelassen.",
+    "source": "https://de.wikipedia.org/wiki/21._September"
+  },
+  {
+    "id": 9061,
+    "day": "09-21",
+    "year": 1937,
+    "text": "Das Fantasy-Buch Der Hobbit von J. R. R. Tolkien wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/21._September"
+  },
+  {
+    "id": 9062,
+    "day": "09-21",
+    "year": 2004,
+    "text": "In Dubai beginnen die Bauarbeiten für den Wolkenkratzer, der später Burj Khalifa heißt.",
+    "source": "https://de.wikipedia.org/wiki/21._September"
+  },
+  {
+    "id": 9063,
+    "day": "09-22",
+    "year": 1994,
+    "text": "NBC sendet die erste Folge der Serie Friends.",
+    "source": "https://de.wikipedia.org/wiki/22._September"
+  },
+  {
+    "id": 9064,
+    "day": "09-22",
+    "year": 1986,
+    "text": "In den USA läuft die erste Folge der Fantasy-Sitcom Alf.",
+    "source": "https://de.wikipedia.org/wiki/22._September"
+  },
+  {
+    "id": 9065,
+    "day": "09-22",
+    "year": 1981,
+    "text": "Der Hochgeschwindigkeitszug TGV nimmt auf der Strecke Paris–Lyon offiziell den Verkehr auf.",
+    "source": "https://de.wikipedia.org/wiki/22._September"
+  },
+  {
+    "id": 9066,
+    "day": "09-23",
+    "year": 1846,
+    "text": "Johann Gottfried Galle entdeckt den Planeten Neptun an der von Urbain Le Verrier vorausberechneten Position.",
+    "source": "https://de.wikipedia.org/wiki/23._September"
+  },
+  {
+    "id": 9067,
+    "day": "09-23",
+    "year": 2002,
+    "text": "Die erste Version des Webbrowsers Mozilla Firefox erscheint, noch unter dem Namen Phoenix.",
+    "source": "https://de.wikipedia.org/wiki/23._September"
+  },
+  {
+    "id": 9068,
+    "day": "09-23",
+    "year": 1921,
+    "text": "Auf der Deutschen Automobilausstellung in Berlin wird mit dem Rumpler-Tropfenwagen das erste aerodynamisch konstruierte Auto präsentiert.",
+    "source": "https://de.wikipedia.org/wiki/23._September"
+  },
+  {
+    "id": 9069,
+    "day": "09-24",
+    "year": 1852,
+    "text": "Das erste Luftschiff, gebaut von Henri Giffard, fährt mit Dampfkraft von Paris nach Trappes.",
+    "source": "https://de.wikipedia.org/wiki/24._September"
+  },
+  {
+    "id": 9070,
+    "day": "09-24",
+    "year": 1957,
+    "text": "In Barcelona wird das Fußballstadion Camp Nou des FC Barcelona eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/24._September"
+  },
+  {
+    "id": 9071,
+    "day": "09-24",
+    "year": 1938,
+    "text": "Don Budge gewinnt als erster Tennisspieler den Grand Slam.",
+    "source": "https://de.wikipedia.org/wiki/24._September"
+  },
+  {
+    "id": 9072,
+    "day": "09-25",
+    "year": 2005,
+    "text": "Fernando Alonso sichert sich mit Platz drei in Brasilien seinen ersten Formel-1-Titel und ist damit der bis dahin jüngste Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/25._September"
+  },
+  {
+    "id": 9073,
+    "day": "09-25",
+    "year": 1992,
+    "text": "Der Main-Donau-Kanal wird nach 32-jähriger Bauzeit fertiggestellt.",
+    "source": "https://de.wikipedia.org/wiki/25._September"
+  },
+  {
+    "id": 9074,
+    "day": "09-25",
+    "year": 1956,
+    "text": "Das Telefonkabel TAT-1 zwischen Schottland und Kanada geht in Betrieb – über den Atlantik laufen nun 36 Gespräche gleichzeitig.",
+    "source": "https://de.wikipedia.org/wiki/25._September"
+  },
+  {
+    "id": 9075,
+    "day": "09-26",
+    "year": 1982,
+    "text": "NBC strahlt die erste Folge von Knight Rider aus.",
+    "source": "https://de.wikipedia.org/wiki/26._September"
+  },
+  {
+    "id": 9076,
+    "day": "09-26",
+    "year": 1987,
+    "text": "Thomas Gottschalk moderiert in Hof erstmals Wetten, dass..?",
+    "source": "https://de.wikipedia.org/wiki/26._September"
+  },
+  {
+    "id": 9077,
+    "day": "09-26",
+    "year": 1905,
+    "text": "Albert Einstein veröffentlicht seine spezielle Relativitätstheorie in den Annalen der Physik.",
+    "source": "https://de.wikipedia.org/wiki/26._September"
+  },
+  {
+    "id": 9078,
+    "day": "09-27",
+    "year": 1822,
+    "text": "Jean-François Champollion gibt bekannt, dass er mit dem Stein von Rosette das Geheimnis der Hieroglyphen gelüftet hat.",
+    "source": "https://de.wikipedia.org/wiki/27._September"
+  },
+  {
+    "id": 9079,
+    "day": "09-27",
+    "year": 1707,
+    "text": "Denis Papin befährt mit einem dampfgetriebenen Ruderradschiff die Fulda zwischen Kassel und Hann. Münden.",
+    "source": "https://de.wikipedia.org/wiki/27._September"
+  },
+  {
+    "id": 9080,
+    "day": "09-27",
+    "year": 1954,
+    "text": "NBC strahlt die erste Folge der Tonight Show aus, heute die am längsten laufende Unterhaltungssendung des US-Fernsehens.",
+    "source": "https://de.wikipedia.org/wiki/27._September"
+  },
+  {
+    "id": 9081,
+    "day": "09-28",
+    "year": 2003,
+    "text": "Paul Tergat läuft beim Berlin-Marathon 2:04:55 Stunden – der erste offiziell anerkannte Marathon-Weltrekord.",
+    "source": "https://de.wikipedia.org/wiki/28._September"
+  },
+  {
+    "id": 9082,
+    "day": "09-28",
+    "year": 1987,
+    "text": "Die erste Folge von Raumschiff Enterprise – Das nächste Jahrhundert wird in den USA ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/28._September"
+  },
+  {
+    "id": 9083,
+    "day": "09-28",
+    "year": 2005,
+    "text": "Die ersten Bilder eines lebenden Riesenkalmars in seinem Lebensraum werden veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/28._September"
+  },
+  {
+    "id": 9084,
+    "day": "09-29",
+    "year": 1995,
+    "text": "Die PlayStation kommt in Europa auf den Markt.",
+    "source": "https://de.wikipedia.org/wiki/29._September"
+  },
+  {
+    "id": 9085,
+    "day": "09-29",
+    "year": 2004,
+    "text": "Das private Raumschiff SpaceShipOne erreicht mit Pilot Michael Melvill knapp über 100 km Flughöhe.",
+    "source": "https://de.wikipedia.org/wiki/29._September"
+  },
+  {
+    "id": 9086,
+    "day": "09-29",
+    "year": 1954,
+    "text": "In Genf gründen zwölf europäische Staaten das Kernforschungszentrum CERN.",
+    "source": "https://de.wikipedia.org/wiki/29._September"
+  },
+  {
+    "id": 9087,
+    "day": "09-30",
+    "year": 1960,
+    "text": "Der US-Sender ABC strahlt die erste Folge von Familie Feuerstein (The Flintstones) aus.",
+    "source": "https://de.wikipedia.org/wiki/30._September"
+  },
+  {
+    "id": 9088,
+    "day": "09-30",
+    "year": 1953,
+    "text": "Auguste Piccard und sein Sohn Jacques erreichen mit dem Tiefseetauchgerät Trieste eine Rekordtiefe von 3150 Metern.",
+    "source": "https://de.wikipedia.org/wiki/30._September"
+  },
+  {
+    "id": 9089,
+    "day": "09-30",
+    "year": 2007,
+    "text": "Die deutschen Fußballerinnen gewinnen das WM-Finale in China gegen Brasilien mit 2:0 und verteidigen als erste Mannschaft ihren Titel.",
+    "source": "https://de.wikipedia.org/wiki/30._September"
+  }
+]

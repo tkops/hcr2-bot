@@ -1,0 +1,632 @@
+[
+  {
+    "id": 11001,
+    "day": "11-01",
+    "year": 1895,
+    "text": "Die Brüder Max und Emil Skladanowsky zeigen im Berliner Varieté Wintergarten die weltweit erste kinematographische Vorführung.",
+    "source": "https://de.wikipedia.org/wiki/1._November"
+  },
+  {
+    "id": 11002,
+    "day": "11-01",
+    "year": 1957,
+    "text": "Die über acht Kilometer lange Mackinac Bridge im US-Bundesstaat Michigan wird eingeweiht.",
+    "source": "https://de.wikipedia.org/wiki/1._November"
+  },
+  {
+    "id": 11003,
+    "day": "11-01",
+    "year": 1973,
+    "text": "Der Märchenfilm „Drei Haselnüsse für Aschenbrödel“ hat in der ČSSR Premiere.",
+    "source": "https://de.wikipedia.org/wiki/1._November"
+  },
+  {
+    "id": 11004,
+    "day": "11-02",
+    "year": 2008,
+    "text": "Lewis Hamilton wird mit einem Punkt Vorsprung vor Felipe Massa Formel-1-Weltmeister – entschieden erst im letzten Rennen der Saison.",
+    "source": "https://de.wikipedia.org/wiki/2._November"
+  },
+  {
+    "id": 11005,
+    "day": "11-02",
+    "year": 1992,
+    "text": "Das Großraumflugzeug Airbus A330 startet zu seinem Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/2._November"
+  },
+  {
+    "id": 11006,
+    "day": "11-02",
+    "year": 2000,
+    "text": "Mit der ISS-Expedition 1 trifft die erste Langzeitbesatzung auf der Internationalen Raumstation ein.",
+    "source": "https://de.wikipedia.org/wiki/2._November"
+  },
+  {
+    "id": 11007,
+    "day": "11-03",
+    "year": 1954,
+    "text": "In Japan wird der erste Godzilla-Film uraufgeführt – der Auftakt einer Reihe von bisher 28 Filmen.",
+    "source": "https://de.wikipedia.org/wiki/3._November"
+  },
+  {
+    "id": 11008,
+    "day": "11-03",
+    "year": 1973,
+    "text": "Die NASA schickt die Raumsonde Mariner 10 auf den Weg zum Merkur.",
+    "source": "https://de.wikipedia.org/wiki/3._November"
+  },
+  {
+    "id": 11009,
+    "day": "11-03",
+    "year": 1994,
+    "text": "Red Hat Linux 1.0 wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/3._November"
+  },
+  {
+    "id": 11010,
+    "day": "11-04",
+    "year": 1922,
+    "text": "Howard Carter entdeckt im Tal der Könige das Grab des Pharaos Tutanchamun.",
+    "source": "https://de.wikipedia.org/wiki/4._November"
+  },
+  {
+    "id": 11011,
+    "day": "11-04",
+    "year": 1890,
+    "text": "In London wird die City and South London Railway eröffnet, eine Vorgängerin der heutigen London Underground.",
+    "source": "https://de.wikipedia.org/wiki/4._November"
+  },
+  {
+    "id": 11012,
+    "day": "11-04",
+    "year": 1869,
+    "text": "Die erste Ausgabe der Wissenschaftszeitschrift Nature erscheint.",
+    "source": "https://de.wikipedia.org/wiki/4._November"
+  },
+  {
+    "id": 11013,
+    "day": "11-05",
+    "year": 2018,
+    "text": "Die Raumsonde Voyager 2 erreicht laut NASA die Heliopause und stößt in den interstellaren Raum vor.",
+    "source": "https://de.wikipedia.org/wiki/5._November"
+  },
+  {
+    "id": 11014,
+    "day": "11-05",
+    "year": 1980,
+    "text": "Der Berliner Zoo erhält mit Bao Bao und Tjen Tjen als einziger Zoo in Deutschland zwei Große Pandabären.",
+    "source": "https://de.wikipedia.org/wiki/5._November"
+  },
+  {
+    "id": 11015,
+    "day": "11-05",
+    "year": 1930,
+    "text": "Die Dornier Do X, das damals größte Flugzeug der Welt, startet vom Bodensee zu ihrem ersten Repräsentationsflug nach Amsterdam.",
+    "source": "https://de.wikipedia.org/wiki/5._November"
+  },
+  {
+    "id": 11016,
+    "day": "11-06",
+    "year": 1999,
+    "text": "In Berlin baut Bryan Berg ein 7,71 Meter hohes Kartenhaus aus 91.800 Spielkarten mit 131 Stockwerken.",
+    "source": "https://de.wikipedia.org/wiki/6._November"
+  },
+  {
+    "id": 11017,
+    "day": "11-06",
+    "year": 2014,
+    "text": "Der Science-Fiction-Film „Interstellar“ startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/6._November"
+  },
+  {
+    "id": 11018,
+    "day": "11-06",
+    "year": 1919,
+    "text": "Der Ingenieur Hanso Schotanus à Steringa Idzerda sendet aus seiner Privatwohnung die erste Hörfunksendung.",
+    "source": "https://de.wikipedia.org/wiki/6._November"
+  },
+  {
+    "id": 11019,
+    "day": "11-07",
+    "year": 1801,
+    "text": "Alessandro Volta stellt die erste Batterie der Öffentlichkeit vor.",
+    "source": "https://de.wikipedia.org/wiki/7._November"
+  },
+  {
+    "id": 11020,
+    "day": "11-07",
+    "year": 1869,
+    "text": "Auf der Strecke Paris–Rouen findet das erste internationale Straßenradrennen der Welt statt, es siegt James Moore.",
+    "source": "https://de.wikipedia.org/wiki/7._November"
+  },
+  {
+    "id": 11021,
+    "day": "11-07",
+    "year": 1929,
+    "text": "In New York City öffnet das Museum of Modern Art seine Türen.",
+    "source": "https://de.wikipedia.org/wiki/7._November"
+  },
+  {
+    "id": 11022,
+    "day": "11-08",
+    "year": 1895,
+    "text": "Wilhelm Conrad Röntgen entdeckt die Röntgenstrahlen.",
+    "source": "https://de.wikipedia.org/wiki/8._November"
+  },
+  {
+    "id": 11023,
+    "day": "11-08",
+    "year": 1969,
+    "text": "Mit Azur wird der erste deutsche Satellit in eine Erdumlaufbahn gestartet.",
+    "source": "https://de.wikipedia.org/wiki/8._November"
+  },
+  {
+    "id": 11024,
+    "day": "11-08",
+    "year": 2003,
+    "text": "„Harry Potter und der Orden des Phönix“, der fünfte Band, erscheint auf Deutsch.",
+    "source": "https://de.wikipedia.org/wiki/8._November"
+  },
+  {
+    "id": 11025,
+    "day": "11-09",
+    "year": 1967,
+    "text": "Eine Saturn-V-Rakete startet zum ersten Mal, getestet wird dabei unter anderem der Hitzeschutzschild von Apollo 4.",
+    "source": "https://de.wikipedia.org/wiki/9._November"
+  },
+  {
+    "id": 11026,
+    "day": "11-09",
+    "year": 1985,
+    "text": "Garri Kasparow besiegt in Moskau Anatoli Karpow und wird der bis dahin jüngste Schachweltmeister.",
+    "source": "https://de.wikipedia.org/wiki/9._November"
+  },
+  {
+    "id": 11027,
+    "day": "11-09",
+    "year": 1967,
+    "text": "In den USA erscheint die erste Ausgabe der Musikzeitschrift Rolling Stone.",
+    "source": "https://de.wikipedia.org/wiki/9._November"
+  },
+  {
+    "id": 11028,
+    "day": "11-10",
+    "year": 1885,
+    "text": "Gottlieb Daimler und Wilhelm Maybach machen die erste Probefahrt mit ihrem Reitwagen, einem Vorläufer des Motorrads.",
+    "source": "https://de.wikipedia.org/wiki/10._November"
+  },
+  {
+    "id": 11029,
+    "day": "11-10",
+    "year": 1969,
+    "text": "In den USA wird zum ersten Mal die Sesamstraße ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/10._November"
+  },
+  {
+    "id": 11030,
+    "day": "11-10",
+    "year": 1903,
+    "text": "Mary Anderson erhält das Patent auf die erste funktionierende Scheibenwischanlage der Welt.",
+    "source": "https://de.wikipedia.org/wiki/10._November"
+  },
+  {
+    "id": 11031,
+    "day": "11-11",
+    "year": 1954,
+    "text": "Mit „The Two Towers“ erscheint der zweite Teil von Tolkiens „Der Herr der Ringe“.",
+    "source": "https://de.wikipedia.org/wiki/11._November"
+  },
+  {
+    "id": 11032,
+    "day": "11-11",
+    "year": 1966,
+    "text": "Mit Gemini 12 und Buzz Aldrin und James A. Lovell an Bord startet der letzte Raumflug des Gemini-Programms.",
+    "source": "https://de.wikipedia.org/wiki/11._November"
+  },
+  {
+    "id": 11033,
+    "day": "11-11",
+    "year": 1843,
+    "text": "Hans Christian Andersens Märchen „Das hässliche Entlein“ wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/11._November"
+  },
+  {
+    "id": 11034,
+    "day": "11-12",
+    "year": 2014,
+    "text": "Der Lander Philae der ESA-Sonde Rosetta landet erfolgreich auf dem Kometen 67/P Tschurjumov-Gerassimenko.",
+    "source": "https://de.wikipedia.org/wiki/12._November"
+  },
+  {
+    "id": 11035,
+    "day": "11-12",
+    "year": 1859,
+    "text": "Jules Léotard zeigt in Paris als erster Mensch einen Salto vom Trapez – das Fliegende Trapez ist geboren.",
+    "source": "https://de.wikipedia.org/wiki/12._November"
+  },
+  {
+    "id": 11036,
+    "day": "11-12",
+    "year": 1981,
+    "text": "Ben Abruzzo und seine Besatzung landen mit dem Ballon Double Eagle V nach der ersten Pazifiküberquerung in einem Ballon in Kalifornien.",
+    "source": "https://de.wikipedia.org/wiki/12._November"
+  },
+  {
+    "id": 11037,
+    "day": "11-13",
+    "year": 1990,
+    "text": "Die erste Webseite wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/13._November"
+  },
+  {
+    "id": 11038,
+    "day": "11-13",
+    "year": 1994,
+    "text": "Michael Schumacher gewinnt in Adelaide seinen ersten Formel-1-Weltmeistertitel.",
+    "source": "https://de.wikipedia.org/wiki/13._November"
+  },
+  {
+    "id": 11039,
+    "day": "11-13",
+    "year": 1907,
+    "text": "Paul Cornu gelingt mit seinem „fliegenden Fahrrad“ der weltweit erste Hubschrauberflug – 30 cm hoch und 20 Sekunden lang.",
+    "source": "https://de.wikipedia.org/wiki/13._November"
+  },
+  {
+    "id": 11040,
+    "day": "11-14",
+    "year": 1971,
+    "text": "Die Raumsonde Mariner 9 schwenkt als erste Sonde überhaupt in die Umlaufbahn eines anderen Planeten ein, des Mars.",
+    "source": "https://de.wikipedia.org/wiki/14._November"
+  },
+  {
+    "id": 11041,
+    "day": "11-14",
+    "year": 2010,
+    "text": "Mit dem Sieg in Abu Dhabi wird der 23-jährige Sebastian Vettel Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/14._November"
+  },
+  {
+    "id": 11042,
+    "day": "11-14",
+    "year": 1910,
+    "text": "Eugene Burton Ely gelingt als erstem Menschen der Start mit einem Flugzeug von einem Schiff.",
+    "source": "https://de.wikipedia.org/wiki/14._November"
+  },
+  {
+    "id": 11043,
+    "day": "11-15",
+    "year": 1988,
+    "text": "Der sowjetische Raumgleiter Buran startet zu seinem ersten und bislang einzigen Flug und beendet seine Mission nach zwei Erdumkreisungen planmäßig.",
+    "source": "https://de.wikipedia.org/wiki/15._November"
+  },
+  {
+    "id": 11044,
+    "day": "11-15",
+    "year": 1996,
+    "text": "Die erste Version des Messengers ICQ wird zum Download veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/15._November"
+  },
+  {
+    "id": 11045,
+    "day": "11-15",
+    "year": 1960,
+    "text": "Elgin Baylor von den Los Angeles Lakers stellt mit 71 Punkten gegen die New York Knicks einen neuen NBA-Rekord auf.",
+    "source": "https://de.wikipedia.org/wiki/15._November"
+  },
+  {
+    "id": 11046,
+    "day": "11-16",
+    "year": 2004,
+    "text": "Das Forschungsflugzeug Boeing X-43A fliegt mit Mach 9,6 einen neuen Weltrekord.",
+    "source": "https://de.wikipedia.org/wiki/16._November"
+  },
+  {
+    "id": 11047,
+    "day": "11-16",
+    "year": 2022,
+    "text": "Die NASA-Mission Artemis 1 startet mit dem Raumschiff Orion zum Mond.",
+    "source": "https://de.wikipedia.org/wiki/16._November"
+  },
+  {
+    "id": 11048,
+    "day": "11-16",
+    "year": 1855,
+    "text": "David Livingstone erreicht als erster Europäer die Victoriafälle.",
+    "source": "https://de.wikipedia.org/wiki/16._November"
+  },
+  {
+    "id": 11049,
+    "day": "11-17",
+    "year": 1970,
+    "text": "Mit Lunochod 1 beginnt im Mare Imbrium der erste Einsatz eines Mondfahrzeugs.",
+    "source": "https://de.wikipedia.org/wiki/17._November"
+  },
+  {
+    "id": 11050,
+    "day": "11-17",
+    "year": 1963,
+    "text": "Südlich von Innsbruck wird die Europabrücke eröffnet, mit 180 Metern die welthöchste Pfeilerbrücke.",
+    "source": "https://de.wikipedia.org/wiki/17._November"
+  },
+  {
+    "id": 11051,
+    "day": "11-17",
+    "year": 1869,
+    "text": "Der Suezkanal wird feierlich eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/17._November"
+  },
+  {
+    "id": 11052,
+    "day": "11-18",
+    "year": 2011,
+    "text": "Das Videospiel Minecraft wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/18._November"
+  },
+  {
+    "id": 11053,
+    "day": "11-18",
+    "year": 1928,
+    "text": "Im Zeichentrickfilm „Steamboat Willie“ hat Micky Maus ihren ersten großen Auftritt.",
+    "source": "https://de.wikipedia.org/wiki/18._November"
+  },
+  {
+    "id": 11054,
+    "day": "11-18",
+    "year": 1985,
+    "text": "Der erste Comicstrip von „Calvin und Hobbes“ erscheint.",
+    "source": "https://de.wikipedia.org/wiki/18._November"
+  },
+  {
+    "id": 11055,
+    "day": "11-19",
+    "year": 1969,
+    "text": "Pete Conrad, Kommandant von Apollo 12, betritt als dritter Mensch den Mond, kurz darauf folgt Alan Bean.",
+    "source": "https://de.wikipedia.org/wiki/19._November"
+  },
+  {
+    "id": 11056,
+    "day": "11-19",
+    "year": 1969,
+    "text": "Pelé erzielt beim FC Santos sein tausendstes Tor.",
+    "source": "https://de.wikipedia.org/wiki/19._November"
+  },
+  {
+    "id": 11057,
+    "day": "11-19",
+    "year": 1919,
+    "text": "Das Gebiet um den Zion-Canyon in Utah wird zum Nationalpark erklärt.",
+    "source": "https://de.wikipedia.org/wiki/19._November"
+  },
+  {
+    "id": 11058,
+    "day": "11-20",
+    "year": 1953,
+    "text": "Albert Scott Crossfield fliegt mit einer Douglas Skyrocket als erster Mensch mit zweifacher Schallgeschwindigkeit (Mach 2).",
+    "source": "https://de.wikipedia.org/wiki/20._November"
+  },
+  {
+    "id": 11059,
+    "day": "11-20",
+    "year": 1998,
+    "text": "Mit Sarja startet das erste Modul der Internationalen Raumstation ISS.",
+    "source": "https://de.wikipedia.org/wiki/20._November"
+  },
+  {
+    "id": 11060,
+    "day": "11-20",
+    "year": 2000,
+    "text": "Honda stellt den humanoiden Roboter ASIMO vor.",
+    "source": "https://de.wikipedia.org/wiki/20._November"
+  },
+  {
+    "id": 11061,
+    "day": "11-21",
+    "year": 1877,
+    "text": "Thomas Alva Edison kündigt den Phonographen an, ein Gerät zur Tonaufnahme und -wiedergabe.",
+    "source": "https://de.wikipedia.org/wiki/21._November"
+  },
+  {
+    "id": 11062,
+    "day": "11-21",
+    "year": 1964,
+    "text": "In New York wird die Verrazzano-Narrows-Brücke freigegeben, damals die längste Hängebrücke der Welt.",
+    "source": "https://de.wikipedia.org/wiki/21._November"
+  },
+  {
+    "id": 11063,
+    "day": "11-21",
+    "year": 1976,
+    "text": "Der Film „Rocky“ feiert in New York Premiere.",
+    "source": "https://de.wikipedia.org/wiki/21._November"
+  },
+  {
+    "id": 11064,
+    "day": "11-22",
+    "year": 1977,
+    "text": "Die Concorde startet zu ihrem ersten Überschallflug von Paris nach New York.",
+    "source": "https://de.wikipedia.org/wiki/22._November"
+  },
+  {
+    "id": 11065,
+    "day": "11-22",
+    "year": 1959,
+    "text": "Die erste Folge von „Unser Sandmännchen“ wird ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/22._November"
+  },
+  {
+    "id": 11066,
+    "day": "11-22",
+    "year": 1968,
+    "text": "Die Beatles veröffentlichen das Weiße Album.",
+    "source": "https://de.wikipedia.org/wiki/22._November"
+  },
+  {
+    "id": 11067,
+    "day": "11-23",
+    "year": 1963,
+    "text": "Mit „An Unearthly Child“ läuft die erste Folge von Doctor Who, der am längsten laufenden Fernsehserie der Welt.",
+    "source": "https://de.wikipedia.org/wiki/23._November"
+  },
+  {
+    "id": 11068,
+    "day": "11-23",
+    "year": 1976,
+    "text": "Jacques Mayol taucht als erster Mensch ohne Atemgerät 100 Meter tief.",
+    "source": "https://de.wikipedia.org/wiki/23._November"
+  },
+  {
+    "id": 11069,
+    "day": "11-23",
+    "year": 1889,
+    "text": "In San Francisco ist erstmals ein Phonograph als Musikautomat mit Münzeinwurf öffentlich im Einsatz.",
+    "source": "https://de.wikipedia.org/wiki/23._November"
+  },
+  {
+    "id": 11070,
+    "day": "11-24",
+    "year": 1974,
+    "text": "In Äthiopien wird „Lucy“ gefunden, ein gut erhaltenes Skelett eines Australopithecus afarensis.",
+    "source": "https://de.wikipedia.org/wiki/24._November"
+  },
+  {
+    "id": 11071,
+    "day": "11-24",
+    "year": 1859,
+    "text": "Charles Darwin veröffentlicht „On the Origin of Species“ und damit seine Evolutionstheorie.",
+    "source": "https://de.wikipedia.org/wiki/24._November"
+  },
+  {
+    "id": 11072,
+    "day": "11-24",
+    "year": 1960,
+    "text": "Wilt Chamberlain stellt mit 55 Rebounds in einem Spiel einen bis heute gültigen NBA-Rekord auf.",
+    "source": "https://de.wikipedia.org/wiki/24._November"
+  },
+  {
+    "id": 11073,
+    "day": "11-25",
+    "year": 2012,
+    "text": "Sebastian Vettel wird zum dritten Mal in Folge Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/25._November"
+  },
+  {
+    "id": 11074,
+    "day": "11-25",
+    "year": 1915,
+    "text": "Albert Einstein stellt seine Allgemeine Relativitätstheorie vor.",
+    "source": "https://de.wikipedia.org/wiki/25._November"
+  },
+  {
+    "id": 11075,
+    "day": "11-25",
+    "year": 1885,
+    "text": "Mit dem Banff-Nationalpark in Alberta entsteht das erste Schutzgebiet dieser Art in Kanada.",
+    "source": "https://de.wikipedia.org/wiki/25._November"
+  },
+  {
+    "id": 11076,
+    "day": "11-26",
+    "year": 1945,
+    "text": "Astrid Lindgrens Kinderbuch „Pippi Langstrumpf“ erscheint.",
+    "source": "https://de.wikipedia.org/wiki/26._November"
+  },
+  {
+    "id": 11077,
+    "day": "11-26",
+    "year": 1985,
+    "text": "Der ICE-Vorläufer InterCityExperimental wird vorgestellt und stellt mit 317 km/h einen neuen Geschwindigkeitsrekord für Schienenfahrzeuge in Deutschland auf.",
+    "source": "https://de.wikipedia.org/wiki/26._November"
+  },
+  {
+    "id": 11078,
+    "day": "11-26",
+    "year": 2011,
+    "text": "Die NASA-Mission Mars Science Laboratory startet mit dem Rover Curiosity an Bord.",
+    "source": "https://de.wikipedia.org/wiki/26._November"
+  },
+  {
+    "id": 11079,
+    "day": "11-27",
+    "year": 2000,
+    "text": "In Norwegen wird der 24,5 Kilometer lange Lærdalstunnel eröffnet, der längste Straßentunnel der Welt.",
+    "source": "https://de.wikipedia.org/wiki/27._November"
+  },
+  {
+    "id": 11080,
+    "day": "11-27",
+    "year": 2016,
+    "text": "Nico Rosberg sichert sich in Abu Dhabi die Formel-1-Weltmeisterschaft.",
+    "source": "https://de.wikipedia.org/wiki/27._November"
+  },
+  {
+    "id": 11081,
+    "day": "11-27",
+    "year": 1920,
+    "text": "Zorro erscheint im Film „Das Zeichen des Zorro“ zum ersten Mal auf der Kinoleinwand.",
+    "source": "https://de.wikipedia.org/wiki/27._November"
+  },
+  {
+    "id": 11082,
+    "day": "11-28",
+    "year": 1895,
+    "text": "Das erste Autorennen der USA führt in Illinois über 54 Meilen von Chicago nach Evanston.",
+    "source": "https://de.wikipedia.org/wiki/28._November"
+  },
+  {
+    "id": 11083,
+    "day": "11-28",
+    "year": 1967,
+    "text": "Jocelyn Bell Burnell entdeckt den ersten Pulsar.",
+    "source": "https://de.wikipedia.org/wiki/28._November"
+  },
+  {
+    "id": 11084,
+    "day": "11-28",
+    "year": 1986,
+    "text": "In Taiwan wird der Taroko-Nationalpark eingerichtet.",
+    "source": "https://de.wikipedia.org/wiki/28._November"
+  },
+  {
+    "id": 11085,
+    "day": "11-29",
+    "year": 1929,
+    "text": "Richard E. Byrd gelingt der erste Überflug des Südpols.",
+    "source": "https://de.wikipedia.org/wiki/29._November"
+  },
+  {
+    "id": 11086,
+    "day": "11-29",
+    "year": 1899,
+    "text": "Joan Gamper gründet den FC Barcelona.",
+    "source": "https://de.wikipedia.org/wiki/29._November"
+  },
+  {
+    "id": 11087,
+    "day": "11-29",
+    "year": 1990,
+    "text": "Disneys „Arielle, die Meerjungfrau“ wird im deutschsprachigen Raum erstmals aufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/29._November"
+  },
+  {
+    "id": 11088,
+    "day": "11-30",
+    "year": 1872,
+    "text": "In Glasgow findet das erste Fußballländerspiel der Welt statt: Schottland und England trennen sich 0:0.",
+    "source": "https://de.wikipedia.org/wiki/30._November"
+  },
+  {
+    "id": 11089,
+    "day": "11-30",
+    "year": 1982,
+    "text": "Michael Jacksons Album „Thriller“ erscheint – später das meistverkaufte Album der Musikgeschichte.",
+    "source": "https://de.wikipedia.org/wiki/30._November"
+  },
+  {
+    "id": 11090,
+    "day": "11-30",
+    "year": 1609,
+    "text": "Galileo Galilei beobachtet erstmals den Mond mit seinem Teleskop und zeichnet Gebirge und Krater.",
+    "source": "https://de.wikipedia.org/wiki/30._November"
+  }
+]

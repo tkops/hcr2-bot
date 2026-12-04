@@ -1,0 +1,653 @@
+[
+  {
+    "id": 3001,
+    "day": "03-01",
+    "year": 1872,
+    "text": "Durch die Unterschrift von US-Präsident Ulysses S. Grant wird der Yellowstone-Nationalpark als erster Nationalpark der Welt geschaffen.",
+    "source": "https://de.wikipedia.org/wiki/1._M%C3%A4rz"
+  },
+  {
+    "id": 3002,
+    "day": "03-01",
+    "year": 1912,
+    "text": "Der US-Amerikaner Albert Berry springt als erster Mensch mit dem Fallschirm von einem Flugzeug ab.",
+    "source": "https://de.wikipedia.org/wiki/1._M%C3%A4rz"
+  },
+  {
+    "id": 3003,
+    "day": "03-01",
+    "year": 1973,
+    "text": "Pink Floyd veröffentlichen mit The Dark Side of the Moon eines der meistverkauften Musikalben.",
+    "source": "https://de.wikipedia.org/wiki/1._M%C3%A4rz"
+  },
+  {
+    "id": 3004,
+    "day": "03-02",
+    "year": 1969,
+    "text": "Der Prototyp des Überschall-Verkehrsflugzeuges Concorde hat in Toulouse seinen Erstflug.",
+    "source": "https://de.wikipedia.org/wiki/2._M%C3%A4rz"
+  },
+  {
+    "id": 3005,
+    "day": "03-02",
+    "year": 1962,
+    "text": "Basketball-Spieler Wilt Chamberlain erzielt für die Philadelphia Warriors gegen die New York Knicks 100 Punkte in einem NBA-Spiel.",
+    "source": "https://de.wikipedia.org/wiki/2._M%C3%A4rz"
+  },
+  {
+    "id": 3006,
+    "day": "03-02",
+    "year": 2004,
+    "text": "Die ESA startet die Sonde Rosetta mit einer Ariane 5G+-Rakete zur Erkundung des Kometen Tschurjumow-Gerassimenko.",
+    "source": "https://de.wikipedia.org/wiki/2._M%C3%A4rz"
+  },
+  {
+    "id": 3007,
+    "day": "03-03",
+    "year": 2005,
+    "text": "Steve Fossett beendet im Global Flyer nach gut 70 Stunden den ersten Nonstop-Soloflug um die Welt und stellt dabei 10 neue FAI-Rekorde auf.",
+    "source": "https://de.wikipedia.org/wiki/3._M%C3%A4rz"
+  },
+  {
+    "id": 3008,
+    "day": "03-03",
+    "year": 1875,
+    "text": "In Montreal organisiert der Student James Creighton das erste Eishockeyspiel in einer Halle – in einem Zeitungsbericht darüber wird auch erstmals ein Puck erwähnt.",
+    "source": "https://de.wikipedia.org/wiki/3._M%C3%A4rz"
+  },
+  {
+    "id": 3009,
+    "day": "03-03",
+    "year": 1969,
+    "text": "Die NASA-Mission Apollo 9 startet mit James McDivitt, David Randolph Scott und Rusty Schweickart an Bord einer Saturn-V-Rakete zum Testflug der Mondlandefähre.",
+    "source": "https://de.wikipedia.org/wiki/3._M%C3%A4rz"
+  },
+  {
+    "id": 3010,
+    "day": "03-04",
+    "year": 1890,
+    "text": "In Schottland wird die Forth Bridge über den Firth of Forth eröffnet, die Edinburgh mit der Halbinsel Fife verbindet.",
+    "source": "https://de.wikipedia.org/wiki/4._M%C3%A4rz"
+  },
+  {
+    "id": 3011,
+    "day": "03-04",
+    "year": 1959,
+    "text": "Pioneer 4 passiert den Mond in ca. 60.000 km Entfernung und dringt als erstes US-amerikanisches Raumfahrzeug in den interplanetaren Raum vor.",
+    "source": "https://de.wikipedia.org/wiki/4._M%C3%A4rz"
+  },
+  {
+    "id": 3012,
+    "day": "03-04",
+    "year": 1769,
+    "text": "Der Orionnebel wird erstmals vom französischen Astronomen Charles Messier beobachtet.",
+    "source": "https://de.wikipedia.org/wiki/4._M%C3%A4rz"
+  },
+  {
+    "id": 3013,
+    "day": "03-05",
+    "year": 1979,
+    "text": "Die amerikanische Raumsonde Voyager 1 fliegt am Jupiter vorbei und liefert viele Fotos des Planeten und seiner Monde.",
+    "source": "https://de.wikipedia.org/wiki/5._M%C3%A4rz"
+  },
+  {
+    "id": 3014,
+    "day": "03-05",
+    "year": 2013,
+    "text": "Das Action-Adventure-Videospiel Tomb Raider, die 10. Veröffentlichung der Reihe, erscheint in Europa.",
+    "source": "https://de.wikipedia.org/wiki/5._M%C3%A4rz"
+  },
+  {
+    "id": 3015,
+    "day": "03-05",
+    "year": 1878,
+    "text": "Der englische Fußballverein Manchester United wird als Newton Heath LYR F.C. gegründet.",
+    "source": "https://de.wikipedia.org/wiki/5._M%C3%A4rz"
+  },
+  {
+    "id": 3016,
+    "day": "03-06",
+    "year": 2015,
+    "text": "Die NASA-Raumsonde Dawn erreicht den Orbit des Zwergplaneten Ceres.",
+    "source": "https://de.wikipedia.org/wiki/6._M%C3%A4rz"
+  },
+  {
+    "id": 3017,
+    "day": "03-06",
+    "year": 1902,
+    "text": "Mit dem Eintrag ins Vereinsregister wird der seit 1897 bestehende Fußballklub Real Madrid offiziell gegründet.",
+    "source": "https://de.wikipedia.org/wiki/6._M%C3%A4rz"
+  },
+  {
+    "id": 3018,
+    "day": "03-06",
+    "year": 1976,
+    "text": "Der Österreicher Anton Innauer bekommt in Oberstdorf als erster Skispringer fünfmal die Bestnote 20 für einen Sprung.",
+    "source": "https://de.wikipedia.org/wiki/6._M%C3%A4rz"
+  },
+  {
+    "id": 3019,
+    "day": "03-07",
+    "year": 1971,
+    "text": "Der WDR strahlt die erste Folge der Lach- und Sachgeschichten für Fernsehanfänger aus, die ab Januar 1972 Die Sendung mit der Maus heißen.",
+    "source": "https://de.wikipedia.org/wiki/7._M%C3%A4rz"
+  },
+  {
+    "id": 3020,
+    "day": "03-07",
+    "year": 2009,
+    "text": "Eine Delta-II-Rakete bringt das NASA-Weltraumteleskop Kepler in eine Erdumlaufbahn, wo es nach extrasolaren Planeten suchen soll.",
+    "source": "https://de.wikipedia.org/wiki/7._M%C3%A4rz"
+  },
+  {
+    "id": 3021,
+    "day": "03-07",
+    "year": 1912,
+    "text": "Roald Amundsen gibt die Entdeckung des Südpols am 14. Dezember des Vorjahres bekannt.",
+    "source": "https://de.wikipedia.org/wiki/7._M%C3%A4rz"
+  },
+  {
+    "id": 3022,
+    "day": "03-08",
+    "year": 1978,
+    "text": "Die erste Folge von Douglas Adams’ Hörspiel The Hitchhiker’s Guide to the Galaxy wird auf BBC Radio 4 ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/8._M%C3%A4rz"
+  },
+  {
+    "id": 3023,
+    "day": "03-08",
+    "year": 1929,
+    "text": "Der Sender Witzleben überträgt die ersten Fernsehbilder Deutschlands zu Testzwecken in das Berliner Forschungslabor der Reichspost.",
+    "source": "https://de.wikipedia.org/wiki/8._M%C3%A4rz"
+  },
+  {
+    "id": 3024,
+    "day": "03-08",
+    "year": 1976,
+    "text": "Im Deutschen Fernsehen läuft die erste Folge der Sendereihe Loriot mit Sketchen wie Studiointerview und Der Lottogewinner.",
+    "source": "https://de.wikipedia.org/wiki/8._M%C3%A4rz"
+  },
+  {
+    "id": 3025,
+    "day": "03-09",
+    "year": 1931,
+    "text": "Ernst Ruska testet das erste von ihm gemeinsam mit Max Knoll entwickelte Elektronenmikroskop.",
+    "source": "https://de.wikipedia.org/wiki/9._M%C3%A4rz"
+  },
+  {
+    "id": 3026,
+    "day": "03-09",
+    "year": 1995,
+    "text": "Der US-amerikanische Science-Fiction-Film Stargate startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/9._M%C3%A4rz"
+  },
+  {
+    "id": 3027,
+    "day": "03-09",
+    "year": 1987,
+    "text": "Die irische Rockband U2 veröffentlicht ihr fünftes Studioalbum The Joshua Tree, das 1988 den Grammy für das beste Album des Jahres erhält.",
+    "source": "https://de.wikipedia.org/wiki/9._M%C3%A4rz"
+  },
+  {
+    "id": 3028,
+    "day": "03-10",
+    "year": 1876,
+    "text": "Alexander Graham Bell und sein Assistent Thomas Watson führen ein erstes Telefongespräch: „Mr. Watson, kommen Sie her, ich möchte Sie sehen.“",
+    "source": "https://de.wikipedia.org/wiki/10._M%C3%A4rz"
+  },
+  {
+    "id": 3029,
+    "day": "03-10",
+    "year": 1977,
+    "text": "Auf einem Flug mit dem Kuiper Airborne Observatory der NASA entdecken James L. Elliot und sein Team das Ringsystem um den Planeten Uranus.",
+    "source": "https://de.wikipedia.org/wiki/10._M%C3%A4rz"
+  },
+  {
+    "id": 3030,
+    "day": "03-10",
+    "year": 1905,
+    "text": "Im Londoner Stadtteil Fulham wird der englische Fußballverein FC Chelsea gegründet.",
+    "source": "https://de.wikipedia.org/wiki/10._M%C3%A4rz"
+  },
+  {
+    "id": 3031,
+    "day": "03-11",
+    "year": 1904,
+    "text": "Hermann Anschütz-Kaempfe testet einen Prototyp des Kreiselkompasses erfolgreich in der Ostsee auf dem Dampfer Schleswig.",
+    "source": "https://de.wikipedia.org/wiki/11._M%C3%A4rz"
+  },
+  {
+    "id": 3032,
+    "day": "03-11",
+    "year": 1910,
+    "text": "In Washington, D.C., eröffnet das National Museum of Natural History, obwohl die Bauarbeiten noch nicht abgeschlossen sind.",
+    "source": "https://de.wikipedia.org/wiki/11._M%C3%A4rz"
+  },
+  {
+    "id": 3033,
+    "day": "03-11",
+    "year": 1925,
+    "text": "Die Stummfilmkomödie Seven Chances (Sieben Chancen) von Buster Keaton kommt in die amerikanischen Kinos und wird ein Erfolg.",
+    "source": "https://de.wikipedia.org/wiki/11._M%C3%A4rz"
+  },
+  {
+    "id": 3034,
+    "day": "03-12",
+    "year": 1989,
+    "text": "Tim Berners-Lee stellt im CERN die Idee des World Wide Web vor.",
+    "source": "https://de.wikipedia.org/wiki/12._M%C3%A4rz"
+  },
+  {
+    "id": 3035,
+    "day": "03-12",
+    "year": 1928,
+    "text": "Kurt C. Volkhart fährt das erste von Raketen angetriebene Auto auf der Rennstrecke der Opel-Werke in Rüsselsheim.",
+    "source": "https://de.wikipedia.org/wiki/12._M%C3%A4rz"
+  },
+  {
+    "id": 3036,
+    "day": "03-12",
+    "year": 1951,
+    "text": "Die erste Folge des von Hank Ketcham gezeichneten Comicstrips Dennis the Menace erscheint in mehreren Tageszeitungen.",
+    "source": "https://de.wikipedia.org/wiki/12._M%C3%A4rz"
+  },
+  {
+    "id": 3037,
+    "day": "03-13",
+    "year": 1781,
+    "text": "Der hannoversch-britische Amateurastronom Wilhelm Herschel entdeckt den Planeten Uranus.",
+    "source": "https://de.wikipedia.org/wiki/13._M%C3%A4rz"
+  },
+  {
+    "id": 3038,
+    "day": "03-13",
+    "year": 1988,
+    "text": "In Japan wird der 54 km lange Seikan-Tunnel zwischen Honshū und Hokkaidō in Betrieb genommen, damals der längste Eisenbahntunnel der Welt.",
+    "source": "https://de.wikipedia.org/wiki/13._M%C3%A4rz"
+  },
+  {
+    "id": 3039,
+    "day": "03-13",
+    "year": 1930,
+    "text": "Die Entdeckung des Pluto durch Clyde Tombaugh wird bekannt gegeben – am 149. Jahrestag der Entdeckung des Uranus.",
+    "source": "https://de.wikipedia.org/wiki/13._M%C3%A4rz"
+  },
+  {
+    "id": 3040,
+    "day": "03-14",
+    "year": 1950,
+    "text": "Der Rover Jet 1, das weltweit erste Rennauto mit Gasturbinenantrieb, absolviert seine ersten Fahrten.",
+    "source": "https://de.wikipedia.org/wiki/14._M%C3%A4rz"
+  },
+  {
+    "id": 3041,
+    "day": "03-14",
+    "year": 1972,
+    "text": "In den USA startet der Film The Godfather (Der Pate), der zu den angesehensten Werken der Filmgeschichte zählt.",
+    "source": "https://de.wikipedia.org/wiki/14._M%C3%A4rz"
+  },
+  {
+    "id": 3042,
+    "day": "03-14",
+    "year": 1986,
+    "text": "Die ESA-Raumsonde Giotto passiert in knapp 600 km Abstand den Halleyschen Kometen.",
+    "source": "https://de.wikipedia.org/wiki/14._M%C3%A4rz"
+  },
+  {
+    "id": 3043,
+    "day": "03-15",
+    "year": 1936,
+    "text": "Dem Österreicher Sepp „Bubi“ Bradl gelingt in Planica mit 101 m der erste erfolgreiche Skisprung über 100 m.",
+    "source": "https://de.wikipedia.org/wiki/15._M%C3%A4rz"
+  },
+  {
+    "id": 3044,
+    "day": "03-15",
+    "year": 1892,
+    "text": "In Liverpool gründet John Houlding den FC Liverpool.",
+    "source": "https://de.wikipedia.org/wiki/15._M%C3%A4rz"
+  },
+  {
+    "id": 3045,
+    "day": "03-15",
+    "year": 1978,
+    "text": "Janoschs illustriertes Kinderbuch Oh, wie schön ist Panama erscheint.",
+    "source": "https://de.wikipedia.org/wiki/15._M%C3%A4rz"
+  },
+  {
+    "id": 3046,
+    "day": "03-16",
+    "year": 1926,
+    "text": "Der US-amerikanische Raketenpionier Robert Goddard führt den ersten erfolgreichen Start einer Flüssigkeitsrakete durch.",
+    "source": "https://de.wikipedia.org/wiki/16._M%C3%A4rz"
+  },
+  {
+    "id": 3047,
+    "day": "03-16",
+    "year": 1966,
+    "text": "Neil Armstrong und David Randolph Scott schaffen mit Gemini 8 das erste Kopplungsmanöver im All, indem sie an eine Agena-Stufe andocken.",
+    "source": "https://de.wikipedia.org/wiki/16._M%C3%A4rz"
+  },
+  {
+    "id": 3048,
+    "day": "03-16",
+    "year": 1872,
+    "text": "Im ersten FA-Cup-Endspiel gewinnt der Londoner Wanderers FC gegen die Royal Engineers AFC mit 1:0.",
+    "source": "https://de.wikipedia.org/wiki/16._M%C3%A4rz"
+  },
+  {
+    "id": 3049,
+    "day": "03-17",
+    "year": 1899,
+    "text": "Der Astronom William Henry Pickering entdeckt auf Fotoplatten den Mond Phoebe, den neunten Begleiter des Saturn.",
+    "source": "https://de.wikipedia.org/wiki/17._M%C3%A4rz"
+  },
+  {
+    "id": 3050,
+    "day": "03-17",
+    "year": 2000,
+    "text": "In Berlin wird das Museum für Kommunikation im ehemaligen Gebäude des Reichspostmuseums eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/17._M%C3%A4rz"
+  },
+  {
+    "id": 3051,
+    "day": "03-17",
+    "year": 1941,
+    "text": "Die National Gallery of Art, eines der bedeutendsten Kunstmuseen der Welt, wird in Washington eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/17._M%C3%A4rz"
+  },
+  {
+    "id": 3052,
+    "day": "03-18",
+    "year": 1895,
+    "text": "Die erste Buslinie der Welt mit einem benzinbetriebenen Omnibus, gebaut von Carl Benz, nimmt zwischen Deuz und Siegen ihren Betrieb auf.",
+    "source": "https://de.wikipedia.org/wiki/18._M%C3%A4rz"
+  },
+  {
+    "id": 3053,
+    "day": "03-18",
+    "year": 1892,
+    "text": "Frederick Stanley stiftet einen Preis für das beste Amateur-Hockey-Team Kanadas – den Stanley Cup, heute die wichtigste Trophäe im nordamerikanischen Eishockey.",
+    "source": "https://de.wikipedia.org/wiki/18._M%C3%A4rz"
+  },
+  {
+    "id": 3054,
+    "day": "03-18",
+    "year": 1995,
+    "text": "Michael Jordan verkündet mit einem kurzen Fax „I am back!“ seine Rückkehr zu den Chicago Bulls.",
+    "source": "https://de.wikipedia.org/wiki/18._M%C3%A4rz"
+  },
+  {
+    "id": 3055,
+    "day": "03-19",
+    "year": 1932,
+    "text": "Die Sydney Harbour Bridge, eine der längsten Bogenbrücken der Welt, wird offiziell eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/19._M%C3%A4rz"
+  },
+  {
+    "id": 3056,
+    "day": "03-19",
+    "year": 1933,
+    "text": "In Dayton findet das erste größere „Soap Box Derby“ (Seifenkistenrennen) mit 362 gemeldeten kleinen Fahrern statt.",
+    "source": "https://de.wikipedia.org/wiki/19._M%C3%A4rz"
+  },
+  {
+    "id": 3057,
+    "day": "03-19",
+    "year": 1905,
+    "text": "Am Muckenkogel bei Lilienfeld findet, organisiert von Mathias Zdarsky, der erste Torlauf der Skigeschichte statt.",
+    "source": "https://de.wikipedia.org/wiki/19._M%C3%A4rz"
+  },
+  {
+    "id": 3058,
+    "day": "03-20",
+    "year": 1800,
+    "text": "Alessandro Volta informiert die Royal Society in London über eine von ihm erdachte Stromquelle, die als Voltasche Säule bekannt wird.",
+    "source": "https://de.wikipedia.org/wiki/20._M%C3%A4rz"
+  },
+  {
+    "id": 3059,
+    "day": "03-20",
+    "year": 1591,
+    "text": "Die fertiggestellte Rialtobrücke in Venedig steht für den Verkehr zur Verfügung.",
+    "source": "https://de.wikipedia.org/wiki/20._M%C3%A4rz"
+  },
+  {
+    "id": 3060,
+    "day": "03-20",
+    "year": 1965,
+    "text": "France Gall gewinnt mit dem Titel Poupée de cire, poupée de son den Grand Prix Eurovision de la Chanson.",
+    "source": "https://de.wikipedia.org/wiki/20._M%C3%A4rz"
+  },
+  {
+    "id": 3061,
+    "day": "03-21",
+    "year": 1999,
+    "text": "Nach fast 20 Tagen nonstop in der Luft landen Bertrand Piccard und Brian Jones nach ihrer erfolgreichen Weltumrundung im Heißluftballon Orbiter 3 in Ägypten.",
+    "source": "https://de.wikipedia.org/wiki/21._M%C3%A4rz"
+  },
+  {
+    "id": 3062,
+    "day": "03-21",
+    "year": 1684,
+    "text": "Der Astronom Giovanni Domenico Cassini entdeckt zwei Monde des Planeten Saturn, Tethys und Dione.",
+    "source": "https://de.wikipedia.org/wiki/21._M%C3%A4rz"
+  },
+  {
+    "id": 3063,
+    "day": "03-21",
+    "year": 1919,
+    "text": "In Weimar entsteht das von Walter Gropius initiierte Bauhaus als eine Hochschule für Gestaltung.",
+    "source": "https://de.wikipedia.org/wiki/21._M%C3%A4rz"
+  },
+  {
+    "id": 3064,
+    "day": "03-22",
+    "year": 1995,
+    "text": "Der russische Kosmonaut Waleri Poljakow kehrt nach dem mit 417 Tagen bisher längsten Aufenthalt in einer Raumstation zur Erde zurück.",
+    "source": "https://de.wikipedia.org/wiki/22._M%C3%A4rz"
+  },
+  {
+    "id": 3065,
+    "day": "03-22",
+    "year": 1963,
+    "text": "In Großbritannien erscheint die erste LP der Beatles, Please Please Me – fast alle Titel wurden in einer einzigen Aufnahmesession eingespielt.",
+    "source": "https://de.wikipedia.org/wiki/22._M%C3%A4rz"
+  },
+  {
+    "id": 3066,
+    "day": "03-22",
+    "year": 1895,
+    "text": "Die Brüder Lumière führen mit dem Cinématographe vor geschlossenem Publikum den Film Arbeiter verlassen die Lumière-Werke vor.",
+    "source": "https://de.wikipedia.org/wiki/22._M%C3%A4rz"
+  },
+  {
+    "id": 3067,
+    "day": "03-23",
+    "year": 1994,
+    "text": "Wayne Gretzky erzielt für die Los Angeles Kings sein 802. NHL-Tor und löst damit Gordie Howe als Rekordtorjäger der NHL ab.",
+    "source": "https://de.wikipedia.org/wiki/23._M%C3%A4rz"
+  },
+  {
+    "id": 3068,
+    "day": "03-23",
+    "year": 1956,
+    "text": "RCA veröffentlicht das Debütalbum Elvis Presley, die erste Rock’n’Roll-LP, die Platz 1 der Charts erreicht und sich mehr als eine Million Mal verkauft.",
+    "source": "https://de.wikipedia.org/wiki/23._M%C3%A4rz"
+  },
+  {
+    "id": 3069,
+    "day": "03-23",
+    "year": 1895,
+    "text": "William Ramsay isoliert erstmals das chemische Element und Edelgas Helium aus dem Uranmineral Cleveit.",
+    "source": "https://de.wikipedia.org/wiki/23._M%C3%A4rz"
+  },
+  {
+    "id": 3070,
+    "day": "03-24",
+    "year": 1802,
+    "text": "Richard Trevithick erhält ein Patent auf die von ihm entwickelte Hochdruckdampfmaschine.",
+    "source": "https://de.wikipedia.org/wiki/24._M%C3%A4rz"
+  },
+  {
+    "id": 3071,
+    "day": "03-24",
+    "year": 2001,
+    "text": "Miroslav Klose debütiert in Leverkusen gegen Albanien in der deutschen Fußballnationalmannschaft und erzielt kurz vor Schluss den 2:1-Siegtreffer.",
+    "source": "https://de.wikipedia.org/wiki/24._M%C3%A4rz"
+  },
+  {
+    "id": 3072,
+    "day": "03-24",
+    "year": 1921,
+    "text": "In Monaco beginnt die erste Frauen-Olympiade.",
+    "source": "https://de.wikipedia.org/wiki/24._M%C3%A4rz"
+  },
+  {
+    "id": 3073,
+    "day": "03-25",
+    "year": 1655,
+    "text": "Der niederländische Astronom Christiaan Huygens entdeckt mit seinem selbstgebauten Teleskop den größten Saturnmond, Titan.",
+    "source": "https://de.wikipedia.org/wiki/25._M%C3%A4rz"
+  },
+  {
+    "id": 3074,
+    "day": "03-25",
+    "year": 1995,
+    "text": "Der US-amerikanische Programmierer Ward Cunningham stellt auf der Website c2.com mit dem WardsWiki erstmals ein Wiki ins Netz.",
+    "source": "https://de.wikipedia.org/wiki/25._M%C3%A4rz"
+  },
+  {
+    "id": 3075,
+    "day": "03-25",
+    "year": 1932,
+    "text": "In New York hat der Film Tarzan, der Affenmensch Premiere, in dem Schwimmolympiasieger Johnny Weissmüller zum ersten Mal Tarzan verkörpert.",
+    "source": "https://de.wikipedia.org/wiki/25._M%C3%A4rz"
+  },
+  {
+    "id": 3076,
+    "day": "03-26",
+    "year": 1927,
+    "text": "In Brescia wird das erste Mille Miglia genannte Autorennen auf norditalienischen Straßen gestartet.",
+    "source": "https://de.wikipedia.org/wiki/26._M%C3%A4rz"
+  },
+  {
+    "id": 3077,
+    "day": "03-26",
+    "year": 1851,
+    "text": "Léon Foucault beweist im Pariser Panthéon mit einem an einem 67 Meter langen Seil hängenden Pendel die Erdrotation.",
+    "source": "https://de.wikipedia.org/wiki/26._M%C3%A4rz"
+  },
+  {
+    "id": 3078,
+    "day": "03-26",
+    "year": 1973,
+    "text": "Die schwedische Pop-Gruppe ABBA veröffentlicht ihr Debütalbum Ring Ring.",
+    "source": "https://de.wikipedia.org/wiki/26._M%C3%A4rz"
+  },
+  {
+    "id": 3079,
+    "day": "03-27",
+    "year": 1899,
+    "text": "Guglielmo Marconi gelingt die erste drahtlose telegrafische Verbindung über den Ärmelkanal hinweg.",
+    "source": "https://de.wikipedia.org/wiki/27._M%C3%A4rz"
+  },
+  {
+    "id": 3080,
+    "day": "03-27",
+    "year": 1984,
+    "text": "Das Musical Starlight Express feiert am Apollo Victoria Theatre in London seine Uraufführung.",
+    "source": "https://de.wikipedia.org/wiki/27._M%C3%A4rz"
+  },
+  {
+    "id": 3081,
+    "day": "03-27",
+    "year": 1995,
+    "text": "Forrest Gump von Robert Zemeckis mit Tom Hanks in der Titelrolle wird bei der Oscarverleihung mit sechs Academy Awards ausgezeichnet.",
+    "source": "https://de.wikipedia.org/wiki/27._M%C3%A4rz"
+  },
+  {
+    "id": 3082,
+    "day": "03-28",
+    "year": 1910,
+    "text": "Dem französischen Luftfahrtpionier Henri Fabre gelingt in Marseille als erstem der Flug mit einem Wasserflugzeug.",
+    "source": "https://de.wikipedia.org/wiki/28._M%C3%A4rz"
+  },
+  {
+    "id": 3083,
+    "day": "03-28",
+    "year": 1963,
+    "text": "Alfred Hitchcocks Film Die Vögel läuft in den Kinos der USA an.",
+    "source": "https://de.wikipedia.org/wiki/28._M%C3%A4rz"
+  },
+  {
+    "id": 3084,
+    "day": "03-28",
+    "year": 1802,
+    "text": "Der deutsche Astronom Heinrich Wilhelm Olbers entdeckt den Asteroiden Pallas, den er zunächst als Planeten einstuft.",
+    "source": "https://de.wikipedia.org/wiki/28._M%C3%A4rz"
+  },
+  {
+    "id": 3085,
+    "day": "03-29",
+    "year": 1974,
+    "text": "Die US-Raumsonde Mariner 10 passiert als erster irdischer Flugkörper den Planeten Merkur und übermittelt über 2000 Bilder.",
+    "source": "https://de.wikipedia.org/wiki/29._M%C3%A4rz"
+  },
+  {
+    "id": 3086,
+    "day": "03-29",
+    "year": 1998,
+    "text": "In Lissabon wird die Ponte Vasco da Gama über den Tejo freigegeben – mit über 17 Kilometern die längste Brücke Europas.",
+    "source": "https://de.wikipedia.org/wiki/29._M%C3%A4rz"
+  },
+  {
+    "id": 3087,
+    "day": "03-29",
+    "year": 1960,
+    "text": "Bei Frankfurt am Main öffnet mit dem Autokino Gravenbruch Europas erstes Autokino seine Pforten.",
+    "source": "https://de.wikipedia.org/wiki/29._M%C3%A4rz"
+  },
+  {
+    "id": 3088,
+    "day": "03-30",
+    "year": 2025,
+    "text": "Der Slowene Domen Prevc stellt in Planica auf der Letalnica mit 254,5 Metern einen neuen Skiflugweltrekord auf.",
+    "source": "https://de.wikipedia.org/wiki/30._M%C3%A4rz"
+  },
+  {
+    "id": 3089,
+    "day": "03-30",
+    "year": 1964,
+    "text": "In den Vereinigten Staaten läuft die erste Folge der Fernseh-Quizsendung Jeopardy! über die Bildschirme.",
+    "source": "https://de.wikipedia.org/wiki/30._M%C3%A4rz"
+  },
+  {
+    "id": 3090,
+    "day": "03-30",
+    "year": 2010,
+    "text": "Dem CERN gelingt es zum ersten Mal, einen Protonen-Crash zu erzeugen, der die Verhältnisse kurz nach dem Urknall simuliert.",
+    "source": "https://de.wikipedia.org/wiki/30._M%C3%A4rz"
+  },
+  {
+    "id": 3091,
+    "day": "03-31",
+    "year": 1966,
+    "text": "Die Sowjetunion startet die Raumsonde Luna 10, die als erster Satellit den Mond umkreisen wird.",
+    "source": "https://de.wikipedia.org/wiki/31._M%C3%A4rz"
+  },
+  {
+    "id": 3092,
+    "day": "03-31",
+    "year": 1997,
+    "text": "Martina Hingis wird als 16-Jährige die jüngste Nummer 1 der WTA-Tennis-Weltrangliste.",
+    "source": "https://de.wikipedia.org/wiki/31._M%C3%A4rz"
+  },
+  {
+    "id": 3093,
+    "day": "03-31",
+    "year": 1880,
+    "text": "Wabash, Indiana ist der erste komplett mit elektrischer Straßenbeleuchtung ausgestattete Ort der Welt.",
+    "source": "https://de.wikipedia.org/wiki/31._M%C3%A4rz"
+  }
+]

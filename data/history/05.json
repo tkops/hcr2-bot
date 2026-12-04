@@ -1,0 +1,660 @@
+[
+  {
+    "id": 5001,
+    "day": "05-01",
+    "year": 1941,
+    "text": "Im New Yorker Palace Theatre hat Orson Welles’ Film Citizen Kane Premiere, der heute als Meilenstein in der Kinogeschichte gilt.",
+    "source": "https://de.wikipedia.org/wiki/1._Mai"
+  },
+  {
+    "id": 5002,
+    "day": "05-01",
+    "year": 1904,
+    "text": "In Uccle findet das erste kontinentaleuropäische Fußballländerspiel zwischen Belgien und Frankreich statt; es endet 3:3.",
+    "source": "https://de.wikipedia.org/wiki/1._Mai"
+  },
+  {
+    "id": 5003,
+    "day": "05-01",
+    "year": 1949,
+    "text": "Der niederländische Astronom Gerard Peter Kuiper entdeckt den Neptun-Mond Nereid.",
+    "source": "https://de.wikipedia.org/wiki/1._Mai"
+  },
+  {
+    "id": 5004,
+    "day": "05-02",
+    "year": 1800,
+    "text": "Anthony Carlisle und William Nicholson gelingt es, Wasser mittels elektrischen Stroms in Wasserstoff und Sauerstoff zu spalten.",
+    "source": "https://de.wikipedia.org/wiki/2._Mai"
+  },
+  {
+    "id": 5005,
+    "day": "05-02",
+    "year": 1969,
+    "text": "Die Queen Elizabeth 2, das Flaggschiff der Cunard Line, bricht zu ihrer Jungfernfahrt von Southampton nach New York auf.",
+    "source": "https://de.wikipedia.org/wiki/2._Mai"
+  },
+  {
+    "id": 5006,
+    "day": "05-02",
+    "year": 2022,
+    "text": "Ronnie O’Sullivan besiegt im Finale der Snookerweltmeisterschaft Judd Trump mit 18:13 und gewinnt damit seine siebte Weltmeisterschaft.",
+    "source": "https://de.wikipedia.org/wiki/2._Mai"
+  },
+  {
+    "id": 5007,
+    "day": "05-03",
+    "year": 1775,
+    "text": "Der britische Uhrmacher und Erfinder Alexander Cumming meldet ein Patent für ein Wasserklosett an.",
+    "source": "https://de.wikipedia.org/wiki/3._Mai"
+  },
+  {
+    "id": 5008,
+    "day": "05-03",
+    "year": 1746,
+    "text": "Charles Messier entdeckt im Sternbild Jagdhunde den Kugelsternhaufen Messier 3, der aus etwa 500.000 Sternen besteht.",
+    "source": "https://de.wikipedia.org/wiki/3._Mai"
+  },
+  {
+    "id": 5009,
+    "day": "05-03",
+    "year": 1956,
+    "text": "In Tokio finden die ersten Judo-Weltmeisterschaften statt.",
+    "source": "https://de.wikipedia.org/wiki/3._Mai"
+  },
+  {
+    "id": 5010,
+    "day": "05-04",
+    "year": 1989,
+    "text": "Die NASA-Raumsonde Magellan, zur Erforschung des Planeten Venus, wird gestartet.",
+    "source": "https://de.wikipedia.org/wiki/4._Mai"
+  },
+  {
+    "id": 5011,
+    "day": "05-04",
+    "year": 1780,
+    "text": "Das erste Derby im Pferdesport wird im englischen Epsom ausgetragen.",
+    "source": "https://de.wikipedia.org/wiki/4._Mai"
+  },
+  {
+    "id": 5012,
+    "day": "05-04",
+    "year": 1904,
+    "text": "In Gelsenkirchen wird der Fußballklub Westfalia Schalke, der spätere FC Schalke 04, gegründet.",
+    "source": "https://de.wikipedia.org/wiki/4._Mai"
+  },
+  {
+    "id": 5013,
+    "day": "05-05",
+    "year": 1961,
+    "text": "Die NASA bringt mit Mercury-Redstone 3 Alan Shepard, den ersten amerikanischen Astronauten, ins All.",
+    "source": "https://de.wikipedia.org/wiki/5._Mai"
+  },
+  {
+    "id": 5014,
+    "day": "05-05",
+    "year": 2018,
+    "text": "Die NASA-Raumsonde InSight, zur Erforschung des Planeten Mars, wird gestartet.",
+    "source": "https://de.wikipedia.org/wiki/5._Mai"
+  },
+  {
+    "id": 5015,
+    "day": "05-05",
+    "year": 2004,
+    "text": "Pablo Picassos Bild Junge mit Pfeife wechselt für 104,2 Millionen US-Dollar bei einer Auktion den Besitzer.",
+    "source": "https://de.wikipedia.org/wiki/5._Mai"
+  },
+  {
+    "id": 5016,
+    "day": "05-06",
+    "year": 1954,
+    "text": "Roger Bannister läuft in Oxford als erster Mensch die englische Meile unter vier Minuten (3:59,4 min).",
+    "source": "https://de.wikipedia.org/wiki/6._Mai"
+  },
+  {
+    "id": 5017,
+    "day": "05-06",
+    "year": 1994,
+    "text": "Der Eurotunnel unter dem Ärmelkanal zwischen Großbritannien und Frankreich wird offiziell eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/6._Mai"
+  },
+  {
+    "id": 5018,
+    "day": "05-06",
+    "year": 1971,
+    "text": "In Ottobrunn stellt MBB den ersten Prototyp einer Magnetschwebebahn zur Personenbeförderung vor – das neue Verkehrsmittel Transrapid zeichnet sich ab.",
+    "source": "https://de.wikipedia.org/wiki/6._Mai"
+  },
+  {
+    "id": 5019,
+    "day": "05-07",
+    "year": 1992,
+    "text": "Die US-amerikanische Raumfähre Endeavour startet vom Weltraumbahnhof Cape Canaveral zu ihrem Jungfernflug.",
+    "source": "https://de.wikipedia.org/wiki/7._Mai"
+  },
+  {
+    "id": 5020,
+    "day": "05-07",
+    "year": 1907,
+    "text": "Carl Hagenbeck eröffnet in Hamburg einen Zoo, in dem erstmals wilde Tiere im Freiland gehalten werden.",
+    "source": "https://de.wikipedia.org/wiki/7._Mai"
+  },
+  {
+    "id": 5021,
+    "day": "05-07",
+    "year": 2001,
+    "text": "Ronnie O’Sullivan besiegt im Finale der Snookerweltmeisterschaft John Higgins mit 18:14 und gewinnt damit seine erste Weltmeisterschaft.",
+    "source": "https://de.wikipedia.org/wiki/7._Mai"
+  },
+  {
+    "id": 5022,
+    "day": "05-08",
+    "year": 1976,
+    "text": "In Six Flags Magic Mountain eröffnet die Stahlachterbahn Great American Revolution, die erste Achterbahn mit einem modernen Looping.",
+    "source": "https://de.wikipedia.org/wiki/8._Mai"
+  },
+  {
+    "id": 5023,
+    "day": "05-08",
+    "year": 1978,
+    "text": "Reinhold Messner und Peter Habeler besteigen den Gipfel des Mount Everest erstmals ohne zusätzlichen Sauerstoff.",
+    "source": "https://de.wikipedia.org/wiki/8._Mai"
+  },
+  {
+    "id": 5024,
+    "day": "05-08",
+    "year": 1970,
+    "text": "Das letzte Beatles-Album Let It Be wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/8._Mai"
+  },
+  {
+    "id": 5025,
+    "day": "05-09",
+    "year": 1876,
+    "text": "Der deutsche Erfinder Nicolaus Otto nimmt versuchsweise seinen ersten Viertaktmotor, den Ottomotor, in Betrieb.",
+    "source": "https://de.wikipedia.org/wiki/9._Mai"
+  },
+  {
+    "id": 5026,
+    "day": "05-09",
+    "year": 1964,
+    "text": "Der 1. FC Köln wird erster Meister der im Vorjahr eingeführten deutschen Fußball-Bundesliga.",
+    "source": "https://de.wikipedia.org/wiki/9._Mai"
+  },
+  {
+    "id": 5027,
+    "day": "05-09",
+    "year": 2003,
+    "text": "Die Raumsonde Hayabusa der japanischen Raumfahrtagentur JAXA bricht zu ihrem Flug zum Asteroiden (25143) Itokawa auf.",
+    "source": "https://de.wikipedia.org/wiki/9._Mai"
+  },
+  {
+    "id": 5028,
+    "day": "05-10",
+    "year": 1893,
+    "text": "Die Dampflokomotive NYC Nr. 999 erreicht gemäß der Überlieferung als erstes Fahrzeug eine Geschwindigkeit von mehr als 100 mph (etwa 161 km/h).",
+    "source": "https://de.wikipedia.org/wiki/10._Mai"
+  },
+  {
+    "id": 5029,
+    "day": "05-10",
+    "year": 1954,
+    "text": "Texas Instruments stellt in Dayton, Ohio, den ersten Silicium-Transistor vor.",
+    "source": "https://de.wikipedia.org/wiki/10._Mai"
+  },
+  {
+    "id": 5030,
+    "day": "05-10",
+    "year": 1824,
+    "text": "Die Londoner National Gallery öffnet im ehemaligen Stadtpalais von John Julius Angerstein für den Publikumsverkehr.",
+    "source": "https://de.wikipedia.org/wiki/10._Mai"
+  },
+  {
+    "id": 5031,
+    "day": "05-11",
+    "year": 1997,
+    "text": "Garri Kasparow unterliegt dem von IBM entwickelten Computer Deep Blue mit 2,5:3,5 – zum ersten Mal wird ein Schachweltmeister unter Turnierbedingungen von einem Computer besiegt.",
+    "source": "https://de.wikipedia.org/wiki/11._Mai"
+  },
+  {
+    "id": 5032,
+    "day": "05-11",
+    "year": 1936,
+    "text": "Eine Lok der DR-Baureihe 05 stellt zwischen Hamburg und Berlin bei Friesack mit 200,4 km/h einen Geschwindigkeitsweltrekord für Dampflokomotiven auf.",
+    "source": "https://de.wikipedia.org/wiki/11._Mai"
+  },
+  {
+    "id": 5033,
+    "day": "05-11",
+    "year": 1981,
+    "text": "Das Musical Cats von Andrew Lloyd Webber wird im New London Theatre im Londoner West End uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/11._Mai"
+  },
+  {
+    "id": 5034,
+    "day": "05-12",
+    "year": 1941,
+    "text": "Konrad Zuse stellt die Rechenmaschine Z3 vor – den ersten voll funktionsfähigen programmgesteuerten Rechner.",
+    "source": "https://de.wikipedia.org/wiki/12._Mai"
+  },
+  {
+    "id": 5035,
+    "day": "05-12",
+    "year": 1912,
+    "text": "Die Wendelsteinbahn, eine elektrisch betriebene Zahnradbahn auf den Wendelstein in den bayrischen Alpen, hat ihre Jungfernfahrt.",
+    "source": "https://de.wikipedia.org/wiki/12._Mai"
+  },
+  {
+    "id": 5036,
+    "day": "05-12",
+    "year": 2012,
+    "text": "Borussia Dortmund gewinnt mit einem 5:2 gegen den FC Bayern München erstmals das Double aus Meisterschaft und DFB-Pokal.",
+    "source": "https://de.wikipedia.org/wiki/12._Mai"
+  },
+  {
+    "id": 5037,
+    "day": "05-13",
+    "year": 1950,
+    "text": "Der Große Preis von Großbritannien in Silverstone wird als erstes Rennen der Formel-1-Weltmeisterschaft ausgetragen; es gewinnt Giuseppe Farina.",
+    "source": "https://de.wikipedia.org/wiki/13._Mai"
+  },
+  {
+    "id": 5038,
+    "day": "05-13",
+    "year": 1940,
+    "text": "Igor Sikorski startet zum ersten Freiflug in seinem Hubschrauber Sikorsky VS-300 mit Heckrotor, die bis heute am meisten verwendete Bauform.",
+    "source": "https://de.wikipedia.org/wiki/13._Mai"
+  },
+  {
+    "id": 5039,
+    "day": "05-13",
+    "year": 1971,
+    "text": "Die Fernsehshow Dalli Dalli wird erstmals ausgestrahlt.",
+    "source": "https://de.wikipedia.org/wiki/13._Mai"
+  },
+  {
+    "id": 5040,
+    "day": "05-14",
+    "year": 1796,
+    "text": "Der englische Landarzt Edward Jenner verabreicht dem achtjährigen James Phipps die erste Impfung gegen Pocken.",
+    "source": "https://de.wikipedia.org/wiki/14._Mai"
+  },
+  {
+    "id": 5041,
+    "day": "05-14",
+    "year": 2015,
+    "text": "Der Endzeitfilm Mad Max - Fury Road startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/14._Mai"
+  },
+  {
+    "id": 5042,
+    "day": "05-14",
+    "year": 1930,
+    "text": "Der Carlsbad-Caverns-Nationalpark in New Mexico entsteht.",
+    "source": "https://de.wikipedia.org/wiki/14._Mai"
+  },
+  {
+    "id": 5043,
+    "day": "05-15",
+    "year": 1928,
+    "text": "Micky Maus und Minnie Maus erscheinen erstmals in dem Film Plane Crazy von Walt Disney.",
+    "source": "https://de.wikipedia.org/wiki/15._Mai"
+  },
+  {
+    "id": 5044,
+    "day": "05-15",
+    "year": 1963,
+    "text": "Gordon Cooper startet mit Faith 7 zur Mission Mercury-Atlas 9 und „übernachtet“ als Erster in der Schwerelosigkeit.",
+    "source": "https://de.wikipedia.org/wiki/15._Mai"
+  },
+  {
+    "id": 5045,
+    "day": "05-15",
+    "year": 1955,
+    "text": "Lionel Terray und Jean Couzy gelingt die Erstbesteigung des Makalu im Himalaya, des fünfthöchsten Berges der Welt.",
+    "source": "https://de.wikipedia.org/wiki/15._Mai"
+  },
+  {
+    "id": 5046,
+    "day": "05-16",
+    "year": 1960,
+    "text": "Der US-amerikanische Physiker Theodore Maiman stellt den ersten Laser, einen Rubinlaser, fertig.",
+    "source": "https://de.wikipedia.org/wiki/16._Mai"
+  },
+  {
+    "id": 5047,
+    "day": "05-16",
+    "year": 1888,
+    "text": "Emil Berliner stellt am Franklin Institute in Philadelphia das von ihm erfundene Grammophon und die Schallplatte vor.",
+    "source": "https://de.wikipedia.org/wiki/16._Mai"
+  },
+  {
+    "id": 5048,
+    "day": "05-16",
+    "year": 1975,
+    "text": "Die japanische Bergsteigerin Junko Tabei erreicht als erste Frau den Gipfel des Mount Everest.",
+    "source": "https://de.wikipedia.org/wiki/16._Mai"
+  },
+  {
+    "id": 5049,
+    "day": "05-16",
+    "year": 1986,
+    "text": "Der Film TOP GUN startet in den amerikanischen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/16._Mai"
+  },
+  {
+    "id": 5050,
+    "day": "05-17",
+    "year": 1861,
+    "text": "James Clerk Maxwell führt in einem Vortrag an der Royal Institution das weltweit erste Farbfoto vor.",
+    "source": "https://de.wikipedia.org/wiki/17._Mai"
+  },
+  {
+    "id": 5051,
+    "day": "05-17",
+    "year": 1875,
+    "text": "In Louisville im US-Bundesstaat Kentucky wird das erste Kentucky Derby ausgetragen.",
+    "source": "https://de.wikipedia.org/wiki/17._Mai"
+  },
+  {
+    "id": 5052,
+    "day": "05-17",
+    "year": 1952,
+    "text": "Sportvereine aus Innsbruck, Partenkirchen, Bischofshofen und Oberstdorf rufen die heute als Vierschanzentournee bekannte Springertournee ins Leben.",
+    "source": "https://de.wikipedia.org/wiki/17._Mai"
+  },
+  {
+    "id": 5053,
+    "day": "05-18",
+    "year": 1990,
+    "text": "Der TGV Atlantique stellt mit 515,3 km/h einen Weltrekord für schienengebundene Fahrzeuge auf.",
+    "source": "https://de.wikipedia.org/wiki/18._Mai"
+  },
+  {
+    "id": 5054,
+    "day": "05-18",
+    "year": 1912,
+    "text": "George Horine überquert in Palo Alto im Hochsprung als Erster die Höhe von zwei Metern.",
+    "source": "https://de.wikipedia.org/wiki/18._Mai"
+  },
+  {
+    "id": 5055,
+    "day": "05-18",
+    "year": 2022,
+    "text": "Durch einen 5:4-Sieg im Elfmeterschießen über die Glasgow Rangers gewinnt Eintracht Frankfurt die UEFA Europa League.",
+    "source": "https://de.wikipedia.org/wiki/18._Mai"
+  },
+  {
+    "id": 5056,
+    "day": "05-19",
+    "year": 1906,
+    "text": "Der Simplontunnel wird in Brig eingeweiht.",
+    "source": "https://de.wikipedia.org/wiki/19._Mai"
+  },
+  {
+    "id": 5057,
+    "day": "05-19",
+    "year": 1928,
+    "text": "In Paris wird die Tennisarena Stade Roland Garros eröffnet, in der fortan die French Open ausgetragen werden.",
+    "source": "https://de.wikipedia.org/wiki/19._Mai"
+  },
+  {
+    "id": 5058,
+    "day": "05-19",
+    "year": 1883,
+    "text": "Buffalo Bill führt seine Wildwest-Show in Omaha im US-Bundesstaat Nebraska erstmals auf und geht danach auf Tournee.",
+    "source": "https://de.wikipedia.org/wiki/19._Mai"
+  },
+  {
+    "id": 5059,
+    "day": "05-20",
+    "year": 1932,
+    "text": "Amelia Earhart startet von Neufundland aus als erste Frau zu einer Alleinüberquerung des Atlantiks mit einem Flugzeug.",
+    "source": "https://de.wikipedia.org/wiki/20._Mai"
+  },
+  {
+    "id": 5060,
+    "day": "05-20",
+    "year": 1570,
+    "text": "Abraham Ortelius veröffentlicht in Antwerpen das Theatrum Orbis Terrarum, den ersten modernen Atlas.",
+    "source": "https://de.wikipedia.org/wiki/20._Mai"
+  },
+  {
+    "id": 5061,
+    "day": "05-20",
+    "year": 2006,
+    "text": "Die Hard-Rock-Band Lordi gewinnt in Athen als erste finnische Band den Eurovision Song Contest.",
+    "source": "https://de.wikipedia.org/wiki/20._Mai"
+  },
+  {
+    "id": 5062,
+    "day": "05-21",
+    "year": 1927,
+    "text": "Nach 33,5 Stunden Alleinflug über den Atlantik landet Charles Lindbergh mit seiner Spirit of St. Louis auf dem Flughafen Le Bourget in Frankreich.",
+    "source": "https://de.wikipedia.org/wiki/21._Mai"
+  },
+  {
+    "id": 5063,
+    "day": "05-21",
+    "year": 1871,
+    "text": "Die Rigibahn in der Schweiz, die erste Zahnradbahn Europas auf einen Berg, wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/21._Mai"
+  },
+  {
+    "id": 5064,
+    "day": "05-21",
+    "year": 1967,
+    "text": "Jim Drake startet in der Jamaica Bay in New York zum ersten Mal seinen Windsurfer Old Yeller aus Surfbrett und Segel.",
+    "source": "https://de.wikipedia.org/wiki/21._Mai"
+  },
+  {
+    "id": 5065,
+    "day": "05-22",
+    "year": 2012,
+    "text": "Mit dem 634 Meter hohen Tokyo Skytree wird der bis dahin höchste Fernsehturm der Welt eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/22._Mai"
+  },
+  {
+    "id": 5066,
+    "day": "05-22",
+    "year": 1897,
+    "text": "Der Blackwall-Tunnel unter der Themse wird eröffnet; mit 1344 Metern ist er zu diesem Zeitpunkt der längste Unterwassertunnel der Welt.",
+    "source": "https://de.wikipedia.org/wiki/22._Mai"
+  },
+  {
+    "id": 5067,
+    "day": "05-22",
+    "year": 1987,
+    "text": "Die erste Rugby-Union-Weltmeisterschaft beginnt in Australien und Neuseeland.",
+    "source": "https://de.wikipedia.org/wiki/22._Mai"
+  },
+  {
+    "id": 5068,
+    "day": "05-23",
+    "year": 1995,
+    "text": "Sun Microsystems stellt die Programmiersprache Java erstmals der Öffentlichkeit vor.",
+    "source": "https://de.wikipedia.org/wiki/23._Mai"
+  },
+  {
+    "id": 5069,
+    "day": "05-23",
+    "year": 2001,
+    "text": "Dem Franzosen Marco Siffredi gelingt als erstem Menschen eine Snowboard-Abfahrt vom Mount Everest.",
+    "source": "https://de.wikipedia.org/wiki/23._Mai"
+  },
+  {
+    "id": 5070,
+    "day": "05-23",
+    "year": 2009,
+    "text": "Der VfL Wolfsburg wird nach einem 5:1-Sieg gegen Werder Bremen erstmals Deutscher Fußballmeister.",
+    "source": "https://de.wikipedia.org/wiki/23._Mai"
+  },
+  {
+    "id": 5071,
+    "day": "05-24",
+    "year": 1844,
+    "text": "Samuel F. B. Morse sendet das erste Telegramm in Morsecode von Washington, D.C., nach Baltimore.",
+    "source": "https://de.wikipedia.org/wiki/24._Mai"
+  },
+  {
+    "id": 5072,
+    "day": "05-24",
+    "year": 1930,
+    "text": "Amy Johnson landet in Darwin und vollendet damit als erste Frau einen Alleinflug von England nach Australien.",
+    "source": "https://de.wikipedia.org/wiki/24._Mai"
+  },
+  {
+    "id": 5073,
+    "day": "05-24",
+    "year": 1909,
+    "text": "In Schweden werden die ersten neun Nationalparks Europas ausgewiesen, darunter Abisko und Sarek.",
+    "source": "https://de.wikipedia.org/wiki/24._Mai"
+  },
+  {
+    "id": 5074,
+    "day": "05-25",
+    "year": 1979,
+    "text": "In den USA wird der Film Alien uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/25._Mai"
+  },
+  {
+    "id": 5075,
+    "day": "05-25",
+    "year": 2008,
+    "text": "Die NASA-Raumsonde Phoenix landet erfolgreich auf dem Planeten Mars, nahe der nördlichen Polarregion.",
+    "source": "https://de.wikipedia.org/wiki/25._Mai"
+  },
+  {
+    "id": 5076,
+    "day": "05-25",
+    "year": 1932,
+    "text": "Die Disneyfigur Goofy hat im Zeichentrickfilm Mickey’s Revue unter dem Namen Dippy Dawg ihren ersten Auftritt.",
+    "source": "https://de.wikipedia.org/wiki/25._Mai"
+  },
+  {
+    "id": 5077,
+    "day": "05-26",
+    "year": 1923,
+    "text": "Im französischen Le Mans beginnt das erste 24-Stunden-Rennen.",
+    "source": "https://de.wikipedia.org/wiki/26._Mai"
+  },
+  {
+    "id": 5078,
+    "day": "05-26",
+    "year": 1967,
+    "text": "In Großbritannien wird das Beatles-Album Sgt. Pepper’s Lonely Hearts Club Band veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/26._Mai"
+  },
+  {
+    "id": 5079,
+    "day": "05-26",
+    "year": 2010,
+    "text": "Das unbemannte Demonstrationsflugzeug Boeing X-51A absolviert seinen Erstflug und beschleunigt dabei bis auf Mach 5.",
+    "source": "https://de.wikipedia.org/wiki/26._Mai"
+  },
+  {
+    "id": 5080,
+    "day": "05-27",
+    "year": 1937,
+    "text": "In San Francisco wird die Golden Gate Bridge für den Fußgängerverkehr freigegeben.",
+    "source": "https://de.wikipedia.org/wiki/27._Mai"
+  },
+  {
+    "id": 5081,
+    "day": "05-27",
+    "year": 1972,
+    "text": "Die erste Folge von Star Trek mit dem Raumschiff Enterprise wird im ZDF gezeigt.",
+    "source": "https://de.wikipedia.org/wiki/27._Mai"
+  },
+  {
+    "id": 5082,
+    "day": "05-27",
+    "year": 1968,
+    "text": "In Tübingen wird der erste Geldautomat in Deutschland in Betrieb genommen.",
+    "source": "https://de.wikipedia.org/wiki/27._Mai"
+  },
+  {
+    "id": 5083,
+    "day": "05-28",
+    "year": 1930,
+    "text": "In Manhattan wird das Chrysler Building eingeweiht; mit 319 m ist es das höchste Gebäude der Welt.",
+    "source": "https://de.wikipedia.org/wiki/28._Mai"
+  },
+  {
+    "id": 5084,
+    "day": "05-28",
+    "year": 1907,
+    "text": "Auf der Isle of Man wird erstmals die Tourist Trophy, eines der traditionsreichsten Motorradrennen der Welt, ausgetragen.",
+    "source": "https://de.wikipedia.org/wiki/28._Mai"
+  },
+  {
+    "id": 5085,
+    "day": "05-28",
+    "year": 1997,
+    "text": "Borussia Dortmund gewinnt mit einem 3:1 über Juventus Turin im Olympiastadion in München erstmals die UEFA Champions League.",
+    "source": "https://de.wikipedia.org/wiki/28._Mai"
+  },
+  {
+    "id": 5086,
+    "day": "05-29",
+    "year": 1953,
+    "text": "Edmund Hillary und Tenzing Norgay gelingt die Erstbesteigung des Mount Everest.",
+    "source": "https://de.wikipedia.org/wiki/29._Mai"
+  },
+  {
+    "id": 5087,
+    "day": "05-29",
+    "year": 2010,
+    "text": "Lena Meyer-Landrut gewinnt mit Satellite für Deutschland den Eurovision Song Contest.",
+    "source": "https://de.wikipedia.org/wiki/29._Mai"
+  },
+  {
+    "id": 5088,
+    "day": "05-29",
+    "year": 1932,
+    "text": "Mit einem Motorradrennen vor 45.000 Zuschauern wird der Hockenheimring eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/29._Mai"
+  },
+  {
+    "id": 5089,
+    "day": "05-30",
+    "year": 1911,
+    "text": "Auf der Rundstrecke in Speedway (Indiana) wird das erste 500-Meilen-Rennen von Indianapolis ausgetragen; Ray Harroun gewinnt auf einem Marmon Wasp.",
+    "source": "https://de.wikipedia.org/wiki/30._Mai"
+  },
+  {
+    "id": 5090,
+    "day": "05-30",
+    "year": 2020,
+    "text": "SpaceX schickt Robert L. Behnken und Douglas G. Hurley mit einer Dragon-2-Kapsel zur ISS – der erste bemannte Raumflug eines privaten Raumfahrtunternehmens.",
+    "source": "https://de.wikipedia.org/wiki/30._Mai"
+  },
+  {
+    "id": 5091,
+    "day": "05-30",
+    "year": 2003,
+    "text": "In den Vereinigten Staaten startet der Pixar-Animationsfilm Findet Nemo in den Kinos.",
+    "source": "https://de.wikipedia.org/wiki/30._Mai"
+  },
+  {
+    "id": 5092,
+    "day": "05-31",
+    "year": 1879,
+    "text": "Werner Siemens präsentiert auf der Berliner Gewerbeausstellung die erste praxistaugliche Elektrolokomotive.",
+    "source": "https://de.wikipedia.org/wiki/31._Mai"
+  },
+  {
+    "id": 5093,
+    "day": "05-31",
+    "year": 1976,
+    "text": "The Who spielen das bis dahin lauteste Rockkonzert der Welt mit 120 Dezibel.",
+    "source": "https://de.wikipedia.org/wiki/31._Mai"
+  },
+  {
+    "id": 5094,
+    "day": "05-31",
+    "year": 1903,
+    "text": "In Altona findet das erste Endspiel um die deutsche Fußballmeisterschaft statt: Der VfB Leipzig besiegt den DFC Prag mit 7:2.",
+    "source": "https://de.wikipedia.org/wiki/31._Mai"
+  }
+]

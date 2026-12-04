@@ -1,0 +1,646 @@
+[
+  {
+    "id": 10001,
+    "day": "10-01",
+    "year": 1964,
+    "text": "Auf der Strecke Tōkyō–Ōsaka geht in Japan mit dem Tōkaidō-Shinkansen der erste Hochgeschwindigkeitszug in Betrieb.",
+    "source": "https://de.wikipedia.org/wiki/1._Oktober"
+  },
+  {
+    "id": 10002,
+    "day": "10-01",
+    "year": 1988,
+    "text": "Steffi Graf gewinnt olympisches Gold im Tennis und schafft als erste Sportlerin den Golden Slam.",
+    "source": "https://de.wikipedia.org/wiki/1._Oktober"
+  },
+  {
+    "id": 10003,
+    "day": "10-01",
+    "year": 1969,
+    "text": "Die Concorde durchbricht als zweiter ziviler Überschallflugzeugtyp die Schallmauer.",
+    "source": "https://de.wikipedia.org/wiki/1._Oktober"
+  },
+  {
+    "id": 10004,
+    "day": "10-02",
+    "year": 1950,
+    "text": "Der Comic-Strip Peanuts von Charles M. Schulz erscheint erstmals in sieben US-amerikanischen Zeitungen.",
+    "source": "https://de.wikipedia.org/wiki/2._Oktober"
+  },
+  {
+    "id": 10005,
+    "day": "10-02",
+    "year": 1941,
+    "text": "Heini Dittmar überschreitet mit der Me 163 als erster Mensch die 1000-km/h-Marke mit einem Flugzeug.",
+    "source": "https://de.wikipedia.org/wiki/2._Oktober"
+  },
+  {
+    "id": 10006,
+    "day": "10-02",
+    "year": 1991,
+    "text": "Franz Viehböck startet zur Raumstation Mir und ist damit der erste Österreicher im All.",
+    "source": "https://de.wikipedia.org/wiki/2._Oktober"
+  },
+  {
+    "id": 10007,
+    "day": "10-03",
+    "year": 1969,
+    "text": "Der Berliner Fernsehturm wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/3._Oktober"
+  },
+  {
+    "id": 10008,
+    "day": "10-03",
+    "year": 1985,
+    "text": "Der Science-Fiction-Film Zurück in die Zukunft startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/3._Oktober"
+  },
+  {
+    "id": 10009,
+    "day": "10-03",
+    "year": 1991,
+    "text": "Die Actionkomödie Manta Manta startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/3._Oktober"
+  },
+  {
+    "id": 10010,
+    "day": "10-04",
+    "year": 1957,
+    "text": "Mit Sputnik 1 bringt die Sowjetunion den ersten künstlichen Satelliten in die Erdumlaufbahn.",
+    "source": "https://de.wikipedia.org/wiki/4._Oktober"
+  },
+  {
+    "id": 10011,
+    "day": "10-04",
+    "year": 2004,
+    "text": "SpaceShipOne gewinnt mit Pilot Brian Binnie den Ansari X-Prize für den zweiten Flug über 100 km Höhe innerhalb von zwei Wochen.",
+    "source": "https://de.wikipedia.org/wiki/4._Oktober"
+  },
+  {
+    "id": 10012,
+    "day": "10-04",
+    "year": 1986,
+    "text": "Das Oosterschelde-Sturmflutwehr in Zeeland wird seiner Bestimmung übergeben.",
+    "source": "https://de.wikipedia.org/wiki/4._Oktober"
+  },
+  {
+    "id": 10013,
+    "day": "10-05",
+    "year": 1905,
+    "text": "Wilbur Wright fliegt mit dem Wright Flyer III 38,6 km in 39,5 Minuten, der bis dahin längste Flug mit einem Motorflugzeug.",
+    "source": "https://de.wikipedia.org/wiki/5._Oktober"
+  },
+  {
+    "id": 10014,
+    "day": "10-05",
+    "year": 1969,
+    "text": "BBC One strahlt die erste Folge von Monty Python’s Flying Circus aus.",
+    "source": "https://de.wikipedia.org/wiki/5._Oktober"
+  },
+  {
+    "id": 10015,
+    "day": "10-05",
+    "year": 1936,
+    "text": "Der Rügendamm zwischen Stralsund und der Insel Rügen wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/5._Oktober"
+  },
+  {
+    "id": 10016,
+    "day": "10-06",
+    "year": 1927,
+    "text": "In New York wird mit The Jazz Singer der erste abendfüllende Tonfilm der Geschichte uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/6._Oktober"
+  },
+  {
+    "id": 10017,
+    "day": "10-06",
+    "year": 1889,
+    "text": "Hans Meyer und Ludwig Purtscheller erreichen den Gipfel des Kibo und sind damit Erstbesteiger des Kilimandscharo.",
+    "source": "https://de.wikipedia.org/wiki/6._Oktober"
+  },
+  {
+    "id": 10018,
+    "day": "10-06",
+    "year": 1974,
+    "text": "McLaren gewinnt in Watkins Glen zum ersten Mal den Fahrer- und den Konstrukteurstitel in der Formel 1.",
+    "source": "https://de.wikipedia.org/wiki/6._Oktober"
+  },
+  {
+    "id": 10019,
+    "day": "10-07",
+    "year": 1959,
+    "text": "Mit der Mondsonde Lunik 3 gelingen erstmals Aufnahmen der bis dahin unbekannten Mondrückseite.",
+    "source": "https://de.wikipedia.org/wiki/7._Oktober"
+  },
+  {
+    "id": 10020,
+    "day": "10-07",
+    "year": 1970,
+    "text": "Mit dem Nationalpark Bayerischer Wald wird der erste Nationalpark der Bundesrepublik Deutschland eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/7._Oktober"
+  },
+  {
+    "id": 10021,
+    "day": "10-07",
+    "year": 1991,
+    "text": "Mit der Bibliothek libjpeg feiert das Bildformat JPEG seinen „technischen“ Geburtstag.",
+    "source": "https://de.wikipedia.org/wiki/7._Oktober"
+  },
+  {
+    "id": 10022,
+    "day": "10-08",
+    "year": 1978,
+    "text": "Ken Warby erreicht mit seinem düsengetriebenen Boot Spirit of Australia 511,13 km/h – bis heute Geschwindigkeitsweltrekord auf dem Wasser.",
+    "source": "https://de.wikipedia.org/wiki/8._Oktober"
+  },
+  {
+    "id": 10023,
+    "day": "10-08",
+    "year": 2000,
+    "text": "Davo Karničar gelingt als erstem Menschen die vollständige Skiabfahrt vom Mount Everest.",
+    "source": "https://de.wikipedia.org/wiki/8._Oktober"
+  },
+  {
+    "id": 10024,
+    "day": "10-08",
+    "year": 2000,
+    "text": "Mit Michael Schumacher wird erstmals nach 21 Jahren wieder ein Ferrari-Pilot Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/8._Oktober"
+  },
+  {
+    "id": 10025,
+    "day": "10-09",
+    "year": 1967,
+    "text": "Der erste Band der Reihe Lustiges Taschenbuch erscheint auf dem deutschen Markt.",
+    "source": "https://de.wikipedia.org/wiki/9._Oktober"
+  },
+  {
+    "id": 10026,
+    "day": "10-09",
+    "year": 2011,
+    "text": "Sebastian Vettel wird zum zweiten Mal Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/9._Oktober"
+  },
+  {
+    "id": 10027,
+    "day": "10-09",
+    "year": 1986,
+    "text": "Das Musical The Phantom of the Opera von Andrew Lloyd Webber wird in London uraufgeführt.",
+    "source": "https://de.wikipedia.org/wiki/9._Oktober"
+  },
+  {
+    "id": 10028,
+    "day": "10-10",
+    "year": 1997,
+    "text": "Das Computer-Rollenspiel Fallout wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/10._Oktober"
+  },
+  {
+    "id": 10029,
+    "day": "10-10",
+    "year": 1999,
+    "text": "Das London Eye, das größte Riesenrad Europas, wird aufgerichtet.",
+    "source": "https://de.wikipedia.org/wiki/10._Oktober"
+  },
+  {
+    "id": 10030,
+    "day": "10-10",
+    "year": 2010,
+    "text": "Das private Raumflugzeug SpaceShipTwo absolviert erfolgreich seinen ersten Gleitflug.",
+    "source": "https://de.wikipedia.org/wiki/10._Oktober"
+  },
+  {
+    "id": 10031,
+    "day": "10-11",
+    "year": 1968,
+    "text": "Mit Apollo 7 startet der erste bemannte Flug eines Apollo-Raumschiffs, an Bord Walter Schirra, Donn Eisele und Walter Cunningham.",
+    "source": "https://de.wikipedia.org/wiki/11._Oktober"
+  },
+  {
+    "id": 10032,
+    "day": "10-11",
+    "year": 1984,
+    "text": "Kathryn D. Sullivan unternimmt als erste US-Amerikanerin einen Weltraumausstieg.",
+    "source": "https://de.wikipedia.org/wiki/11._Oktober"
+  },
+  {
+    "id": 10033,
+    "day": "10-11",
+    "year": 1940,
+    "text": "Erich Klöckner erreicht mit seinem Segelflugzeug 11.460 Meter Höhe – ein neuer Höhenrekord für Segelflugzeuge.",
+    "source": "https://de.wikipedia.org/wiki/11._Oktober"
+  },
+  {
+    "id": 10034,
+    "day": "10-12",
+    "year": 1979,
+    "text": "Mit „Die drei ??? und der Super-Papagei“ erscheint das erste Hörspiel der beliebten Jugendbuchreihe.",
+    "source": "https://de.wikipedia.org/wiki/12._Oktober"
+  },
+  {
+    "id": 10035,
+    "day": "10-12",
+    "year": 2003,
+    "text": "Die deutschen Fußballerinnen werden in Los Angeles mit einem 2:1 nach Golden Goal gegen Schweden Weltmeisterinnen; Nia Künzer köpft das Siegtor.",
+    "source": "https://de.wikipedia.org/wiki/12._Oktober"
+  },
+  {
+    "id": 10036,
+    "day": "10-12",
+    "year": 1924,
+    "text": "Hugo Eckener startet mit dem Luftschiff LZ 126 zur ersten Atlantiküberquerung eines Zeppelins.",
+    "source": "https://de.wikipedia.org/wiki/12._Oktober"
+  },
+  {
+    "id": 10037,
+    "day": "10-13",
+    "year": 1994,
+    "text": "Die erste Version des Webbrowsers Netscape Navigator wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/13._Oktober"
+  },
+  {
+    "id": 10038,
+    "day": "10-13",
+    "year": 1961,
+    "text": "Verkehrspsychologe Karl Peglau reicht in Berlin seinen Vorschlag für das „Ost-Ampelmännchen“ ein.",
+    "source": "https://de.wikipedia.org/wiki/13._Oktober"
+  },
+  {
+    "id": 10039,
+    "day": "10-13",
+    "year": 1983,
+    "text": "In Chicago findet das weltweit erste private Gespräch über ein Mobiltelefon statt.",
+    "source": "https://de.wikipedia.org/wiki/13._Oktober"
+  },
+  {
+    "id": 10040,
+    "day": "10-14",
+    "year": 1947,
+    "text": "Chuck Yeager durchbricht in einer Bell X-1 als erster Mensch nachweisbar die Schallmauer.",
+    "source": "https://de.wikipedia.org/wiki/14._Oktober"
+  },
+  {
+    "id": 10041,
+    "day": "10-14",
+    "year": 2012,
+    "text": "Felix Baumgartner springt aus rund 39 Kilometern Höhe und durchbricht als erster Mensch im freien Fall die Schallmauer.",
+    "source": "https://de.wikipedia.org/wiki/14._Oktober"
+  },
+  {
+    "id": 10042,
+    "day": "10-14",
+    "year": 1955,
+    "text": "Jim Henson erfindet Kermit, den Frosch.",
+    "source": "https://de.wikipedia.org/wiki/14._Oktober"
+  },
+  {
+    "id": 10043,
+    "day": "10-15",
+    "year": 1997,
+    "text": "Andy Green stellt mit seinem strahlgetriebenen Wagen ThrustSSC den Geschwindigkeitsrekord für Autos auf.",
+    "source": "https://de.wikipedia.org/wiki/15._Oktober"
+  },
+  {
+    "id": 10044,
+    "day": "10-15",
+    "year": 1783,
+    "text": "Jean-François Pilâtre de Rozier steigt in Paris als erster Mensch in einer seilgesicherten Montgolfière 26 Meter hoch auf.",
+    "source": "https://de.wikipedia.org/wiki/15._Oktober"
+  },
+  {
+    "id": 10045,
+    "day": "10-15",
+    "year": 2010,
+    "text": "Nach knapp 11 Jahren Bauzeit gelingt der Durchstich der ersten Röhre des Gotthard-Basistunnels.",
+    "source": "https://de.wikipedia.org/wiki/15._Oktober"
+  },
+  {
+    "id": 10046,
+    "day": "10-16",
+    "year": 1986,
+    "text": "Reinhold Messner erreicht mit Hans Kammerlander den Gipfel des Lhotse und hat als erster Alpinist alle vierzehn Achttausender bestiegen.",
+    "source": "https://de.wikipedia.org/wiki/16._Oktober"
+  },
+  {
+    "id": 10047,
+    "day": "10-16",
+    "year": 1843,
+    "text": "William Rowan Hamilton fällt die Formel für Quaternionen ein – er ritzt sie in einen Stein der Broom Bridge in Dublin.",
+    "source": "https://de.wikipedia.org/wiki/16._Oktober"
+  },
+  {
+    "id": 10048,
+    "day": "10-16",
+    "year": 2002,
+    "text": "Die neu erbaute Bibliotheca Alexandrina in Alexandria wird eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/16._Oktober"
+  },
+  {
+    "id": 10049,
+    "day": "10-17",
+    "year": 1990,
+    "text": "Die erste Version der Internet Movie Database (IMDb) wird veröffentlicht.",
+    "source": "https://de.wikipedia.org/wiki/17._Oktober"
+  },
+  {
+    "id": 10050,
+    "day": "10-17",
+    "year": 1956,
+    "text": "In der „Partie des Jahrhunderts“ besiegt der 13-jährige Bobby Fischer den Schachmeister Donald Byrne.",
+    "source": "https://de.wikipedia.org/wiki/17._Oktober"
+  },
+  {
+    "id": 10051,
+    "day": "10-17",
+    "year": 1888,
+    "text": "In den USA erscheint die Erstausgabe des National Geographic Magazine.",
+    "source": "https://de.wikipedia.org/wiki/17._Oktober"
+  },
+  {
+    "id": 10052,
+    "day": "10-18",
+    "year": 1968,
+    "text": "Bob Beamon springt bei den Olympischen Spielen in Mexiko-Stadt 8,90 Meter weit – ein Weltrekord, der bis 1991 hält.",
+    "source": "https://de.wikipedia.org/wiki/18._Oktober"
+  },
+  {
+    "id": 10053,
+    "day": "10-18",
+    "year": 1967,
+    "text": "Der Zeichentrickfilm Das Dschungelbuch aus den Walt-Disney-Studios kommt in die US-Kinos.",
+    "source": "https://de.wikipedia.org/wiki/18._Oktober"
+  },
+  {
+    "id": 10054,
+    "day": "10-18",
+    "year": 2009,
+    "text": "Jenson Button sichert sich mit Platz fünf in Brasilien seinen ersten Formel-1-Weltmeistertitel.",
+    "source": "https://de.wikipedia.org/wiki/18._Oktober"
+  },
+  {
+    "id": 10055,
+    "day": "10-19",
+    "year": 1901,
+    "text": "Alberto Santos Dumont gewinnt mit seinem Luftschiff den Deutsch-Preis für den ersten Rundflug von Saint-Cloud zum Eiffelturm.",
+    "source": "https://de.wikipedia.org/wiki/19._Oktober"
+  },
+  {
+    "id": 10056,
+    "day": "10-19",
+    "year": 1954,
+    "text": "Herbert Tichy, Sepp Jöchler und Pasang Dawa Lama gelingt die Erstbesteigung des 8188 m hohen Cho Oyu.",
+    "source": "https://de.wikipedia.org/wiki/19._Oktober"
+  },
+  {
+    "id": 10057,
+    "day": "10-19",
+    "year": 1959,
+    "text": "Mit dem Scotch-Club wird die erste Diskothek Deutschlands gegründet.",
+    "source": "https://de.wikipedia.org/wiki/19._Oktober"
+  },
+  {
+    "id": 10058,
+    "day": "10-20",
+    "year": 1973,
+    "text": "Königin Elisabeth II. eröffnet das Opernhaus von Sydney mit einem großen Feuerwerk.",
+    "source": "https://de.wikipedia.org/wiki/20._Oktober"
+  },
+  {
+    "id": 10059,
+    "day": "10-20",
+    "year": 1955,
+    "text": "In Großbritannien erscheint mit Return of the King der dritte Teil von Tolkiens Der Herr der Ringe.",
+    "source": "https://de.wikipedia.org/wiki/20._Oktober"
+  },
+  {
+    "id": 10060,
+    "day": "10-20",
+    "year": 2018,
+    "text": "Die Raumsonde BepiColombo von ESA und JAXA startet zur Erforschung des Merkur.",
+    "source": "https://de.wikipedia.org/wiki/20._Oktober"
+  },
+  {
+    "id": 10061,
+    "day": "10-21",
+    "year": 1923,
+    "text": "Das Deutsche Museum in München stellt das weltweit erste Projektionsplanetarium vor.",
+    "source": "https://de.wikipedia.org/wiki/21._Oktober"
+  },
+  {
+    "id": 10062,
+    "day": "10-21",
+    "year": 1879,
+    "text": "Thomas Alva Edisons erste markttaugliche Glühlampe besteht einen Dauertest von über 40 Stunden.",
+    "source": "https://de.wikipedia.org/wiki/21._Oktober"
+  },
+  {
+    "id": 10063,
+    "day": "10-21",
+    "year": 1984,
+    "text": "Niki Lauda wird mit einem halben Punkt Vorsprung zum dritten Mal Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/21._Oktober"
+  },
+  {
+    "id": 10064,
+    "day": "10-22",
+    "year": 1975,
+    "text": "Die sowjetische Raumsonde Venera 9 landet auf der Venus und übermittelt erste Bilder von der Oberfläche.",
+    "source": "https://de.wikipedia.org/wiki/22._Oktober"
+  },
+  {
+    "id": 10065,
+    "day": "10-22",
+    "year": 1938,
+    "text": "Chester Carlson gelingt die erste Fotokopie einer Schriftvorlage.",
+    "source": "https://de.wikipedia.org/wiki/22._Oktober"
+  },
+  {
+    "id": 10066,
+    "day": "10-22",
+    "year": 1797,
+    "text": "André-Jacques Garnerin springt über dem Pariser Parc Monceau zum ersten Mal mit einem Fallschirm aus einem Heißluftballon.",
+    "source": "https://de.wikipedia.org/wiki/22._Oktober"
+  },
+  {
+    "id": 10067,
+    "day": "10-23",
+    "year": 1958,
+    "text": "Im Magazin Spirou erscheinen erstmals die Schlümpfe, zunächst in einer Nebenrolle.",
+    "source": "https://de.wikipedia.org/wiki/23._Oktober"
+  },
+  {
+    "id": 10068,
+    "day": "10-23",
+    "year": 1934,
+    "text": "Das italienische Wasserflugzeug M.C.72 stellt mit 709,209 km/h einen bis heute gültigen Weltrekord für Propeller-Wasserflugzeuge auf.",
+    "source": "https://de.wikipedia.org/wiki/23._Oktober"
+  },
+  {
+    "id": 10069,
+    "day": "10-23",
+    "year": 1906,
+    "text": "Alberto Santos-Dumont fliegt mit dem Motorflugzeug 14-bis 50 Meter weit und gewinnt den Preis für den ersten Motorflug über 25 Meter.",
+    "source": "https://de.wikipedia.org/wiki/23._Oktober"
+  },
+  {
+    "id": 10070,
+    "day": "10-24",
+    "year": 1946,
+    "text": "Mit einer Rakete aus White Sands entsteht das erste Foto der Erde aus dem Weltraum.",
+    "source": "https://de.wikipedia.org/wiki/24._Oktober"
+  },
+  {
+    "id": 10071,
+    "day": "10-24",
+    "year": 1996,
+    "text": "Das Action-Adventure Tomb Raider erscheint in Europa zuerst für den Sega Saturn.",
+    "source": "https://de.wikipedia.org/wiki/24._Oktober"
+  },
+  {
+    "id": 10072,
+    "day": "10-24",
+    "year": 1901,
+    "text": "Die 63-jährige Lehrerin Annie Taylor befährt als erster Mensch erfolgreich die Niagarafälle in einem Holzfass.",
+    "source": "https://de.wikipedia.org/wiki/24._Oktober"
+  },
+  {
+    "id": 10073,
+    "day": "10-25",
+    "year": 2020,
+    "text": "Lewis Hamilton gewinnt in Portugal seinen 92. Grand Prix und überbietet den Rekord von Michael Schumacher.",
+    "source": "https://de.wikipedia.org/wiki/25._Oktober"
+  },
+  {
+    "id": 10074,
+    "day": "10-25",
+    "year": 2001,
+    "text": "Microsoft veröffentlicht das Betriebssystem Windows XP.",
+    "source": "https://de.wikipedia.org/wiki/25._Oktober"
+  },
+  {
+    "id": 10075,
+    "day": "10-25",
+    "year": 2007,
+    "text": "Singapore Airlines absolviert den ersten Flug eines Airbus A380 mit Passagieren an Bord.",
+    "source": "https://de.wikipedia.org/wiki/25._Oktober"
+  },
+  {
+    "id": 10076,
+    "day": "10-26",
+    "year": 1861,
+    "text": "Johann Philipp Reis stellt in Frankfurt am Main ein Fernsprechgerät als Vorläufer des modernen Telefons vor.",
+    "source": "https://de.wikipedia.org/wiki/26._Oktober"
+  },
+  {
+    "id": 10077,
+    "day": "10-26",
+    "year": 1989,
+    "text": "Tim Burtons Batman startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/26._Oktober"
+  },
+  {
+    "id": 10078,
+    "day": "10-26",
+    "year": 1997,
+    "text": "Jacques Villeneuve wird mit seinem Williams-Renault in Jerez Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/26._Oktober"
+  },
+  {
+    "id": 10079,
+    "day": "10-27",
+    "year": 1962,
+    "text": "Dawn Fraser schwimmt die 100 m Freistil in 59,9 Sekunden – als erste Frau unter einer Minute.",
+    "source": "https://de.wikipedia.org/wiki/27._Oktober"
+  },
+  {
+    "id": 10080,
+    "day": "10-27",
+    "year": 1984,
+    "text": "Die Baikal-Amur-Magistrale in Sibirien wird mit dem Verlegen des Goldenen Verbindungsstücks eröffnet.",
+    "source": "https://de.wikipedia.org/wiki/27._Oktober"
+  },
+  {
+    "id": 10081,
+    "day": "10-27",
+    "year": 1986,
+    "text": "Im US-Bundesstaat Nevada wird der Great-Basin-Nationalpark ausgewiesen.",
+    "source": "https://de.wikipedia.org/wiki/27._Oktober"
+  },
+  {
+    "id": 10082,
+    "day": "10-28",
+    "year": 1886,
+    "text": "Die Freiheitsstatue in New York, ein Geschenk Frankreichs, wird eingeweiht.",
+    "source": "https://de.wikipedia.org/wiki/28._Oktober"
+  },
+  {
+    "id": 10083,
+    "day": "10-28",
+    "year": 1869,
+    "text": "Dmitri Mendelejew veröffentlicht das Periodensystem der Elemente.",
+    "source": "https://de.wikipedia.org/wiki/28._Oktober"
+  },
+  {
+    "id": 10084,
+    "day": "10-28",
+    "year": 1951,
+    "text": "Juan Manuel Fangio gewinnt den Großen Preis von Spanien und wird Formel-1-Weltmeister.",
+    "source": "https://de.wikipedia.org/wiki/28._Oktober"
+  },
+  {
+    "id": 10085,
+    "day": "10-29",
+    "year": 1969,
+    "text": "An der University of California in Los Angeles wird die erste Nachricht zwischen zwei weit entfernten Rechnern verschickt – das Internet ist geboren.",
+    "source": "https://de.wikipedia.org/wiki/29._Oktober"
+  },
+  {
+    "id": 10086,
+    "day": "10-29",
+    "year": 1959,
+    "text": "In der Erstausgabe des Comic-Magazins Pilote erscheint die erste Folge von Astérix.",
+    "source": "https://de.wikipedia.org/wiki/29._Oktober"
+  },
+  {
+    "id": 10087,
+    "day": "10-29",
+    "year": 1981,
+    "text": "Der Abenteuerfilm Jäger des verlorenen Schatzes startet in den deutschen Kinos.",
+    "source": "https://de.wikipedia.org/wiki/29._Oktober"
+  },
+  {
+    "id": 10088,
+    "day": "10-30",
+    "year": 1988,
+    "text": "Ayrton Senna steht nach dem Rennen in Suzuka zum ersten Mal als Formel-1-Weltmeister fest.",
+    "source": "https://de.wikipedia.org/wiki/30._Oktober"
+  },
+  {
+    "id": 10089,
+    "day": "10-30",
+    "year": 1990,
+    "text": "Im Eurotunnel zwischen Frankreich und England gelingt ein erster Durchstich.",
+    "source": "https://de.wikipedia.org/wiki/30._Oktober"
+  },
+  {
+    "id": 10090,
+    "day": "10-30",
+    "year": 1909,
+    "text": "Hans Grade gewinnt mit seinem Eindecker Libelle, dem ersten wirklich flugfähigen deutschen Motorflugzeug, den Lanz-Preis der Lüfte.",
+    "source": "https://de.wikipedia.org/wiki/30._Oktober"
+  },
+  {
+    "id": 10091,
+    "day": "10-31",
+    "year": 1956,
+    "text": "Das erste Flugzeug landet am Südpol.",
+    "source": "https://de.wikipedia.org/wiki/31._Oktober"
+  },
+  {
+    "id": 10093,
+    "day": "10-31",
+    "year": 1941,
+    "text": "Nach 14 Jahren Bauzeit wird das Mount Rushmore National Memorial für vollendet erklärt.",
+    "source": "https://de.wikipedia.org/wiki/31._Oktober"
+  }
+]

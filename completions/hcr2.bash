@@ -33,6 +33,7 @@ _hcr2_entity_commands()
         sheet) echo "create import player donations" ;;
         video) echo "list pull frames roster apply player chest" ;;
         distance) echo "list show weeks add delete" ;;
+        quote) echo "today posted sync check stock reminder" ;;
         donations) echo "add delete edit show stats under list" ;;
     esac
 }
@@ -90,6 +91,9 @@ _hcr2_flags()
         distance:weeks) echo "--num" ;;
         distance:add) echo "--player --km --year --week" ;;
         distance:delete) echo "--id" ;;
+        quote:today) echo "--date --for-post" ;;
+        quote:posted) echo "--date" ;;
+        quote:sync|quote:check) echo "--dir --history-dir" ;;
 
         donations:add) echo "--player --date --total" ;;
         donations:delete) echo "--id" ;;
@@ -127,7 +131,7 @@ _hcr2()
     fi
 
     if (( COMP_CWORD == 1 )); then
-        _hcr2_comp_words "vehicle player teamevent season match matchscore stats sheet video distance donations version help -h --help" "$cur"
+        _hcr2_comp_words "vehicle player teamevent season match matchscore stats sheet video distance donations quote version help -h --help" "$cur"
         return
     fi
 
