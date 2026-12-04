@@ -56,7 +56,7 @@ Three consumers sit on top of one SQLite database:
 
 `hcr2/cli/registry.py` holds `ENTITY_SPECS` — the single list of top-level entities
 (`vehicle`, `player`, `teamevent`, `season`, `match`, `matchscore`, `stats`, `sheet`, `video`,
-`distance`, `donations`, `version`), each mapping to a `modules/<entity>.py` that exposes `handle_command(cmd, args)`
+`distance`, `donations`, `quote`, `version`), each mapping to a `modules/<entity>.py` that exposes `handle_command(cmd, args)`
 and `print_help()`. `hcr2/cli/app.py` registers each spec both as a Typer command and in a hand-rolled
 `CliApp.dispatch`; `_should_use_legacy_dispatch` routes bare/`help`/unknown argv to the hand-rolled
 path and everything else through Typer with `allow_extra_args`/`ignore_unknown_options` — so Typer
@@ -897,6 +897,52 @@ Selectors und Skin-Tones rendern je nach Client ein oder zwei Spalten breit — 
 Tabelle, die nur manchmal ausgerichtet ist, ist schlechter als eine ohne Symbole. Zwei
 Tests halten das: einer prüft, dass Kopf, Trennlinie und Datenzeilen identische Breite
 haben (`WIDTH`), der zweite, dass die Kopfzeile reines ASCII ist.
+
+### Spruch des Tages und „Heute vor X Jahren“ (`quote`)
+
+Der Bot postet jeden Morgen um 07:00 (`quote_job` in `bot.py`, neben `birthday_job`)
+einen Spruch in `TEAMCHAT_CHANNEL_ID`, den Kanal des Match-Recaps. `hcr2/services/quotes.py`
+hält Auswahl und Prüfung, `hcr2/output/quotes.py` den deutschen Post,
+`.claude/skills/sprueche/SKILL.md` die Sammelanleitung.
+
+- **Die Sammlung steht in Git (`data/quotes/<kategorie>.json`), die Nutzung in der DB.**
+  Der Skill läuft im dev-Checkout, der prod-Bot liest die prod-DB — Sprüche, die nur in der
+  dev-DB stünden, kämen dort nie an. Deshalb wandern die Dateien mit dem Deploy, und der
+  Bot ruft vor jedem Post `quote sync`. Die **ids vergibt die Datei**, nicht SQLite: sie
+  müssen in beiden DBs gleich sein, und eine Korrektur am Text behält so ihre Historie.
+  Ein Spruch, der aus der Datei verschwindet, wird deaktiviert, nie gelöscht
+  (`quote_post` hängt mit `RESTRICT` daran).
+- **Echt statt ausgedacht ist eine Regel im Code, soweit Code sie prüfen kann:** ohne
+  Autor und ohne Quell-URL lehnt `quote check` ab, und eine Übersetzung muss ihr Original
+  tragen (`translation` `published`/`own`; der Post zeigt es klein darunter). Ob die
+  Zuschreibung stimmt, kann nur die Quelle sagen — deshalb Wikiquote mit seinen
+  Abschnitten für Fälschlich-Zugeschriebenes, und der Rohtext statt einer
+  WebFetch-Zusammenfassung, die den Wortlaut glättet.
+- **Dubletten sind eine Eigenschaft der Sammlung** und werden dort gefunden, bevor etwas
+  committet ist: exakt über den normalisierten Text (auch Original gegen Original, also
+  derselbe Spruch in zweiter Übersetzung) und unscharf über `SequenceMatcher`. Der
+  unscharfe Teil ist quadratisch und läuft nur in `check`; `sync` läuft täglich und
+  macht den billigen. `tests/test_quotes.py` lässt `check` über die echte Sammlung laufen.
+- **Ein Tag, ein Spruch** (`quote_post.post_date` ist Primärschlüssel): `today` wählt
+  einmal und liefert danach denselben. `today --for-post` ist **leer**, sobald
+  `posted_at` gesetzt ist — darauf verlässt sich der Bot, ein Neustart am selben Tag postet
+  also nicht doppelt. `quote posted` setzt den Haken erst nach dem Senden.
+- **Auswahl:** erst nie gepostete, montags bevorzugt `motivation`, freitags `humor`. Ist
+  alles verbraucht, kommen die Sprüche zurück, aber nur aus dem am längsten
+  ungenutzten Viertel (`RECYCLE_SHARE`). Montags erinnert `quote reminder` im
+  Admin-Channel, wenn höchstens `LOW_STOCK` (14) ungenutzte übrig sind; sonst gibt es
+  nichts aus, und der Bot postet nur, was gedruckt wurde.
+- **„Heute vor X Jahren“ ist ein zweiter Block im selben Post, keine Kategorie**
+  (`hcr2/services/history.py`, `data/history/<MM>.json`, Migration `0005`): ein Ereignis
+  passt an genau einem Tag im Jahr, als Kategorie würde es entweder die Sprüche
+  verdrängen oder am falschen Tag kommen. Ein Tag ohne Ereignis ist einfach nur der
+  Spruch. Gewählt wird je Datum einmal (`history_post`), zuerst nie gepostete, sonst das
+  am längsten zurückliegende. Nur positive Ereignisse: der Skill wählt aus, und
+  `negative_word()` lehnt in `check`/`sync` jedes Ereignis mit Krieg, Tod, Unglück & Co.
+  ab — ein fröhliches „Guten Morgen“ über einem Luftangriff ist der eine Fehler, den das
+  Feature nicht machen darf. Kurze Wörter („tod“, „brand“) greifen nur als ganzes Wort,
+  sonst fiele „Brandenburger Tor“ durch. Eine kaputte Ereignisdatei hält die Sprüche
+  nicht auf; `sync` meldet ❌, schreibt die Sprüche aber trotzdem.
 
 ### Secrets
 

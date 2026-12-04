@@ -1,0 +1,184 @@
+[
+  {
+    "id": 1,
+    "text": "Mögen hätt' ich schon wollen, aber dürfen hab ich mich nicht getraut!",
+    "lang": "de",
+    "author": "Karl Valentin",
+    "author_info": "Münchner Komiker",
+    "source": "https://de.wikiquote.org/wiki/Karl_Valentin",
+    "category": "humor"
+  },
+  {
+    "id": 2,
+    "text": "Die Zukunft war früher auch besser.",
+    "lang": "de",
+    "author": "Karl Valentin",
+    "author_info": "Münchner Komiker",
+    "source": "https://de.wikiquote.org/wiki/Karl_Valentin",
+    "category": "humor"
+  },
+  {
+    "id": 3,
+    "text": "Er würgte eine Klapperschlang,\nbis ihre Klapper schlapper klang.",
+    "lang": "de",
+    "author": "Heinz Erhardt",
+    "author_info": "deutscher Komiker",
+    "source": "https://de.wikiquote.org/wiki/Heinz_Erhardt",
+    "category": "humor"
+  },
+  {
+    "id": 4,
+    "text": "Möpse sind mit Hunden nicht zu vergleichen. Sie vereinigen die Vorzüge von Kindern, Katzen, Fröschen und Mäusen.",
+    "lang": "de",
+    "author": "Loriot",
+    "author_info": "deutscher Humorist",
+    "source": "https://de.wikiquote.org/wiki/Loriot",
+    "category": "humor"
+  },
+  {
+    "id": 5,
+    "text": "Musik wird oft nicht schön gefunden,\nWeil sie stets mit Geräusch verbunden.",
+    "lang": "de",
+    "author": "Wilhelm Busch",
+    "author_info": "deutscher Dichter und Zeichner",
+    "source": "https://de.wikiquote.org/wiki/Wilhelm_Busch",
+    "category": "humor"
+  },
+  {
+    "id": 12,
+    "text": "Ich bin nicht der Größte; ich bin der doppelt Größte. Ich schlage sie nicht nur k.o., ich bestimme auch die Runde.",
+    "original": "I'm not the greatest; I'm the double greatest. Not only do I knock 'em out, I pick the round",
+    "lang": "en",
+    "translation": "own",
+    "author": "Muhammad Ali",
+    "author_info": "US-Boxweltmeister",
+    "source": "https://en.wikiquote.org/wiki/Muhammad_Ali",
+    "category": "humor"
+  },
+  {
+    "id": 33,
+    "text": "Ich geb' euch kurze Antworten, dann müsst ihr nicht so viel schreiben.",
+    "lang": "de",
+    "author": "Lukas Podolski",
+    "author_info": "Fußball-Weltmeister 2014",
+    "source": "https://de.wikiquote.org/wiki/Lukas_Podolski",
+    "category": "humor"
+  },
+  {
+    "id": 34,
+    "text": "Polnisch, deutsch, mit den Händen. Hauptsache, der Paß kommt, und der Ball ist im Tor.",
+    "lang": "de",
+    "author": "Lukas Podolski",
+    "author_info": "Fußball-Weltmeister 2014",
+    "source": "https://de.wikiquote.org/wiki/Lukas_Podolski",
+    "category": "humor"
+  },
+  {
+    "id": 35,
+    "text": "25 Jahre alt und schon keine Ziele mehr.",
+    "lang": "de",
+    "author": "Mehmet Scholl",
+    "author_info": "Fußball-Europameister 1996, über sich selbst nach dem Titel",
+    "source": "https://de.wikiquote.org/wiki/Mehmet_Scholl",
+    "category": "humor"
+  },
+  {
+    "id": 36,
+    "text": "Wie soll ich einem Blinden erklären, was Farbe ist.",
+    "lang": "de",
+    "author": "Jürgen Klopp",
+    "author_info": "Fußballtrainer, auf die Frage eines Schalke-Fans, wie man Meister wird",
+    "source": "https://de.wikiquote.org/wiki/Jürgen_Klopp",
+    "category": "humor"
+  },
+  {
+    "id": 37,
+    "text": "Ich war mal dünn, ziemlich lustig, vor allem aber: weg!",
+    "lang": "de",
+    "author": "Hape Kerkeling",
+    "author_info": "Komiker",
+    "source": "https://de.wikiquote.org/wiki/Hape_Kerkeling",
+    "category": "humor"
+  },
+  {
+    "id": 38,
+    "text": "Hey, halten Sie mal kurz das Lenkrad. Ich muss mich an zwei Stellen auf einmal kratzen!",
+    "lang": "de",
+    "author": "Homer Simpson",
+    "author_info": "aus „Die Simpsons“",
+    "source": "https://de.wikiquote.org/wiki/Die_Simpsons",
+    "category": "humor"
+  },
+  {
+    "id": 39,
+    "text": "Versuchen ist der erste Schritt zum Versagen.",
+    "lang": "de",
+    "author": "Homer Simpson",
+    "author_info": "aus „Die Simpsons“",
+    "source": "https://de.wikiquote.org/wiki/Die_Simpsons",
+    "category": "humor"
+  },
+  {
+    "id": 40,
+    "text": "Straßen? Wo wir hinfahren, brauchen wir keine... Straßen!",
+    "lang": "de",
+    "author": "Doc Brown",
+    "author_info": "aus „Zurück in die Zukunft“",
+    "source": "https://de.wikiquote.org/wiki/Zurück_in_die_Zukunft_(Film)",
+    "category": "humor"
+  },
+  {
+    "id": 41,
+    "text": "Immer lächeln und winken, Männer!",
+    "lang": "de",
+    "author": "Skipper",
+    "author_info": "aus „Madagascar“",
+    "source": "https://de.wikiquote.org/wiki/Madagascar_(Film)",
+    "category": "humor"
+  },
+  {
+    "id": 42,
+    "text": "Wenn das ein Witz sein soll, dann ist er nicht komisch. Und ich weiß, was komisch ist, ich bin ein Clownfisch.",
+    "lang": "de",
+    "author": "Marlin",
+    "author_info": "aus „Findet Nemo“",
+    "source": "https://de.wikiquote.org/wiki/Findet_Nemo",
+    "category": "humor"
+  },
+  {
+    "id": 43,
+    "text": "Ich hab 'ne Wasserallergie...",
+    "lang": "de",
+    "author": "Seepferdchen Sheldon",
+    "author_info": "aus „Findet Nemo“",
+    "source": "https://de.wikiquote.org/wiki/Findet_Nemo",
+    "category": "humor"
+  },
+  {
+    "id": 44,
+    "text": "Ich bin mit der Gesamtsituation unzufrieden!",
+    "lang": "de",
+    "author": "Ranger",
+    "author_info": "aus „Der Schuh des Manitu“",
+    "source": "https://de.wikiquote.org/wiki/Der_Schuh_des_Manitu",
+    "category": "humor"
+  },
+  {
+    "id": 45,
+    "text": "Jetzt geht jeder noch mal aufs Klo und dann reiten wir los.",
+    "lang": "de",
+    "author": "Santa Maria",
+    "author_info": "aus „Der Schuh des Manitu“",
+    "source": "https://de.wikiquote.org/wiki/Der_Schuh_des_Manitu",
+    "category": "humor"
+  },
+  {
+    "id": 46,
+    "text": "Ui toll, vergib mir, wenn ich vor Freude nicht in die Luft springe - ich hab's im Kreuz, weißt du?",
+    "lang": "de",
+    "author": "Scar",
+    "author_info": "aus „Der König der Löwen“",
+    "source": "https://de.wikiquote.org/wiki/Der_König_der_Löwen",
+    "category": "humor"
+  }
+]

@@ -11,6 +11,7 @@ from modules import (
     match,
     matchscore,
     player,
+    quote,
     season,
     sheet,
     stats,
@@ -72,6 +73,7 @@ ENTITY_SPECS: tuple[EntitySpec, ...] = (
     EntitySpec("video", "Read match results from a final standings video", module=video),
     EntitySpec("distance", "Weekly kilometres from the distance chest", module=distance),
     EntitySpec("donations", "Manage Research Lab donations", module=donations),
+    EntitySpec("quote", "Quote of the day for the team chat", module=quote),
     EntitySpec(
         "version",
         "Print version",

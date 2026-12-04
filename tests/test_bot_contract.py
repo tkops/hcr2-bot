@@ -17,7 +17,9 @@ import types
 from pathlib import Path
 from unittest import mock
 
-from modules import player, stats
+import asyncio
+
+from modules import player, quote, stats
 from tests.support import TemporaryDatabaseTestCase
 
 
@@ -34,6 +36,7 @@ def _import_bot():
             "ADMIN_CHANNEL_IDS": [2],
             "LEADER_ROLE_IDS": [3],
             "BIRTHDAY_CHANNEL_ID": 4,
+            "TEAMCHAT_CHANNEL_ID": 5,
         }
     }
     stub.NEXTCLOUD_AUTH = ("user", "password")
@@ -233,3 +236,60 @@ class BroomShortcutTests(TemporaryDatabaseTestCase):
 
         source = (Path(__file__).resolve().parent.parent / "bot.py").read_text(encoding="utf-8")
         self.assertIn('if sub == "broom" and not (leader and in_admin_channel):', source)
+
+
+class QuoteOfTheDayContractTests(TemporaryDatabaseTestCase):
+    """The bot posts whatever `quote today --for-post` prints, and nothing when it is empty."""
+
+    def run_job(self, outputs: dict) -> tuple[list, list, list]:
+        calls, sent, admin_sent = [], [], []
+
+        async def fake_run(args):
+            calls.append(args)
+            return bot.CliResult(outputs.get(tuple(args), ""), ok=True)
+
+        class Channel:
+            def __init__(self, sink):
+                self.sink = sink
+
+            async def send(self, text, **kwargs):
+                self.sink.append(text)
+
+        channels = {bot.TEAMCHAT_CHANNEL_ID: Channel(sent), bot.ADMIN_CHANNEL_IDS[0]: Channel(admin_sent)}
+        with mock.patch.object(bot, "run_hcr2", fake_run), \
+                mock.patch.object(bot.client, "get_channel", side_effect=channels.get):
+            asyncio.run(bot.post_quote_now())
+        return calls, sent, admin_sent
+
+    def test_the_text_is_posted_and_then_marked(self) -> None:
+        calls, sent, _ = self.run_job({("quote", "today", "--for-post"): "☀️ **Guten Morgen**\n> „x“\n"})
+        self.assertEqual(sent, ["☀️ **Guten Morgen**\n> „x“"])
+        self.assertEqual(calls[0], ["quote", "sync"])
+        self.assertIn(["quote", "posted"], calls)
+
+    def test_empty_output_means_already_posted(self) -> None:
+        calls, sent, _ = self.run_job({})
+        self.assertEqual(sent, [])
+        self.assertNotIn(["quote", "posted"], calls)
+
+    def test_the_reminder_goes_to_the_leaders_only_when_printed(self) -> None:
+        _, _, admin = self.run_job({
+            ("quote", "today", "--for-post"): "text",
+            ("quote", "reminder"): "📚 Nur noch 3 ungenutzte Sprüche",
+        })
+        self.assertEqual(admin, ["📚 Nur noch 3 ungenutzte Sprüche"])
+
+    def test_for_post_is_empty_once_posted_through_the_real_cli(self) -> None:
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "q.json").write_text(json.dumps([{
+                "id": 1, "text": "Ein Satz.", "lang": "de", "author": "Karl Valentin",
+                "source": "https://de.wikiquote.org/wiki/Karl_Valentin", "category": "humor",
+            }]), encoding="utf-8")
+            self.capture_stdout(quote.handle_command, "sync", ["--dir", tmp])
+        first = self.capture_stdout(quote.handle_command, "today", ["--for-post"])
+        self.assertIn("„Ein Satz.“", first)
+        self.capture_stdout(quote.handle_command, "posted", [])
+        self.assertEqual(self.capture_stdout(quote.handle_command, "today", ["--for-post"]), "")

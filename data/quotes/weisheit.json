@@ -1,0 +1,58 @@
+[
+  {
+    "id": 15,
+    "text": "Die Leute, die niemals Zeit haben, tun am wenigsten.",
+    "lang": "de",
+    "author": "Georg Christoph Lichtenberg",
+    "author_info": "deutscher Physiker und Aphoristiker",
+    "source": "https://de.wikiquote.org/wiki/Georg_Christoph_Lichtenberg",
+    "category": "weisheit"
+  },
+  {
+    "id": 17,
+    "text": "Zu große Hast macht ungeschickt.",
+    "lang": "de",
+    "author": "Wilhelm Busch",
+    "author_info": "deutscher Dichter und Zeichner",
+    "source": "https://de.wikiquote.org/wiki/Wilhelm_Busch",
+    "category": "weisheit"
+  },
+  {
+    "id": 18,
+    "text": "Es lohnt sich doch, ein wenig lieb zu sein\nUnd alles auf das Einfachste zu schrauben.",
+    "lang": "de",
+    "author": "Joachim Ringelnatz",
+    "author_info": "deutscher Dichter und Kabarettist",
+    "source": "https://de.wikiquote.org/wiki/Joachim_Ringelnatz",
+    "category": "weisheit"
+  },
+  {
+    "id": 19,
+    "text": "Alter ist, was immer du denkst, dass es ist. Du bist so alt, wie du dich fühlst.",
+    "original": "Age is whatever you think it is. You are as old as you think you are.",
+    "lang": "en",
+    "translation": "own",
+    "author": "Muhammad Ali",
+    "author_info": "US-Boxweltmeister",
+    "source": "https://en.wikiquote.org/wiki/Muhammad_Ali",
+    "category": "weisheit"
+  },
+  {
+    "id": 47,
+    "text": "Das Leben ist wie eine Schachtel Pralinen - man weiß nie, was man kriegt.",
+    "lang": "de",
+    "author": "Forrest Gump",
+    "author_info": "aus „Forrest Gump“",
+    "source": "https://de.wikiquote.org/wiki/Forrest_Gump",
+    "category": "weisheit"
+  },
+  {
+    "id": 48,
+    "text": "Jeder Mensch sucht nach Halt. Dabei liegt der einzige Halt im Loslassen.",
+    "lang": "de",
+    "author": "Hape Kerkeling",
+    "author_info": "Komiker, in „Ich bin dann mal weg“",
+    "source": "https://de.wikiquote.org/wiki/Hape_Kerkeling",
+    "category": "weisheit"
+  }
+]

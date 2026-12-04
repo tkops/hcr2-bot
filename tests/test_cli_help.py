@@ -59,6 +59,7 @@ class CliHelpSmokeTests(unittest.TestCase):
             "video",
             "distance",
             "donations",
+            "quote",
             "version",
         ):
             self.assertIn(entity, result.stdout)
@@ -99,6 +100,7 @@ class CliHelpSmokeTests(unittest.TestCase):
             "video": "roster [--match <match_id>]",
             "distance": "weeks [--num <weeks>]",
             "donations": "under",
+            "quote": "today [--date <yyyy-mm-dd>] [--for-post]",
         }
         for entity, expected_command in entities.items():
             with self.subTest(entity=entity):
@@ -119,6 +121,7 @@ class CliHelpSmokeTests(unittest.TestCase):
             ("video", "roster"),
             ("distance", "weeks"),
             ("donations", "list"),
+            ("quote", "today"),
         )
         for entity, command in commands:
             with self.subTest(entity=entity, command=command):
