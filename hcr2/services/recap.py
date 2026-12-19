@@ -18,10 +18,17 @@ Three of those yardsticks are not free choices:
 * **Score sums compare only inside one team event.** Different events have different
   tracks - 2.27M team total in one, 1.62M in the next, with the same people driving.
   That is why `event_matches` carries the sums and nothing outside the event does.
+
+And one list is about the *praise itself* rather than the match: the same strong
+drivers would be named after every match, so `praise_candidates` names those who have
+not been in a recap for `PRAISE_WINDOW_DAYS`, each with a hook that is true for this
+match. Only true hooks - nobody gets praised for something the sheet does not show;
+the spread comes from time, since sooner or later everybody beats their own average.
 """
 from __future__ import annotations
 
 import statistics
+from datetime import date, timedelta
 
 from hcr2.models.recap import (
     AbsentEntry,
@@ -30,6 +37,8 @@ from hcr2.models.recap import (
     MatchRecap,
     OpponentMeeting,
     PodiumEntry,
+    PraiseCandidate,
+    PraiseMarkResult,
     RecordEntry,
 )
 from hcr2.repositories import matches as match_repo
@@ -63,6 +72,16 @@ MIN_MATCHES_FOR_RECORD = 5
 NEWCOMER_MATCHES = 5
 # Earlier meetings with the same opponent, newest kept.
 OPPONENT_HISTORY_LIMIT = 4
+# Who counts as "praised recently". A rolling window rather than the calendar month:
+# on the 1st everybody would be unpraised again, and the first matches of a month would
+# hand out names at random while nobody is left by its end.
+PRAISE_WINDOW_DAYS = 30
+# Candidates shown; the text names one or two of them, more is a list nobody reads.
+PRAISE_CANDIDATE_LIMIT = 6
+# A run of driven matches worth a mention. Counts this match.
+STREAK_MIN = 10
+# How far back a run is counted - beyond this it is "STREAK_CAP+" anyway.
+STREAK_CAP = 100
 
 
 def build_recap(match_id: int) -> MatchRecap:
@@ -93,9 +112,8 @@ def build_recap(match_id: int) -> MatchRecap:
     bests = recap_repo.personal_bests(match.start, match_id)
 
     podium = _podium(driven, previous, start=match.start, match_id=match_id, bests=bests)
-    improvements, pace = _improvements(
-        driven, start=match.start, match_id=match_id, median_score=median_score
-    )
+    recent = recap_repo.previous_scores(match.start, match_id, IMPROVEMENT_BASIS)
+    improvements, pace = _improvements(driven, previous=recent, median_score=median_score)
     if pace is None:
         notes.append(
             "no team pace could be measured (too few drivers with history) - "
@@ -118,6 +136,19 @@ def build_recap(match_id: int) -> MatchRecap:
         for row in event_rows
     ]
     position = next((i for i, m in enumerate(event_matches, start=1) if m.is_current), len(event_matches))
+
+    named = {e.player_id for e in podium} | {e.player_id for e in improvements} | {
+        e.player_id for e in records
+    }
+    praise = _praise_candidates(
+        driven,
+        match=match,
+        recent=recent,
+        bests=bests,
+        median_score=median_score,
+        position=position,
+        named=named,
+    )
 
     history = recap_repo.opponent_history(match.opponent, match_id)
     opponent_history = [
@@ -157,6 +188,11 @@ def build_recap(match_id: int) -> MatchRecap:
         opponent_history=opponent_history,
         season_wins=wins,
         season_matches=played,
+        praise_candidates=praise["candidates"],
+        praise_window_days=PRAISE_WINDOW_DAYS,
+        praised_recently=praise["recently"],
+        unpraised_without_hook=praise["without_hook"],
+        unpraised_more=praise["more"],
         notes=notes,
     )
 
@@ -212,8 +248,7 @@ def _podium(driven, previous_ids: list[int], *, start: str, match_id: int, bests
     return entries
 
 
-def _improvements(driven, *, start: str, match_id: int, median_score: int):
-    previous = recap_repo.previous_scores(start, match_id, IMPROVEMENT_BASIS)
+def _improvements(driven, *, previous: dict[int, list[int]], median_score: int):
     ratios: dict[int, tuple[float, int, int]] = {}
     for pid, _name, score, _points, _absent, _checkin in driven:
         history = previous.get(pid, [])
@@ -262,3 +297,81 @@ def _records(driven, *, bests: dict) -> list[RecordEntry]:
             )
     entries.sort(key=lambda entry: entry.score - entry.previous_best, reverse=True)
     return entries
+
+
+def _praise_candidates(driven, *, match, recent, bests, median_score: int, position: int, named: set[int]) -> dict:
+    last = recap_repo.last_praised(match.start, match.id)
+    cutoff = (date.fromisoformat(match.start[:10]) - timedelta(days=PRAISE_WINDOW_DAYS)).isoformat()
+    streaks = recap_repo.driven_streaks(match.start, match.id, STREAK_CAP)
+    event = recap_repo.event_drives(match.teamevent_id, match.start, match.id)
+
+    recently = 0
+    without_hook = 0
+    candidates: list[PraiseCandidate] = []
+    for pid, name, score, _points, _absent, _checkin in driven:
+        if last.get(pid, "") >= cutoff:
+            recently += 1
+            continue
+        if pid in named:
+            # Podium, improvement or record: already has its own line above.
+            continue
+        hooks = _hooks(
+            score,
+            played=bests.get(pid, (0, 0))[1],
+            history=recent.get(pid, []),
+            median_score=median_score,
+            position=position,
+            event_drives=event.get(pid, 0),
+            streak=streaks.get(pid, 0),
+        )
+        if not hooks:
+            without_hook += 1
+            continue
+        candidates.append(
+            PraiseCandidate(player_id=pid, name=name, score=score, hooks=hooks, last_praised=last.get(pid))
+        )
+
+    # Longest without a mention first - never named before anybody. On a tie the lower
+    # score first: the strong drivers get named through the podium anyway, this list is
+    # for those whose run would never make it into a recap on merit alone.
+    candidates.sort(key=lambda c: (c.last_praised or "", c.score))
+    return {
+        "candidates": candidates[:PRAISE_CANDIDATE_LIMIT],
+        "recently": recently,
+        "without_hook": without_hook,
+        "more": max(0, len(candidates) - PRAISE_CANDIDATE_LIMIT),
+    }
+
+
+def _hooks(score: int, *, played: int, history: list[int], median_score: int, position: int,
+           event_drives: int, streak: int) -> list[str]:
+    hooks: list[str] = []
+    if played < NEWCOMER_MATCHES:
+        hooks.append(f"match {played + 1} for this player")
+    if len(history) >= MIN_HISTORY:
+        average = int(statistics.mean(history))
+        if score > average:
+            hooks.append(f"above own {len(history)}-match average ({average})")
+    if score > median_score:
+        hooks.append(f"above this match's median ({median_score})")
+    if position >= 2 and event_drives == position - 1:
+        hooks.append(f"drove all {position} matches of this event")
+    run = streak + 1
+    if run >= STREAK_MIN:
+        label = f"{STREAK_CAP}+" if streak >= STREAK_CAP else str(run)
+        hooks.append(f"{label} matches in a row without missing one")
+    return hooks
+
+
+def mark_praised(match_id: int, player_ids: list[int]) -> PraiseMarkResult:
+    """All or nothing: an id that is not in this match is a typo, and a half-written
+    marking would be harder to notice than a refused one."""
+    if match_repo.get_match(match_id) is None:
+        return PraiseMarkResult(status="NO_MATCH", match_id=match_id)
+    roster = {row[0] for row in recap_repo.fetch_match_rows(match_id)}
+    wanted = list(dict.fromkeys(player_ids))
+    unknown = [pid for pid in wanted if pid not in roster]
+    if unknown:
+        return PraiseMarkResult(status="UNKNOWN_PLAYERS", match_id=match_id, unknown=unknown)
+    added = recap_repo.mark_praised(match_id, wanted)
+    return PraiseMarkResult(status="OK", match_id=match_id, added=added, already=len(wanted) - added)

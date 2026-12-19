@@ -33,7 +33,7 @@ USAGE_EDIT = (
 )
 USAGE_SHOW = "Usage: match show <id> | --id <id>"
 USAGE_DELETE = "Usage: match delete <id> | --id <id>"
-USAGE_RECAP = "Usage: match recap <id> | --id <id> [--json]"
+USAGE_RECAP = "Usage: match recap <id> | --id <id> [--json] [--praised <id,id,...>]"
 
 
 def handle_command(cmd: str, args: list[str]) -> None:
@@ -65,6 +65,7 @@ def print_help() -> None:
             ("edit --id ID [--teamevent ID] [--season NUM] [--start YYYY-MM-DD] [--opponent NAME] [--score N] [--scoreopp N]", "Edit one match"),
             ("show --id <id>", "Show one match"),
             ("recap --id <id> [--json]", "Facts for a team-chat post about a finished match"),
+            ("recap --id <id> --praised <id,id,...>", "Mark the players a posted recap named"),
             ("list [--season <n>|--all]", "List matches"),
             ("delete --id <id>", "Delete one match"),
         ],
@@ -118,9 +119,22 @@ def _handle_show(args: list[str]) -> None:
 
 
 def _handle_recap(args: list[str]) -> None:
+    praised: list[int] | None = None
+    if "--praised" in args:
+        index = args.index("--praised")
+        raw = args[index + 1] if index + 1 < len(args) else ""
+        values = [part.strip() for part in raw.split(",") if part.strip()]
+        praised = [parse_int(part) for part in values]
+        if not praised or any(pid is None for pid in praised):
+            print(USAGE_RECAP)
+            return
+        args = args[:index] + args[index + 2:]
     match_id = _extract_match_id([arg for arg in args if arg != "--json"])
     if match_id is None:
         print(USAGE_RECAP)
+        return
+    if praised is not None:
+        recap_output.print_praise_marked(recap_service.mark_praised(match_id, praised))
         return
     result = recap_service.build_recap(match_id)
     if result.status == "NO_MATCH":

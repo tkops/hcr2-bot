@@ -201,6 +201,120 @@ class EventContextTests(RecapTestCase):
         self.assertEqual([entry.match_id for entry in recap.opponent_history], [1])
 
 
+class PraiseTests(RecapTestCase):
+    """Who has not been named in a recap for a while. In the fixture P10, P15 and P11
+    stand on the podium (P15 also improved), so P12 and P13 are what is left - here
+    both drive a little above their own average, which is their hook."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        with sqlite3.connect(self.db_path) as conn:
+            # One strong earlier match each, so that the target run beats the average
+            # without being a personal best (which would give them a line of their own).
+            conn.execute("UPDATE matchscore SET score = 40000 WHERE match_id = 100 AND player_id = 12")
+            conn.execute("UPDATE matchscore SET score = 30000 WHERE match_id = 100 AND player_id = 13")
+            conn.execute("UPDATE matchscore SET score = 33000 WHERE match_id = ? AND player_id = 12", (TARGET,))
+            conn.execute("UPDATE matchscore SET score = 23000 WHERE match_id = ? AND player_id = 13", (TARGET,))
+
+    def _praise(self, match_id: int, *player_ids: int) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.executemany(
+                "INSERT INTO praise (match_id, player_id) VALUES (?, ?)",
+                [(match_id, pid) for pid in player_ids],
+            )
+
+    def _old_match(self, match_id: int, start: str) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(
+                "INSERT INTO match (id, teamevent_id, season_number, start, opponent, score_ladys, score_opponent)"
+                " VALUES (?, 2, 1, ?, 'Old', 1, 0)",
+                (match_id, start),
+            )
+
+    def test_the_podium_has_its_own_lines_and_is_not_a_candidate(self) -> None:
+        recap = recap_service.build_recap(TARGET)
+        self.assertEqual([c.player_id for c in recap.praise_candidates], [13, 12])
+        self.assertEqual(recap.praise_candidates[0].hooks, ["above own 5-match average (22000)"])
+
+    def test_named_within_the_window_is_left_out_and_counted(self) -> None:
+        self._praise(104, 12)
+        recap = recap_service.build_recap(TARGET)
+        self.assertEqual([c.player_id for c in recap.praise_candidates], [13])
+        self.assertEqual(recap.praised_recently, 1)
+
+    def test_named_before_the_window_is_back_with_its_date(self) -> None:
+        self._old_match(90, "2021-04-01")
+        self._praise(90, 12)
+        candidate = next(c for c in recap_service.build_recap(TARGET).praise_candidates if c.player_id == 12)
+        self.assertEqual(candidate.last_praised, "2021-04-01")
+
+    def test_never_named_comes_first_then_the_lower_score(self) -> None:
+        """The strong drivers get named through the podium anyway; this list is for
+        the ones who would never make it into a recap on merit alone."""
+        self._old_match(90, "2021-04-01")
+        self._praise(90, 13)
+        self.assertEqual([c.player_id for c in recap_service.build_recap(TARGET).praise_candidates], [12, 13])
+
+    def test_marking_this_match_does_not_change_its_own_sheet(self) -> None:
+        before = recap_service.build_recap(TARGET)
+        recap_service.mark_praised(TARGET, [12, 13])
+        self.assertEqual(recap_service.build_recap(TARGET), before)
+
+    def test_no_true_hook_means_no_candidate(self) -> None:
+        """Nobody is praised for something the sheet does not show - P13 drove exactly
+        their own average, below the median, and has no long run: nothing to say."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("UPDATE matchscore SET score = 20000 WHERE match_id = ? AND player_id = 13", (TARGET,))
+        recap = recap_service.build_recap(TARGET)
+        self.assertNotIn(13, [c.player_id for c in recap.praise_candidates])
+        self.assertEqual(recap.unpraised_without_hook, 1)
+
+    def test_hooks_are_true_statements(self) -> None:
+        hooks = recap_service._hooks(
+            30000, played=3, history=[20000, 22000, 24000], median_score=25000,
+            position=1, event_drives=0, streak=9,
+        )
+        self.assertEqual(hooks, [
+            "match 4 for this player",
+            "above own 3-match average (22000)",
+            "above this match's median (25000)",
+            "10 matches in a row without missing one",
+        ])
+        self.assertEqual(
+            recap_service._hooks(10000, played=50, history=[20000] * 5, median_score=25000,
+                                 position=1, event_drives=0, streak=recap_service.STREAK_CAP),
+            [f"{recap_service.STREAK_CAP}+ matches in a row without missing one"],
+        )
+
+    def test_a_run_counts_roster_rows_only_and_stops_at_a_miss(self) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("UPDATE matchscore SET score = 0 WHERE match_id = 101 AND player_id = 12")
+            conn.execute("DELETE FROM matchscore WHERE match_id = 103 AND player_id = 12")
+        from hcr2.repositories import recap as recap_repo
+        streaks = recap_repo.driven_streaks("2021-06-15", TARGET, 100)
+        self.assertEqual(streaks[12], 2)  # 104 and 102; 103 had no row, 101 was a miss
+        self.assertEqual(streaks[10], 5)
+
+    def test_marking_is_all_or_nothing(self) -> None:
+        result = recap_service.mark_praised(TARGET, [12, 999])
+        self.assertEqual((result.status, result.unknown), ("UNKNOWN_PLAYERS", [999]))
+        with sqlite3.connect(self.db_path) as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM praise").fetchone()[0], 0)
+
+    def test_marking_twice_counts_the_repeat(self) -> None:
+        self.assertEqual(recap_service.mark_praised(TARGET, [12, 13]).added, 2)
+        again = recap_service.mark_praised(TARGET, [12, 12, 11])
+        self.assertEqual((again.added, again.already), (1, 1))
+
+    def test_marking_an_unknown_match(self) -> None:
+        self.assertEqual(recap_service.mark_praised(9999, [12]).status, "NO_MATCH")
+
+    def test_the_sheet_says_how_to_mark(self) -> None:
+        text = self.capture_stdout(recap_output.print_recap, recap_service.build_recap(TARGET))
+        self.assertIn(f"match recap --id {TARGET} --praised", text)
+        self.assertIn("P13", text.split("💬", 1)[1])
+
+
 class StatusTests(RecapTestCase):
     def test_unknown_match(self) -> None:
         self.assertEqual(recap_service.build_recap(9999).status, "NO_MATCH")

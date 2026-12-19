@@ -387,6 +387,20 @@ Drei Maßstäbe, ohne die das Blatt nur Zahlen wäre:
   Größenordnung: an derselben Mannschaft 2,27 Mio. im einen Event und 1,62 Mio. im
   nächsten. Deshalb trägt nur `event_matches` die Summen, und nichts außerhalb.
 
+**Wer gelobt wurde, steht in der DB** (`praise`, Migration `0006`), damit über einen
+Monat fast jede einmal genannt wird und nicht immer dieselben Starken. Der Skill
+vermerkt nach dem echten Post alle Genannten mit `match recap --id <id> --praised <ids>`;
+das Faktenblatt zeigt im `💬`-Block, wer seit `PRAISE_WINDOW_DAYS` (30, rollierend statt
+Kalendermonat — am 1. wäre sonst jede wieder „ungelobt") nicht vorkam. Drei Regeln:
+**nur mit wahrem Aufhänger** (`_hooks`: über dem eigenen Schnitt, über dem Median, alle
+Matches des Events, Serie ab `STREAK_MIN`, Neuzugang) — wer keinen hat, wird nur gezählt;
+gestreut wird über die Zeit, nicht durch erfundenes Lob. **Nie genannt zuerst, bei
+Gleichstand der niedrigere Score**, denn die Starken kommen übers Treppchen ohnehin vor.
+Und **vor diesem Match** im `(start, id)`-Sinn: der Vermerk für ein Match ändert dessen
+eigenes Blatt nicht, ein zweiter Lauf liefert dasselbe. Tabelle in der DB statt in
+`tmp/`: nur dort liegt sie neben den Matchscores in prod und im Backup. `CASCADE` statt
+`RESTRICT`, weil es Buchführung über einen Post ist, keine Ergebnisdaten.
+
 Was **nicht** in den Teamchat geht, steht im Skill: Namen von Fehlenden. Der Kanal ist
 öffentlich fürs Team, die Fehlzeiten gehören in `stats broom` im Leader-Channel. Das
 Faktenblatt trennt die Gründe trotzdem sauber (`away` / `checkin` / `no-show`), weil
@@ -932,6 +946,11 @@ hält Auswahl und Prüfung, `hcr2/output/quotes.py` den deutschen Post,
   ungenutzten Viertel (`RECYCLE_SHARE`). Montags erinnert `quote reminder` im
   Admin-Channel, wenn höchstens `LOW_STOCK` (14) ungenutzte übrig sind; sonst gibt es
   nichts aus, und der Bot postet nur, was gedruckt wurde.
+- **`chucknorris` ist die eine Kategorie ohne Autor** (`JOKE_CATEGORIES`): anonyme
+  Internet-Witze *über* ihn, also kein „— Chuck Norris“ darunter, sondern
+  `🥋 Chuck-Norris-Fakt: …`. Quelle ist `api.chucknorris.io` mit einem Link je Witz —
+  die Datenbank ist ungefiltert, die Auswahl im Skill entsprechend streng. Mittwochs
+  bevorzugt.
 - **„Heute vor X Jahren“ ist ein zweiter Block im selben Post, keine Kategorie**
   (`hcr2/services/history.py`, `data/history/<MM>.json`, Migration `0005`): ein Ereignis
   passt an genau einem Tag im Jahr, als Kategorie würde es entweder die Sprüche

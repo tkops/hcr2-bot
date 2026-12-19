@@ -32,12 +32,16 @@ from hcr2.timestamps import utc_now
 
 DATA_DIR = REPO_ROOT / "data" / "quotes"
 
-CATEGORIES = ("humor", "motivation", "weisheit", "teamgeist", "sport")
+CATEGORIES = ("humor", "motivation", "weisheit", "teamgeist", "sport", "chucknorris")
+# Jokes *about* someone, not quotes *by* them: posted without an author line, since
+# "— Chuck Norris" under an anonymous internet joke would be a false attribution.
+JOKE_CATEGORIES = ("chucknorris",)
 TRANSLATIONS = ("none", "published", "own")
 
-# Monday wants a push into the week, Friday a laugh; the other days take anything.
+# Monday wants a push into the week, Wednesday is Chuck Norris day, Friday a laugh;
+# the other days take anything.
 # A preference, not a rule: an exhausted category falls back to the whole pool.
-WEEKDAY_CATEGORY = {0: "motivation", 4: "humor"}
+WEEKDAY_CATEGORY = {0: "motivation", 2: "chucknorris", 4: "humor"}
 
 MAX_TEXT_LEN = 350
 SIMILARITY_THRESHOLD = 0.85

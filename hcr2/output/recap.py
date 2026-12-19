@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 
-from hcr2.models.recap import MatchRecap
+from hcr2.models.recap import MatchRecap, PraiseMarkResult
 from hcr2.services import recap as recap_service
 
 
@@ -56,12 +56,17 @@ def print_recap(recap: MatchRecap) -> None:
     _print_podium(recap)
     _print_improvements(recap)
     _print_records(recap)
+    _print_praise(recap)
     _print_event(recap)
     _print_opponent_history(recap)
     for note in recap.notes:
         print(f"⚠️  {note}")
     print()
     print("ℹ️  Facts, not a post: write the team-chat text from these, do not copy them.")
+    print(
+        f"ℹ️  After posting, mark everybody the text names: "
+        f"match recap --id {recap.match_id} --praised <id,id,...>"
+    )
 
 
 def _print_participation(recap: MatchRecap) -> None:
@@ -86,7 +91,7 @@ def _print_podium(recap: MatchRecap) -> None:
         return
     print("🏆 Podium")
     for entry in recap.podium:
-        line = f"   {entry.rank}. {entry.name:<18} {entry.score:>6} ({entry.points} pts)"
+        line = f"   {entry.rank}. {entry.name:<18} {entry.score:>6} ({entry.points} pts)  #{entry.player_id}"
         print(line)
         print(f"      {_podium_context(entry)}")
         if entry.is_newcomer:
@@ -123,7 +128,7 @@ def _print_improvements(recap: MatchRecap) -> None:
         print()
         return
     for entry in recap.improvements:
-        print(f"   {entry.name:<18} {entry.score:>6}  {entry.ratio:.2f}x team pace")
+        print(f"   {entry.name:<18} {entry.score:>6}  {entry.ratio:.2f}x team pace  #{entry.player_id}")
         place = (
             f"{entry.vs_match_median:+} vs this match's median"
             if entry.vs_match_median
@@ -143,9 +148,43 @@ def _print_records(recap: MatchRecap) -> None:
     for entry in recap.records:
         print(
             f"   {entry.name:<18} {entry.score:>6}  beats the old best of {entry.previous_best} "
-            f"({entry.matches_played} matches driven)"
+            f"({entry.matches_played} matches driven)  #{entry.player_id}"
         )
     print()
+
+
+def _print_praise(recap: MatchRecap) -> None:
+    days = recap.praise_window_days
+    print(f"💬 Not named in a recap for {days} days - pick one or two")
+    print(
+        f"   {recap.praised_recently} of {recap.drivers} drivers were named in the last {days} days; "
+        "podium, improvements and records above have their own lines"
+    )
+    if not recap.praise_candidates:
+        print("   nobody else with a hook this time")
+    for entry in recap.praise_candidates:
+        when = f"last named {entry.last_praised}" if entry.last_praised else "never named"
+        print(f"   {entry.name:<18} {entry.score:>6}  #{entry.player_id}  ({when})")
+        print(f"      {'; '.join(entry.hooks)}")
+    if recap.unpraised_more:
+        print(f"   ... {recap.unpraised_more} more with a hook")
+    if recap.unpraised_without_hook:
+        print(f"   {recap.unpraised_without_hook} more not named lately, nothing true to say this time")
+    print()
+
+
+def print_praise_marked(result: PraiseMarkResult) -> None:
+    if result.status == "NO_MATCH":
+        print_no_match(result.match_id)
+        return
+    if result.status == "UNKNOWN_PLAYERS":
+        ids = ", ".join(str(pid) for pid in result.unknown)
+        print(f"❌ Not in match {result.match_id}: {ids} - nothing was marked.")
+        return
+    line = f"✅ Marked {result.added} player(s) as named in the recap of match {result.match_id}"
+    if result.already:
+        line += f" ({result.already} already marked)"
+    print(line + ".")
 
 
 def _print_event(recap: MatchRecap) -> None:

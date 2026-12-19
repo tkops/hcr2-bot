@@ -1,6 +1,6 @@
 ---
 name: sprueche
-description: Sprüche des Tages und "Heute vor X Jahren"-Ereignisse für den Morgenpost im Teamchat sammeln - echte, belegte Zitate bekannter Personen und Filmfiguren (deutsch und international, vor allem lustig, für ein junges Publikum) nach data/quotes/, positive historische Ereignisse je Kalendertag nach data/history/, alles auf Deutsch und ohne Dubletten. Nutzen, wenn die Sammlung aufgefüllt werden soll, egal wie formuliert ("/sprueche", "neue Sprüche sammeln", "Spruch des Tages auffüllen", "die Sprüche gehen aus", "mehr lustige Zitate", "20 neue Sprüche Kategorie Motivation", "Ereignisse für Januar", "heute vor x Jahren auffüllen", "es fehlen Ereignisse").
+description: Sprüche des Tages und "Heute vor X Jahren"-Ereignisse für den Morgenpost im Teamchat sammeln - echte, belegte Zitate bekannter Personen und Filmfiguren sowie Chuck-Norris-Fakten (deutsch und international, vor allem lustig, für ein junges Publikum) nach data/quotes/, positive historische Ereignisse je Kalendertag nach data/history/, alles auf Deutsch und ohne Dubletten. Nutzen, wenn die Sammlung aufgefüllt werden soll, egal wie formuliert ("/sprueche", "neue Sprüche sammeln", "Spruch des Tages auffüllen", "die Sprüche gehen aus", "mehr lustige Zitate", "20 neue Sprüche Kategorie Motivation", "Ereignisse für Januar", "mehr Chuck-Norris-Witze", "heute vor x Jahren auffüllen", "es fehlen Ereignisse").
 ---
 
 # Sprüche des Tages sammeln
@@ -82,7 +82,7 @@ Gute Fundgruben, ungefähr in dieser Reihenfolge:
 - **international**: Douglas Adams, Terry Pratchett, Groucho Marx, Mark Twain (nur
   Belegtes, Twain ist ein Magnet für Falschzitate).
 
-Die Kategorien steuern nur den Wochentag (Mo `motivation`, Fr `humor`). Auch `weisheit`,
+Die Kategorien steuern nur den Wochentag (Mo `motivation`, Mi `chucknorris`, Fr `humor`). Auch `weisheit`,
 `motivation` und `teamgeist` dürfen lustig sein — „Tue es, oder tue es nicht. Es gibt
 kein Versuchen.“ von Yoda ist besser als jeder Aphorismus.
 
@@ -149,6 +149,24 @@ Dem User die neuen Sprüche als Liste zeigen (Text, Autor, Kategorie, Quelle) un
 welche du selbst übersetzt hast. In die DB kommen sie über `python3 hcr2.py quote sync`
 (dev) bzw. über den Bot vor jedem Post. Nach prod kommen sie **nur über Git**, und
 committet wird erst, wenn der User das sagt.
+
+## Chuck-Norris-Fakten (Kategorie `chucknorris`)
+
+Die Ausnahme von „echtes Zitat einer bekannten Person“: anonyme Internet-Witze **über**
+Chuck Norris. Deshalb steht unter ihnen kein Autor — „— Chuck Norris“ wäre eine falsche
+Zuschreibung —, der Post zeigt sie als `🥋 Chuck-Norris-Fakt: …`. Mittwochs bevorzugt.
+
+- **Quelle:** `https://api.chucknorris.io` — jeder Witz hat dort einen festen Link, der in
+  `source` steht. Suchen: `curl -s -A "hcr2-bot-quotes/1.0" "https://api.chucknorris.io/jokes/search?query=<wort>"`
+  (ohne eigenen User-Agent antwortet die API Python mit 403).
+- **Streng aussortieren** — die Datenbank ist ungefiltert, eine Stichprobe von sechs
+  Witzen enthielt schon einen Vergewaltigungs- und einen Urin-Witz. Kategorien `explicit`,
+  `political`, `religion` nie; dazu keine Gewalt gegen Menschen oder Tiere
+  (Roundhouse-Kick gegen Naturgesetze ist ok), Tod, Sex, Körperausscheidungen, Alkohol,
+  Nationalitäten, Frauen-/Männer-Witze, Witze auf Kosten anderer Promis, US-Kontext, nur
+  englisch funktionierende Wortspiele, Varianten derselben Pointe.
+- **Eintrag:** `"author": "Chuck-Norris-Fakt"`, `"author_info": "Internet-Witz"`,
+  `"lang": "en"`, `"translation": "own"`, englischer Text exakt in `original`.
 
 ## Teil 2: „Heute vor X Jahren“
 

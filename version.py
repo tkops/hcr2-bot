@@ -1,6 +1,8 @@
-VERSION = "1.31.0"
+VERSION = "1.33.0"
 
 HISTORY = [
+    ("1.33.0", "2026-12-19", "Recap: merkt sich, wer im Teamchat gelobt wurde (match recap --praised), und schlaegt im Faktenblatt Ladys vor, die seit 30 Tagen nicht genannt wurden - jeweils mit einem wahren Aufhaenger"),
+    ("1.32.0", "2026-12-19", "Spruch des Tages: Chuck-Norris-Fakten als eigene Kategorie, mittwochs bevorzugt, ohne falsche Autorenzeile"),
     ("1.31.0", "2026-12-04", "Spruch des Tages: der Bot postet jeden Morgen um 07:00 ein belegtes Zitat (Sport, Comedy, Filmfiguren - fuer ein junges Publikum) in den Teamchat, darunter ein positives Ereignis des Kalendertags (Heute vor X Jahren), und merkt sich, was schon lief; Sammlung in data/quotes/ und data/history/, neuer Skill /sprueche zum Auffuellen"),
     ("1.30.0", "2026-09-28", "broom: neue Spalte DC - x, wenn im Profil ein Discord-Name hinterlegt ist; zaehlt nicht mit"),
     ("1.29.0", "2026-09-23", "Nach dem Match zwei Posts: Siegerpodest-Bild in den Podest-Kanal (mit Pruefung, ob schon jemand eins gepostet hat) und ein Recap-Text in den Teamchat; match recap liefert dafuer die Fakten - Treppchen mit Haeufigkeit und Matchzahl, Steigerungen gegen das Teamtempo, Bestleistungen - und schreibt niemandem ein Geschlecht zu; post_discord.py kann Bilder anhaengen und kennt die Kanaele podium und teamchat"),
