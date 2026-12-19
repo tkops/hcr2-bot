@@ -352,6 +352,15 @@ dabei gilt:
   hängen jemandem ein Schild um, und das kann im Teamchat als Spitze ankommen. `regular`
   im Faktenblatt ist eine Aussage über die *Liste*, keine Vokabel für den Text: Name,
   Zahl, fertig. Dasselbe gilt für Vergleiche zwischen zwei Ladys.
+- **Ein bis zwei Namen aus „Not named in a recap for 30 days"** (`💬`). Dort stehen
+  Ladys, die seit 30 Tagen in keinem Recap vorkamen und diesmal gefahren sind — die,
+  die nie genannt wurden, zuerst, bei Gleichstand der niedrigere Score. Ziel der
+  Teamleitung: über einen Monat soll fast jede einmal genannt werden, auch wenn es
+  fürs Treppchen nicht reicht. Gelobt wird mit dem **Aufhänger, der dabeisteht**
+  („über dem eigenen Schnitt", „31 Matches am Stück dabei") und mit nichts anderem;
+  wer dort keinen hat, wird diesmal nicht genannt. Nicht von oben abschreiben, sondern
+  einen Satz draus machen, der zum Rest passt — und nicht als „auch mal erwähnt"
+  markieren, das wäre ein Trostpreis.
 - **Eine bis drei Steigerungen**, mit absoluten Scores statt Prozenten. Steht bei einer
   ein großer Abstand unter dem Match-Median dabei, ist es eine Erholung und keine
   Spitzenleistung — dann entsprechend formulieren.
@@ -372,6 +381,19 @@ python3 scripts/post_discord.py --mode <dev|prod> --channel teamchat \
 Wieder: Text zeigen, **auf Bestätigung warten**, dann ohne `--dry-run`. Wenn der Nutzer
 etwas anders haben will, wird der Text geändert und nicht nachträglich ein zweiter Post
 hinterhergeschickt.
+
+**Nach dem Senden vermerken, wer genannt wurde** — alle Namen aus dem Text, auch das
+Treppchen und die Steigerungen, nicht nur die aus dem `💬`-Block. Die ids stehen im
+Faktenblatt hinter jedem Namen (`#89`):
+
+```bash
+python3 hcr2.py match recap --id <id> --praised 89,433,449,675
+```
+
+Erst **nach** dem echten Post, nicht nach `--dry-run`: ein verworfener Entwurf soll
+niemanden als „schon gelobt" zählen. Eine id, die nicht in diesem Match steht, lehnt der
+Befehl ab und schreibt dann gar nichts. Doppelt vermerken schadet nicht. Gelesen wird
+das im nächsten Recap; es gehört in dieselbe DB wie die Matchscores, also in prod.
 
 ## Modus Zwischenstand (die Uhr läuft noch)
 

@@ -64,6 +64,30 @@ class RecordEntry:
 
 
 @dataclass(frozen=True)
+class PraiseCandidate:
+    """Drove this match, was not named in a recap for a while, and has something true
+    and positive to say about them - even when it is not podium material."""
+
+    player_id: int
+    name: str
+    score: int
+    # Short English facts, strongest first; the text picks one.
+    hooks: list[str]
+    # Start date of the last match whose recap named this player; None means never.
+    last_praised: str | None
+
+
+@dataclass(frozen=True)
+class PraiseMarkResult:
+    # OK | NO_MATCH | UNKNOWN_PLAYERS
+    status: str
+    match_id: int
+    added: int = 0
+    already: int = 0
+    unknown: list[int] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class AbsentEntry:
     player_id: int
     name: str
@@ -127,4 +151,11 @@ class MatchRecap:
     opponent_history: list[OpponentMeeting] = field(default_factory=list)
     season_wins: int = 0
     season_matches: int = 0
+    # Drivers of this match not named in a recap within `praise_window_days`, best
+    # hook first, capped; the rest without any hook is only counted.
+    praise_candidates: list[PraiseCandidate] = field(default_factory=list)
+    praise_window_days: int = 0
+    praised_recently: int = 0
+    unpraised_without_hook: int = 0
+    unpraised_more: int = 0
     notes: list[str] = field(default_factory=list)

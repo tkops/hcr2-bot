@@ -215,3 +215,94 @@ def season_record(season_number: int, start: str, match_id: int) -> tuple[int, i
         )
         wins, total = cur.fetchone()
         return int(wins), int(total)
+
+
+def last_praised(start: str, match_id: int) -> dict[int, str]:
+    """player_id -> start date of the latest match before this one whose recap named them.
+
+    "Before" in the usual ``(start, id)`` order, so re-running the recap of a match that
+    has already been marked gives the same sheet as before the marking.
+    """
+    with connect_db() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            SELECT pr.player_id, MAX(m.start)
+            FROM praise pr
+            JOIN match m ON m.id = pr.match_id
+            WHERE m.start < ? OR (m.start = ? AND m.id < ?)
+            GROUP BY pr.player_id
+            """,
+            (start, start, match_id),
+        )
+        return {int(pid): str(day) for pid, day in cur.fetchall()}
+
+
+def driven_streaks(start: str, match_id: int, limit: int) -> dict[int, int]:
+    """player_id -> matches driven in a row right before this one (capped at `limit`).
+
+    Counts roster rows only: a match without a row for the player (not yet in the team,
+    or away from the roster) neither extends nor breaks the run.
+    """
+    with connect_db() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            SELECT player_id, score FROM (
+                SELECT ms.player_id, ms.score,
+                       ROW_NUMBER() OVER (
+                           PARTITION BY ms.player_id
+                           ORDER BY m.start DESC, m.id DESC
+                       ) AS rn
+                FROM matchscore ms
+                JOIN match m ON m.id = ms.match_id
+                WHERE m.start < ? OR (m.start = ? AND m.id < ?)
+            )
+            WHERE rn <= ?
+            ORDER BY player_id, rn
+            """,
+            (start, start, match_id, limit),
+        )
+        streaks: dict[int, int] = {}
+        broken: set[int] = set()
+        for player_id, score in cur.fetchall():
+            pid = int(player_id)
+            streaks.setdefault(pid, 0)
+            if pid in broken:
+                continue
+            if score > 0:
+                streaks[pid] += 1
+            else:
+                broken.add(pid)
+        return streaks
+
+
+def event_drives(teamevent_id: int, start: str, match_id: int) -> dict[int, int]:
+    """player_id -> driven matches of this team event before this one."""
+    with connect_db() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            SELECT ms.player_id, COUNT(*)
+            FROM matchscore ms
+            JOIN match m ON m.id = ms.match_id
+            WHERE m.teamevent_id = ? AND ms.score > 0
+              AND (m.start < ? OR (m.start = ? AND m.id < ?))
+            GROUP BY ms.player_id
+            """,
+            (teamevent_id, start, start, match_id),
+        )
+        return {int(pid): int(count) for pid, count in cur.fetchall()}
+
+
+def mark_praised(match_id: int, player_ids: list[int]) -> int:
+    """Record the players a posted recap named; returns how many were new."""
+    with connect_db() as conn:
+        cur = conn.cursor()
+        before = conn.total_changes
+        cur.executemany(
+            "INSERT OR IGNORE INTO praise (match_id, player_id) VALUES (?, ?)",
+            [(match_id, pid) for pid in player_ids],
+        )
+        conn.commit()
+        return conn.total_changes - before
