@@ -932,6 +932,11 @@ hält Auswahl und Prüfung, `hcr2/output/quotes.py` den deutschen Post,
   ungenutzten Viertel (`RECYCLE_SHARE`). Montags erinnert `quote reminder` im
   Admin-Channel, wenn höchstens `LOW_STOCK` (14) ungenutzte übrig sind; sonst gibt es
   nichts aus, und der Bot postet nur, was gedruckt wurde.
+- **`chucknorris` ist die eine Kategorie ohne Autor** (`JOKE_CATEGORIES`): anonyme
+  Internet-Witze *über* ihn, also kein „— Chuck Norris“ darunter, sondern
+  `🥋 Chuck-Norris-Fakt: …`. Quelle ist `api.chucknorris.io` mit einem Link je Witz —
+  die Datenbank ist ungefiltert, die Auswahl im Skill entsprechend streng. Mittwochs
+  bevorzugt.
 - **„Heute vor X Jahren“ ist ein zweiter Block im selben Post, keine Kategorie**
   (`hcr2/services/history.py`, `data/history/<MM>.json`, Migration `0005`): ein Ereignis
   passt an genau einem Tag im Jahr, als Kategorie würde es entweder die Sprüche

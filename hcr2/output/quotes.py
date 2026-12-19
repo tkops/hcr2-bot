@@ -11,7 +11,7 @@ from datetime import date
 
 from hcr2.models.quote import HistoryEvent, Quote
 from hcr2.services.history import years_ago
-from hcr2.services.quotes import CATEGORIES, LOW_STOCK, CheckResult, StockResult, SyncResult, TodayResult
+from hcr2.services.quotes import CATEGORIES, JOKE_CATEGORIES, LOW_STOCK, CheckResult, StockResult, SyncResult, TodayResult
 
 
 MAX_LISTED_ERRORS = 20
@@ -31,6 +31,11 @@ def format_post(quote: Quote, day: date, event: HistoryEvent | None = None) -> s
     lines = [f"☀️ **{GREETINGS.get(day.weekday(), DEFAULT_GREETING)}**", ""]
     speakers = _dialog(quote.text)
     author_info = quote.author_info
+    if quote.category in JOKE_CATEGORIES:
+        lines += _format_joke(quote)
+        if event is not None:
+            lines += ["", format_event(event, day)]
+        return "\n".join(lines)
     if speakers:
         # A dialog has no single speaker to put in quotation marks: each line gets its
         # name in bold, and "(Dialog mit …)" in the author line would only repeat it.
@@ -51,6 +56,14 @@ def format_post(quote: Quote, day: date, event: HistoryEvent | None = None) -> s
     if event is not None:
         lines += ["", format_event(event, day)]
     return "\n".join(lines)
+
+
+def _format_joke(quote: Quote) -> list[str]:
+    lines = [f"> 🥋 **Chuck-Norris-Fakt:** {quote.text}"]
+    if quote.original:
+        note = " · eigene Übersetzung" if quote.translation == "own" else ""
+        lines.append(f"-# Original: „{' '.join(quote.original.split())}“{note}")
+    return lines
 
 
 _DIALOG_LINE = re.compile(r"^([^:\n]{1,40}):\s+(.+)$")

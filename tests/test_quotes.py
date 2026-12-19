@@ -200,6 +200,25 @@ class QuoteOfTheDayTests(TemporaryDatabaseTestCase):
         self.assertNotIn("„Calvin:", text)
         self.assertNotIn("Dialog mit", text)
 
+    def test_a_chuck_norris_fact_is_not_attributed_to_chuck_norris(self) -> None:
+        self.collection([_entry(
+            1, "Chuck Norris hat bis unendlich gezählt. Zweimal.", lang="en", category="chucknorris",
+            original="Chuck Norris counted to infinity. Twice.", translation="own",
+            author="Chuck-Norris-Fakt", author_info="Internet-Witz",
+            source="https://api.chucknorris.io/jokes/abc",
+        )])
+        text = quote_output.format_post(quote_service.today(TUESDAY).post.quote, TUESDAY)
+        self.assertIn("> 🥋 **Chuck-Norris-Fakt:** Chuck Norris hat bis unendlich gezählt. Zweimal.", text)
+        self.assertNotIn("— **", text)
+        self.assertIn("-# Original: „Chuck Norris counted to infinity. Twice.“ · eigene Übersetzung", text)
+
+    def test_wednesday_is_chuck_norris_day(self) -> None:
+        self.collection([
+            _entry(1, "Humor eins, ein lustiger Satz."),
+            _entry(2, "Chuck Norris kann Drehtüren zuschlagen.", category="chucknorris"),
+        ])
+        self.assertEqual(quote_service.today(date(2026, 12, 9), rng=random.Random(1)).post.quote.id, 2)
+
     def test_a_two_line_poem_is_not_mistaken_for_a_dialog(self) -> None:
         self.collection([_entry(1, "Er würgte eine Klapperschlang,\nbis ihre Klapper schlapper klang.")])
         text = quote_output.format_post(quote_service.today(TUESDAY).post.quote, TUESDAY)
