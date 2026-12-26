@@ -42,6 +42,10 @@ TRANSLATIONS = ("none", "published", "own")
 # the other days take anything.
 # A preference, not a rule: an exhausted category falls back to the whole pool.
 WEEKDAY_CATEGORY = {0: "motivation", 2: "chucknorris", 4: "humor"}
+# The other direction, and this one is a rule: a category listed here stays out of the
+# draw on every other weekday. Without it the jokes, a third of the unused pool, turned
+# up on the free days as well. Only when nothing else exists at all do they step in.
+CATEGORY_ONLY_ON = {"chucknorris": 2}
 
 MAX_TEXT_LEN = 350
 SIMILARITY_THRESHOLD = 0.85
@@ -99,6 +103,7 @@ class TodayResult:
 class StockResult:
     unused: int
     active: int
+    everyday_unused: int  # without CATEGORY_ONLY_ON: what the other days can draw from
     categories: list[QuoteCategoryStats]
     remind: bool
     history_gaps: list[str] = field(default_factory=list)
@@ -223,6 +228,10 @@ def today(day: date | None = None, *, rng: random.Random | None = None) -> Today
     if not pool:
         return TodayResult(status="EMPTY")
 
+    # Before the unused/recycled split: a used-up everyday pool repeats its own quotes
+    # rather than falling back to jokes that belong to another day.
+    pool = [item for item in pool if _allowed_on(item[0], day)] or pool
+
     rng = rng or random.Random()
     preferred = WEEKDAY_CATEGORY.get(day.weekday())
     unused = [quote for quote, last_used in pool if last_used is None]
@@ -245,6 +254,10 @@ def today(day: date | None = None, *, rng: random.Random | None = None) -> Today
     )
 
 
+def _allowed_on(quote: Quote, day: date) -> bool:
+    return CATEGORY_ONLY_ON.get(quote.category, day.weekday()) == day.weekday()
+
+
 def mark_posted(day: date | None = None) -> bool:
     day = day or date.today()
     return quote_repo.mark_posted(day.isoformat(), utc_now()) > 0
@@ -254,12 +267,14 @@ def stock(day: date | None = None) -> StockResult:
     day = day or date.today()
     categories = quote_repo.category_stats()
     unused = sum(row.unused for row in categories)
+    everyday_unused = sum(row.unused for row in categories if row.category not in CATEGORY_ONLY_ON)
     history_gaps = history_service.gaps(day, HISTORY_REMINDER_DAYS)
     return StockResult(
         unused=unused,
         active=sum(row.active for row in categories),
+        everyday_unused=everyday_unused,
         categories=categories,
-        remind=day.weekday() == REMINDER_WEEKDAY and (unused <= LOW_STOCK or bool(history_gaps)),
+        remind=day.weekday() == REMINDER_WEEKDAY and (everyday_unused <= LOW_STOCK or bool(history_gaps)),
         history_gaps=history_gaps,
     )
 

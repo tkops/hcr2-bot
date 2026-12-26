@@ -162,10 +162,13 @@ def print_reminder(result: StockResult) -> None:
     if not result.remind:
         return
     situations = []
-    if result.unused == 0:
+    if result.everyday_unused == 0:
         situations.append("Alle Sprüche des Tages sind aufgebraucht, es werden schon alte wiederholt.")
-    elif result.unused <= LOW_STOCK:
-        situations.append(f"Nur noch {result.unused} ungenutzte Sprüche des Tages (Grenze {LOW_STOCK}).")
+    elif result.everyday_unused <= LOW_STOCK:
+        situations.append(
+            f"Nur noch {result.everyday_unused} ungenutzte Sprüche des Tages "
+            f"(Grenze {LOW_STOCK}, ohne Chuck-Norris-Fakten)."
+        )
     if result.history_gaps:
         situations.append(f"Für {len(result.history_gaps)} der nächsten Tage fehlt ein „Heute vor X Jahren“.")
     print(f"📚 {' '.join(situations)} Bitte mit dem Skill `/sprueche` Nachschub sammeln.")
