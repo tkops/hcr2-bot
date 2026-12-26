@@ -154,7 +154,7 @@ committet wird erst, wenn der User das sagt.
 
 Die Ausnahme von „echtes Zitat einer bekannten Person“: anonyme Internet-Witze **über**
 Chuck Norris. Deshalb steht unter ihnen kein Autor — „— Chuck Norris“ wäre eine falsche
-Zuschreibung —, der Post zeigt sie als `🥋 Chuck-Norris-Fakt: …`. Mittwochs bevorzugt.
+Zuschreibung —, der Post zeigt sie als `🥋 Chuck-Norris-Fakt: …`. Nur mittwochs.
 
 - **Quelle:** `https://api.chucknorris.io` — jeder Witz hat dort einen festen Link, der in
   `source` steht. Suchen: `curl -s -A "hcr2-bot-quotes/1.0" "https://api.chucknorris.io/jokes/search?query=<wort>"`

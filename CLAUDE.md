@@ -949,8 +949,11 @@ hält Auswahl und Prüfung, `hcr2/output/quotes.py` den deutschen Post,
 - **`chucknorris` ist die eine Kategorie ohne Autor** (`JOKE_CATEGORIES`): anonyme
   Internet-Witze *über* ihn, also kein „— Chuck Norris“ darunter, sondern
   `🥋 Chuck-Norris-Fakt: …`. Quelle ist `api.chucknorris.io` mit einem Link je Witz —
-  die Datenbank ist ungefiltert, die Auswahl im Skill entsprechend streng. Mittwochs
-  bevorzugt.
+  die Datenbank ist ungefiltert, die Auswahl im Skill entsprechend streng. **Nur
+  mittwochs** (`CATEGORY_ONLY_ON`), und das ist anders als `WEEKDAY_CATEGORY` eine Regel und
+  keine Vorliebe: nur bevorzugt, kamen die Witze auch an drei von vier freien Tagen, weil
+  sie ein Drittel der ungenutzten Sprüche stellen. Die Nachfüll-Erinnerung zählt sie
+  deshalb nicht mit, sonst verdecken sie, dass die übrigen ausgehen.
 - **„Heute vor X Jahren“ ist ein zweiter Block im selben Post, keine Kategorie**
   (`hcr2/services/history.py`, `data/history/<MM>.json`, Migration `0005`): ein Ereignis
   passt an genau einem Tag im Jahr, als Kategorie würde es entweder die Sprüche

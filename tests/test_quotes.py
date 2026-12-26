@@ -219,6 +219,26 @@ class QuoteOfTheDayTests(TemporaryDatabaseTestCase):
         ])
         self.assertEqual(quote_service.today(date(2026, 12, 9), rng=random.Random(1)).post.quote.id, 2)
 
+    def test_chuck_norris_stays_out_of_every_other_weekday(self) -> None:
+        self.collection(
+            [_entry(1, "Humor eins, ein lustiger Satz.")]
+            + [_entry(i, f"Chuck Norris Witz {i} {'x' * i}.", category="chucknorris") for i in range(2, 40)]
+        )
+        # Six days, one everyday quote: it repeats rather than letting a joke in.
+        for day in (7, 8, 10, 11, 12, 13):
+            self.assertEqual(quote_service.today(date(2026, 12, day)).post.quote.id, 1)
+        self.assertEqual(quote_service.today(date(2026, 12, 9)).post.quote.category, "chucknorris")
+
+    @mock.patch.object(history_service, "gaps", return_value=[])
+    def test_unused_jokes_do_not_hide_a_low_stock(self, _gaps) -> None:
+        self.collection(
+            [_entry(1, "Humor eins, ein lustiger Satz.")]
+            + [_entry(i, f"Chuck Norris Witz {i} {'x' * i}.", category="chucknorris") for i in range(2, 40)]
+        )
+        result = quote_service.stock(MONDAY)
+        self.assertTrue(result.remind)
+        self.assertIn("Nur noch 1 ungenutzte", self.capture_stdout(lambda: quote_output.print_reminder(result)))
+
     def test_a_two_line_poem_is_not_mistaken_for_a_dialog(self) -> None:
         self.collection([_entry(1, "Er würgte eine Klapperschlang,\nbis ihre Klapper schlapper klang.")])
         text = quote_output.format_post(quote_service.today(TUESDAY).post.quote, TUESDAY)
