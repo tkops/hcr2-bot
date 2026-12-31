@@ -105,6 +105,18 @@ Die Namen im Video weichen regelmäßig von der DB ab:
 
 Unsichere Zuordnungen in `note` festhalten — sie erscheinen in der Vorschautabelle.
 
+**Gelbe Zeile, die zu niemandem im Kader passt:** erst Umbenennung ausschließen, dann in
+den Kanälen aus [Schritt 5a](#5a-unklarheiten-über-einzelne-spieler-die-drei-kanäle)
+nachsehen. Ist es ein Neuzugang, wird er angelegt — zusammen mit der Bestätigung aus
+Schritt 7, nicht vorher.
+
+**Neu angelegt wird, wer in der Rangliste des Match-Videos steht** — auch mit Score „--":
+eingeloggt und nicht gefahren ist eine Teilnahme und bekommt die übliche Zeile
+(`score` 0, `points` 0, `checkin` 1). **Nicht** angelegt wird, wer zwar im Team ist, aber
+noch gar nicht mitfahren konnte (Beitritt nach Matchstart) und deshalb nicht in der
+Rangliste steht. Ein Beitritts-Screenshot im Kanal allein reicht also nicht: viele Neue
+sind nach Stunden wieder weg, und jede davon wäre eine Karteileiche im Kader.
+
 ### 5. Nicht gefahrene Spielerinnen
 
 - **Gar nicht in der Rangliste**: `score` 0, `points` 0. Kommt regelmäßig vor, ist kein
@@ -115,6 +127,34 @@ Unsichere Zuordnungen in `note` festhalten — sie erscheinen in der Vorschautab
 `absent` weglassen, wenn es dafür keinen konkreten Beleg gibt: dann leitet
 `matchscore` es aus den Abwesenheitsdaten der Spielerin ab. Nur setzen, wenn das Video
 oder der Auftrag es hergibt.
+
+### 5a. Unklarheiten über einzelne Spieler: die drei Kanäle
+
+Drei Kanäle auf dem prod-Server erklären, was das Video nicht erklären kann:
+
+| Kanal | ID | Beantwortet |
+|---|---|---|
+| teambeitritt | `1035131140144635986` | Ist der unbekannte Name neu? Seit wann, mit welcher Garage Power? (meist Screenshots) |
+| team-verlassen | `1096693910555861013` | Ist die Fehlende gegangen oder rausgeworfen worden? |
+| verhindert | `1027871354801893387` | Hat sich die Fehlende abgemeldet? |
+
+```bash
+python3 scripts/read_discord.py --mode prod --channel <id> --since <matchstart minus ein paar Tage>
+```
+
+**Nur bei einer konkreten Unklarheit über einzelne Spieler lesen**, also bei einer nicht
+zuzuordnenden Zeile oder einer unerklärten `[Not in standings]`-Meldung — und dann nur den
+Kanal, der die Frage beantwortet. Geht alles auf, bleiben sie zu: nicht vorsorglich
+durchsehen, nicht zusammenfassen, keinen Kaderabgleich daraus machen (dafür ist
+[[player-video]] da).
+
+- **Nur lesen, nie dort posten.**
+- Beiträge sind Hinweise, kein Beweis: nicht jeder Abgang wird gemeldet. Bleibt es
+  unklar, den Nutzer fragen.
+- Was daraus folgt (deaktivieren, Abwesenheit eintragen, anlegen), mit Beleg vorschlagen
+  und erst nach Bestätigung schreiben. Gekickte bekommen keine 0/0-Zeile.
+- `--mode prod` gilt auch im dev-Checkout: die Kanäle gibt es nur dort. Bei
+  `403 Missing Access` fehlen dem Bot die Leserechte — melden, nicht umgehen.
 
 ### 6. Ergebnisse schreiben
 
@@ -176,7 +216,7 @@ sondern jeden Punkt einordnen:
 | Art | Was er bedeutet | Was du tun sollst |
 |---|---|---|
 | `[Opponent]` / `[Name]` | Video und DB schreiben denselben Namen anders | Vorgeschlagenen Befehl zeigen, **nicht** selbst ausführen. Bei Sonderzeichen erst transliterieren (£ → J, π → n) und den Befehl entsprechend anpassen. |
-| `[Not in standings]` | Kaderspielerin ist nicht gefahren und nicht als abwesend eingetragen | Hervorheben, besonders bei jemandem mit hohem letzten Score — das ist oft der Hinweis auf einen Kaderwechsel oder eine vergessene Abwesenheit. |
+| `[Not in standings]` | Kaderspielerin ist nicht gefahren und nicht als abwesend eingetragen | Hervorheben, besonders bei jemandem mit hohem letzten Score — das ist oft der Hinweis auf einen Kaderwechsel oder eine vergessene Abwesenheit. Vor dem Nachfragen in `team-verlassen` und `verhindert` nachsehen (Schritt 5a). |
 | `[Away]` | Nicht gefahren, aber als abwesend eingetragen | Nur erwähnen, das ist der Normalfall. |
 | `[Joined late]` | Kaderspielerin kam erst nach dem Matchstart ins Team und konnte gar nicht teilnehmen | Als erklärt abhaken. **Keine** 0/0-Zeile für sie schreiben — ab dem Folgematch wird Teilnahme aber erwartet. |
 | `[Score]` | Score weicht stark vom eigenen Schnitt ab, gemessen an der Verschiebung des ganzen Teams | Prüfen, ob du dich verlesen hast: die Zeile im Frame nochmal ansehen. Erst wenn die Zahl stimmt, ist es ein echter Einbruch. |
