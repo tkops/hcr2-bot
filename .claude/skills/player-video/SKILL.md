@@ -12,6 +12,11 @@ Die eine Sache, die du **nie allein entscheidest**: ob ein unbekannter Name eine
 Spielerin ist oder jemand, der schon einmal da war. In der DB stehen über 600 ehemalige
 Spielerinnen. Bei jedem Zugang fragst du nach — siehe Schritt 5.
 
+**dev oder prod?** Ohne Zusatz im Auftrag ist **dev** gemeint. `HCR2`, `POST` und `READ` unten
+sind Kürzel, keine Kommandos: was sie in dev und prod heißen und wie Dateien nach prod
+kommen (`hcr2-prod put`, dann `@name`), steht in `CLAUDE.md` unter „dev oder prod:
+`hcr2-prod`". Ausgeschriebene `python3 hcr2.py video …`-Befehle laufen immer lokal.
+
 ## Ablauf
 
 ### 1. Frames erzeugen
@@ -85,7 +90,7 @@ nicht findet. Sonst weglassen — der Code ordnet über den normalisierten Namen
 ### 5. Zugänge klären — hier fragst du
 
 ```bash
-python3 hcr2.py video player apply --dry-run
+HCR2 video player apply --dry-run
 ```
 
 Bleibt ein Name übrig, meldet der Befehl ihn als offene Entscheidung und zeigt
@@ -101,7 +106,7 @@ Für **jeden** Zugang den Nutzer fragen, mit dem, was du weißt:
 - dein eigener Verdacht, aber als Frage, nicht als Feststellung.
 
 Der Nutzer kennt die Leute; du kennst nur die Zahlen. Bei Unsicherheit hilft
-`python3 hcr2.py player grep <name>`. Ist eine Zuordnung geklärt, in die Zeile
+`HCR2 player grep <name>`. Ist eine Zuordnung geklärt, in die Zeile
 schreiben:
 
 ```json
@@ -118,8 +123,15 @@ entfällt.
 Erst wenn keine Entscheidung mehr offen ist:
 
 ```bash
-python3 hcr2.py video player apply --dry-run    # Plan zeigen
-python3 hcr2.py video player apply              # nach Bestätigung
+HCR2 video player apply --dry-run    # Plan zeigen
+HCR2 video player apply              # nach Bestätigung
+```
+
+Für prod nach jeder Änderung an der Datei zuerst ablegen, dann dieselben Befehle mit `@`:
+
+```bash
+hcr2-prod put tmp/video/team/roster.json roster.json
+hcr2-prod cli video player apply --file @roster.json --dry-run
 ```
 
 Der Plan zeigt `ADD`, `REACTIVATE`, `DEACTIVATE`, `RENAME`, `GP`. **Immer erst zeigen,
@@ -143,8 +155,7 @@ wirklich unlesbar war — nie, um eine unvollständige Lesung durchzudrücken.
 
 ## Grenzen
 
-- Schreibt in die DB dieses Checkouts. Vor dem Übernehmen einmal
-  `python3 -c "from hcr2.db import connection; print(connection.DB_PATH)"` zeigen.
+- Vor dem Übernehmen sagen, ob es nach dev oder prod geht.
 - Der Screen zeigt keine Geburtstage, Discord-Namen oder Fahrzeuge — die bleiben
   unangetastet, dafür ist weiterhin `sheet player import` da.
 - Ein Alias wird für neue Spielerinnen automatisch erzeugt, ebenso für Rückkehrerinnen

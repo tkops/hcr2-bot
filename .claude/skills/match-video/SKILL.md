@@ -1,6 +1,6 @@
 ---
 name: match-video
-description: Ergebnisse eines Team-Matches aus dem Standings-Video auslesen - beim Endstand als matchscore in die DB, beim Zwischenstand (Uhr läuft noch) als Bericht ohne Schreiben; danach das Siegerpodest-Bild samt Tabellenstand und Matchpunkten sowie den Recap-Text nach Discord posten. Immer nutzen, wenn zu einem Match Ergebnisse eingetragen, ausgewertet oder importiert werden sollen und kein Excel-Sheet genannt ist - egal wie es formuliert ist ("/match-video 801", "Video auswerten", "Ergebnisse aus dem Video", "schreib die Daten für Match 801 in die DB", "trag Match 801 ein", "Match 801 auswerten", "neues Video ist hochgeladen", "Zwischenstand", "wer ist noch nicht gefahren", "wer kann sich noch steigern") - und ebenso, wenn nur gepostet werden soll ("Podest posten", "Siegerpodest", "Recap", "schreib was in den Teamchat", "Ergebnis ins Team posten").
+description: Ergebnisse eines Team-Matches aus dem Standings-Video auslesen - beim Endstand als matchscore in die DB, beim Zwischenstand (Uhr läuft noch) als Bericht ohne Schreiben; danach das Siegerpodest-Bild samt Tabellenstand und Matchpunkten, den Recap-Text und den Battle-Stand nach Discord posten. Immer nutzen, wenn zu einem Match Ergebnisse eingetragen, ausgewertet oder importiert werden sollen und kein Excel-Sheet genannt ist - egal wie es formuliert ist ("/match-video 801", "Video auswerten", "Ergebnisse aus dem Video", "schreib die Daten für Match 801 in die DB", "trag Match 801 ein", "Match 801 auswerten", "neues Video ist hochgeladen", "Zwischenstand", "wer ist noch nicht gefahren", "wer kann sich noch steigern") - und ebenso, wenn nur gepostet werden soll ("Podest posten", "Siegerpodest", "Recap", "schreib was in den Teamchat", "Ergebnis ins Team posten", "Battle-Stand posten").
 ---
 
 # Match-Video auswerten
@@ -10,6 +10,11 @@ direkt nach `matchscore` — ohne Excel-Umweg.
 
 Argument: die Match-ID.
 
+**dev oder prod?** Ohne Zusatz im Auftrag ist **dev** gemeint. `HCR2`, `POST` und `READ` unten
+sind Kürzel, keine Kommandos: was sie in dev und prod heißen und wie Dateien nach prod
+kommen (`hcr2-prod put`, dann `@name`), steht in `CLAUDE.md` unter „dev oder prod:
+`hcr2-prod`". Ausgeschriebene `python3 hcr2.py video …`-Befehle laufen immer lokal.
+
 **Zuerst entscheiden, welcher der beiden Modi gilt** — das steht im Videokopf, nicht im
 Auftrag: läuft dort noch ein Countdown (`16 h 07 m`), ist es ein **Zwischenstand** →
 [Modus Zwischenstand](#modus-zwischenstand-die-uhr-läuft-noch), Schritte 1–5 gelten
@@ -17,10 +22,10 @@ gleich, Schritt 6 und 7 sind andere. Kein Countdown = Endstand = der Ablauf unte
 Im Zweifel nachfragen: eine Zwischenlesung als Endergebnis zu schreiben, macht aus
 „noch nicht gefahren" ein „unentschuldigt gefehlt".
 
-- **Fehlt sie**, `python3 hcr2.py match list` zeigen und nachfragen. Nicht raten — das
+- **Fehlt sie**, `HCR2 match list` zeigen und nachfragen. Nicht raten — das
   Video landet sonst auf dem falschen Match.
 - **Gibt es das Match noch nicht** (`❌ No match found.`), nicht selbst anlegen: melden
-  und `python3 hcr2.py match add ...` vorschlagen. Gegnername und Event stehen im
+  und `HCR2 match add ...` vorschlagen. Gegnername und Event stehen im
   Videokopf. **Nach dem Datum nicht fragen** — ohne `--start` leitet `match add` es selbst
   ab (letztes Match des Monats + 2 Tage, sonst Monatserster), und das ist das richtige.
 - Ist im Verzeichnis eine `results.json` von einem früheren Durchgang, wird sie bei
@@ -31,8 +36,11 @@ Im Zweifel nachfragen: eine Zwischenlesung als Endergebnis zu schreiben, macht a
 ### 1. Frames erzeugen
 
 ```bash
-python3 hcr2.py video frames --match <id>
+python3 hcr2.py video frames --match <id> [--season <n>]
 ```
+
+`--season` ist nötig, wenn das Match nur in prod steht und die dev-DB es nicht kennt; die
+Saison zeigt `HCR2 match show --id <id>`.
 
 Das lädt das Video aus `Power-Ladys-Scores/Team-Event/S<season>/` (dort liegen auch die
 Match-Sheets) nach `tmp/video/<id>/` und schneidet es mit 1 fps in Frames.
@@ -46,7 +54,7 @@ Match-Sheets) nach `tmp/video/<id>/` und schneidet es mit 1 fps in Frames.
 ### 2. Kader laden
 
 ```bash
-python3 hcr2.py video roster --match <id>
+HCR2 video roster --match <id>
 ```
 
 Gibt ID, Name und Alias aller aktiven PLTE-Spielerinnen aus. Das ist die
@@ -139,7 +147,7 @@ Drei Kanäle auf dem prod-Server erklären, was das Video nicht erklären kann:
 | verhindert | `1027871354801893387` | Hat sich die Fehlende abgemeldet? |
 
 ```bash
-python3 scripts/read_discord.py --mode prod --channel <id> --since <matchstart minus ein paar Tage>
+hcr2-prod read --channel <id> --since <matchstart minus ein paar Tage>
 ```
 
 **Nur bei einer konkreten Unklarheit über einzelne Spieler lesen**, also bei einer nicht
@@ -153,7 +161,7 @@ durchsehen, nicht zusammenfassen, keinen Kaderabgleich daraus machen (dafür ist
   unklar, den Nutzer fragen.
 - Was daraus folgt (deaktivieren, Abwesenheit eintragen, anlegen), mit Beleg vorschlagen
   und erst nach Bestätigung schreiben. Gekickte bekommen keine 0/0-Zeile.
-- `--mode prod` gilt auch im dev-Checkout: die Kanäle gibt es nur dort. Bei
+- Immer über `hcr2-prod`, auch bei einer Auswertung in dev: die Kanäle gibt es nur dort. Bei
   `403 Missing Access` fehlen dem Bot die Leserechte — melden, nicht umgehen.
 
 ### 6. Ergebnisse schreiben
@@ -199,7 +207,14 @@ fällt diese Prüfung still aus. `rank` ist optional, hilft aber beim Nachschlag
 ### 7. Gegenprobe und Übernahme
 
 ```bash
-python3 hcr2.py video apply --match <id> --dry-run
+HCR2 video apply --match <id> --file tmp/video/<id>/results.json --dry-run
+```
+
+Für prod heißt das ausgeschrieben (nach jeder Änderung an der Datei erneut `put`):
+
+```bash
+hcr2-prod put tmp/video/<id>/results.json results-<id>.json
+hcr2-prod cli video apply --match <id> --file @results-<id>.json --dry-run
 ```
 
 `apply` schreibt nur, wenn **beide** Proben halten:
@@ -219,7 +234,7 @@ Die Vorschautabelle und alle ⚠️-Zeilen dem Nutzer zeigen, **auf Bestätigung
 dann erst:
 
 ```bash
-python3 hcr2.py video apply --match <id>
+HCR2 video apply --match <id> --file tmp/video/<id>/results.json
 ```
 
 **Bei `last_in_event: true` tut `apply` danach noch drei Dinge** und meldet jedes in
@@ -294,7 +309,7 @@ Das **überschreibt die Frames aus Schritt 1**, also erst machen, wenn die Lesun
 Posten:
 
 ```bash
-python3 scripts/post_discord.py --mode <dev|prod> --channel podium \
+POST --channel podium \
     --image tmp/video/<id>/frames/frame_0001.jpg \
     --skip-if-image-since <matchende> --dry-run
 ```
@@ -306,7 +321,7 @@ Hand, wer die Aufnahme gemacht hat; ein zweites Bild ist nur Rauschen. Mit dem
 Matchende schaut das Skript vorher in den Kanal und meldet
 `⏭️ … already posted a picture …`, wenn dort seit dem Ende schon eines liegt — dann
 wird **nichts** gesendet, und das ist kein Fehler. **Sieh dir das gefundene Bild
-trotzdem an** (`scripts/read_discord.py --channel <podium-id> --json` liefert die
+trotzdem an** (`READ --channel podium --json` liefert die
 Anhang-URL): stehen dort Event und Gegner dieses Matches?
 
 **Matchende = `Start` aus `match show --id <id>` + 2 Tage**, nicht das Startdatum. Ein
@@ -318,9 +333,10 @@ Hand-Posts („25. September 2026") ist der Tag des Endes, nicht des Starts. Kan
 (fehlende Berechtigung), bricht es mit ❌ ab statt zu posten: „konnte nicht nachsehen"
 ist kein „da ist keins".
 
-**`--mode` muss zum Checkout passen**, in dem du gerade arbeitest — dev-Checkout →
-`--mode dev`. dev und prod sind verschiedene Server, und ein Post lässt sich nicht
-zurückholen. Erst `--dry-run` zeigen, das Bild zeigen, **auf Bestätigung warten**, dann
+**Dieselbe Umgebung wie beim Eintragen**: in dev eingetragen → in dev posten. dev und prod
+sind verschiedene Server, und ein Post lässt sich nicht zurückholen. Für prod das Bild
+vorher in die Ablage: `hcr2-prod put tmp/video/<id>/frames/frame_0001.jpg podest-<id>.jpg`,
+dann `--image @podest-<id>.jpg`. Erst `--dry-run` zeigen, das Bild zeigen, **auf Bestätigung warten**, dann
 ohne `--dry-run` senden. Eine Bildunterschrift ist optional (`--text`), üblich ist keine
 — der Recap-Text aus Schritt 11 steht ohnehin woanders.
 
@@ -331,8 +347,8 @@ das, was der Bot auf `.stats` und `.x <id>` antworten würde:
 
 | Bot | CLI | Inhalt |
 |---|---|---|
-| `.stats` | `python3 hcr2.py stats perf <season>` | aktueller Tabellenstand der Saison |
-| `.x <id>` | `python3 hcr2.py matchscore list-short --match <id>` | Score und Punkte dieses Matches |
+| `.stats` | `HCR2 stats perf <season>` | aktueller Tabellenstand der Saison |
+| `.x <id>` | `HCR2 matchscore list-short --match <id>` | Score und Punkte dieses Matches |
 
 **Die Saison immer ausdrücklich mitgeben**, und zwar die aus `match show --id <id>`.
 `.stats` ohne Zahl nimmt die Saison nach Kalender, und die kann schon weiter sein als
@@ -346,17 +362,17 @@ ableitet, nicht von Hand auf den Vormonat ziehen.
 
 **Ausnahme: nach dem ersten Match einer Saison geht nur `.x` raus.** Ein Tabellenstand
 über ein einziges Match sagt nichts. Ob es das erste ist, zeigt
-`python3 hcr2.py match list --season <season>` (`📊 1 matches in Season …`).
+`HCR2 match list --season <season>` (`📊 1 matches in Season …`).
 
 Beide Ausgaben in je eine Datei schreiben, jeweils in einen Codeblock eingefasst
 (```` ``` ```` davor und danach). Discord-Clients richten Tabellen sonst nicht aus,
 und der Bot postet sie genauso:
 
 ```bash
-{ echo '```'; python3 hcr2.py stats perf <season>; echo '```'; } > tmp/video/<id>/stats.md
-{ echo '```'; python3 hcr2.py matchscore list-short --match <id>; echo '```'; } > tmp/video/<id>/scores.md
-python3 scripts/post_discord.py --mode <dev|prod> --channel podium --file tmp/video/<id>/stats.md --dry-run
-python3 scripts/post_discord.py --mode <dev|prod> --channel podium --file tmp/video/<id>/scores.md --dry-run
+{ echo '```'; HCR2 stats perf <season>; echo '```'; } > tmp/video/<id>/stats.md
+{ echo '```'; HCR2 matchscore list-short --match <id>; echo '```'; } > tmp/video/<id>/scores.md
+POST --channel podium --file tmp/video/<id>/stats.md --dry-run
+POST --channel podium --file tmp/video/<id>/scores.md --dry-run
 ```
 
 - **Zwei Nachrichten, nicht eine mit `--split`.** Zusammen sind es ~3100 Zeichen
@@ -367,8 +383,7 @@ python3 scripts/post_discord.py --mode <dev|prod> --channel podium --file tmp/vi
   Bild, also erst senden, wenn das Podest steht.
 - **Auch wenn das Podest übersprungen wurde** (`⏭️ already posted a picture`), weil es
   schon von Hand gepostet ist: die Tabellen kommen trotzdem darunter, denn die postet
-  niemand von Hand. Vorher mit `scripts/read_discord.py --mode <mode> --channel <podium-id>
-  --since <matchende>` prüfen, dass dort nicht schon `Match <id> –` steht. Für
+  niemand von Hand. Vorher mit `READ --channel podium --since <matchende>` prüfen, dass dort nicht schon `Match <id> –` steht. Für
   Textnachrichten gibt es keine eingebaute Doppelpost-Sperre.
 - Wie beim Bild: `--dry-run` zeigen, **auf Bestätigung warten**, dann senden. Eine
   Bestätigung für Bild und beide Texte zusammen reicht.
@@ -379,7 +394,7 @@ In den internen Teamchat geht ein kurzer, **positiver** Text zum Match. Die Zahl
 kommen aus der DB, nicht aus dem Video und nicht aus dem Gedächtnis:
 
 ```bash
-python3 hcr2.py match recap --id <id>
+HCR2 match recap --id <id>
 ```
 
 Das Faktenblatt (englisch) liefert Ergebnis und Abstand, Teilnahme, das Treppchen samt
@@ -435,14 +450,8 @@ dabei gilt:
 - **Alte Zahlen nur, wenn sie etwas sagen.** Eine Bestleistung, eine Serie im Event, ein
   Gegner, gegen den man zuletzt verloren hatte. Sonst weglassen. Score-**Summen** nur
   innerhalb desselben Team-Events vergleichen — andere Strecken, andere Größenordnung.
-- **Das Battle** (`⚔️`-Block, nur wenn für das Event ausgelost wurde). Gewertet wird mit
-  **Platzierungspunkten** (pro Match N Punkte fürs beste von N Teams bis 1 fürs letzte),
-  also im Text Punkte nennen, keine Scoresummen. Ein Satz zum Stand: wer führt, mit den
-  Namen aus der eckigen Klammer, und wie knapp es ist („einen Punkt vor …").
-  Steht dort `FINAL`, ist das die Siegerehrung — das Team mit `<- say this` bekommt den
-  eigenen Satz samt Mitgliedern. **Nie das letzte Team nennen** und keine Abstände nach
-  unten: das Battle soll pushen, nicht bloßstellen. Mitglieder stehen deshalb nur bei
-  den ersten drei.
+- **Nichts zum internen Battle.** Der Stand hat einen eigenen Kanal (Schritt 12); im
+  Teamchat stünde er doppelt.
 - **Kurz und abwechselnd.** Vier bis acht Sätze, unter 1200 Zeichen, kein Codeblock
   (wird am Handy gelesen). Nicht jedes Mal mit dem Ergebnis anfangen — mal mit einer
   Person, mal mit dem Event, mal mit dem Endspurt.
@@ -450,7 +459,7 @@ dabei gilt:
 Text in eine Datei schreiben und von dort posten, damit der Nutzer ihn vorher liest:
 
 ```bash
-python3 scripts/post_discord.py --mode <dev|prod> --channel teamchat \
+POST --channel teamchat \
     --file tmp/video/<id>/recap.md --dry-run
 ```
 
@@ -458,33 +467,50 @@ Wieder: Text zeigen, **auf Bestätigung warten**, dann ohne `--dry-run`. Wenn de
 etwas anders haben will, wird der Text geändert und nicht nachträglich ein zweiter Post
 hinterhergeschickt.
 
-**Nach dem letzten Match eines Events: die neuen Teams posten.** Das Faktenblatt sagt
-es im `⚔️`-Block (`next battle already drawn … battle announce --event <n>`). Der Post
-ist fertig formatiert — nicht umschreiben, er lässt absichtlich alles weg, was Leute
-reiht:
-
-```bash
-python3 hcr2.py battle announce --event <n> > tmp/video/<id>/battle.md
-python3 scripts/post_discord.py --mode <dev|prod> --channel teamchat \
-    --file tmp/video/<id>/battle.md --dry-run
-```
-
-Als **eigene Nachricht nach dem Recap**, nicht hineinkopiert. Bestätigung wie beim Recap;
-eine Bestätigung für beide zusammen reicht. Vorher mit `scripts/read_discord.py` prüfen,
-dass die Teams nicht schon über `.battle start` gepostet wurden.
-
 **Nach dem Senden vermerken, wer genannt wurde** — alle Namen aus dem Text, auch das
 Treppchen und die Steigerungen, nicht nur die aus dem `💬`-Block. Die ids stehen im
 Faktenblatt hinter jedem Namen (`#89`):
 
 ```bash
-python3 hcr2.py match recap --id <id> --praised 89,433,449,675
+HCR2 match recap --id <id> --praised 89,433,449,675
 ```
 
 Erst **nach** dem echten Post, nicht nach `--dry-run`: ein verworfener Entwurf soll
 niemanden als „schon gelobt" zählen. Eine id, die nicht in diesem Match steht, lehnt der
 Befehl ab und schreibt dann gar nichts. Doppelt vermerken schadet nicht. Gelesen wird
 das im nächsten Recap; es gehört in dieselbe DB wie die Matchscores, also in prod.
+
+### 12. Battle-Stand in den Battle-Kanal
+
+Nach jedem Match geht der Stand des internen Battles in den Battle-Kanal, **nicht** in den
+Teamchat:
+
+```bash
+HCR2 battle show --match <id> --discord > tmp/video/<id>/battle.md
+POST --channel battle --file tmp/video/<id>/battle.md --dry-run
+```
+
+- Steht in der Datei `ℹ️ No battle …`, wurde für das Event nichts ausgelost: nichts
+  posten, kurz erwähnen.
+- Der Text ist fertig formatiert, nicht umschreiben und nichts dazuschreiben. Nach dem
+  letzten Match des Events steht dort von selbst `Endstand 🏆` samt Sieger.
+- Ist er länger als 2000 Zeichen, `--split` dazunehmen; hier gibt es keinen Codeblock,
+  der dabei zerbrechen könnte.
+
+**Nach dem letzten Match eines Events danach die neuen Teams**, als eigene Nachricht. Die
+Event-ID steht in der `⚔️`-Zeile von `video apply`, sonst in `HCR2 battle list`:
+
+```bash
+HCR2 battle announce --event <n> > tmp/video/<id>/teams.md
+POST --channel battle --file tmp/video/<id>/teams.md --dry-run
+```
+
+Nicht umschreiben: der Post lässt absichtlich alles weg, was Leute reiht. Vorher mit
+`READ --channel battle --limit 10` prüfen, dass Stand oder Teams nicht schon dort stehen,
+z. B. über `.battle start`.
+
+Wie immer: zeigen, **auf Bestätigung warten**, dann ohne `--dry-run`. Eine Bestätigung für
+Recap und Battle zusammen reicht.
 
 ## Modus Zwischenstand (die Uhr läuft noch)
 
@@ -529,7 +555,7 @@ eine Zeile.
 ### 7b. Bericht erzeugen
 
 ```bash
-python3 hcr2.py video interim --match <id> --file tmp/video/<id>/interim.json
+HCR2 video interim --match <id> --file tmp/video/<id>/interim.json
 ```
 
 Der Bericht ist deutsch, postfertig und **bewusst kurz** (~800 Zeichen): noch nicht
@@ -549,16 +575,19 @@ in ihren ersten drei Matches, gefahren oder nicht.
 - **Nicht als Vorwurf weitergeben.** „Noch nicht gefahren" ist eine Erinnerung, solange
   die Uhr läuft.
 
-Mit `--out <pfad>` landet derselbe Text in einer Datei; posten mit
-`scripts/post_discord.py --mode prod --channel birthday --file <pfad>` (Leader-Chat).
+Die Ausgabe mit `> tmp/video/<id>/interim.md` in eine Datei leiten und mit
+`POST --channel birthday --file tmp/video/<id>/interim.md` posten (Leader-Chat), erst mit
+`--dry-run`.
 
 ### 8b. Video wieder wegräumen
 
 Die `-tmp`-Aufnahme ist Wegwerfware:
 
 ```bash
-python3 hcr2.py video interim --match <id> --cleanup [--video <name>]
+python3 hcr2.py video interim --match <id> --cleanup [--video <name>] [--season <n>]
 ```
+
+Immer lokal, auch bei prod: Nextcloud ist gemeinsam, und die Frames liegen hier.
 
 Löscht sie auf Nextcloud und die lokalen Frames. Eine Datei, die exakt `<id>.mp4` heißt,
 wird **nicht** gelöscht — das ist die Endstandsaufnahme.
@@ -569,16 +598,13 @@ benennst, muss sie da sein.
 
 ## Grenzen
 
-- **Welche DB getroffen wird, hängt am Checkout.** `hcr2/db/connection.py` nimmt das
-  Nachbarverzeichnis `../hcr2-db/hcr2.db`. Im dev-Checkout ist das die Spielwiese, im
-  prod-Checkout (`/home/nextcloud/hcr2-bot`) die **echte Team-Datenbank**. Vor dem Schreiben
-  einmal `python3 -c "from hcr2.db import connection; print(connection.DB_PATH)"` zeigen,
-  damit der Nutzer sieht, wohin es geht.
-- **dev-Daten sind flüchtig.** Der Owner spielt prod → dev zurück; alles, was in dev
-  eingetragen wurde, ist danach weg. Eine Auswertung in dev ist deshalb nur dann etwas
-  wert, wenn die `results.json` anschließend auch in prod angewandt wird — die Datei ist
-  umgebungsunabhängig, `video apply --file <pfad>` braucht kein Modell mehr.
-- Passen die Spieler-IDs nicht (dev älter als prod, neue Mitglieder fehlen), melden statt
-  raten — dann ist der dev-Stand zu alt für diese Auswertung.
+- **dev ist die Spielwiese, prod die echte Team-Datenbank.** Vor dem Schreiben sagen, in
+  welche der beiden es geht.
+- **dev-Daten sind flüchtig.** Der Owner spielt prod → dev zurück; was nur in dev
+  eingetragen wurde, ist danach weg. Die `results.json` ist umgebungsunabhängig und lässt
+  sich danach mit `hcr2-prod put` und `hcr2-prod cli video apply` auch in prod anwenden,
+  ohne das Video neu zu lesen.
+- Den Kader immer aus der Umgebung holen, in die geschrieben wird. Passen die Spieler-IDs
+  in dev nicht (dev älter als prod, neue Mitglieder fehlen), melden statt raten.
 - Das Video bleibt in `tmp/video/<id>/` liegen (gitignored) und wird auf Nextcloud
   **nicht** gelöscht — anders als beim `sheet player import`.

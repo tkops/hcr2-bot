@@ -12,6 +12,11 @@ Argument: die Kalenderwoche, optional mit Jahr (`/chest-video 34`, `/chest-video
 Fehlt sie, aus dem Dateinamen im Nextcloud-Ordner ableiten — **nicht** aus dem heutigen
 Datum raten, die Aufnahme kann Tage alt sein.
 
+**dev oder prod?** Ohne Zusatz im Auftrag ist **dev** gemeint. `HCR2`, `POST` und `READ` unten
+sind Kürzel, keine Kommandos: was sie in dev und prod heißen und wie Dateien nach prod
+kommen (`hcr2-prod put`, dann `@name`), steht in `CLAUDE.md` unter „dev oder prod:
+`hcr2-prod`". Ausgeschriebene `python3 hcr2.py video …`-Befehle laufen immer lokal.
+
 ## Ablauf
 
 ### 1. Frames erzeugen
@@ -27,7 +32,7 @@ mit 1 fps. Gesucht wird über die **Wochennummer**, nicht den exakten Dateinamen
 ### 2. Kader laden
 
 ```bash
-python3 hcr2.py video roster
+HCR2 video roster
 ```
 
 Ohne `--match` liefert das die aktiven PLTE-Spielerinnen mit ID, Name und Alias — die
@@ -98,8 +103,15 @@ Nachvollziehbarkeit und darf den Videonamen roh enthalten; anders als bei
 ### 6. Übernehmen
 
 ```bash
-python3 hcr2.py video chest apply --year 2026 --week 34 --dry-run
-python3 hcr2.py video chest apply --year 2026 --week 34
+HCR2 video chest apply --year 2026 --week 34 --dry-run
+HCR2 video chest apply --year 2026 --week 34
+```
+
+Für prod nach jeder Änderung an der Datei zuerst ablegen, dann dieselben Befehle mit `@`:
+
+```bash
+hcr2-prod put tmp/video/chest/2026/w34/chest.json chest-2026-w34.json
+hcr2-prod cli video chest apply --year 2026 --week 34 --file @chest-2026-w34.json --dry-run
 ```
 
 Vorschau zeigen, **Bestätigung abwarten**, dann schreiben. Ein erneuter Lauf derselben
@@ -124,8 +136,8 @@ wirklich nur ein Abgang dahintersteckt.
 Prüfen lässt sich das Ergebnis mit:
 
 ```bash
-python3 hcr2.py distance list --year 2026 --week 34
-python3 hcr2.py distance weeks
+HCR2 distance list --year 2026 --week 34
+HCR2 distance weeks
 ```
 
 Im Discord liest das Team es über `.km`, `.km <spielerin>` und `.km weeks`; der Schnitt
@@ -133,7 +145,6 @@ der letzten Wochen steht auch im Profil (`.profile`).
 
 ## Grenzen
 
-- Schreibt in die DB dieses Checkouts. Vor dem Übernehmen einmal
-  `python3 -c "from hcr2.db import connection; print(connection.DB_PATH)"` zeigen.
+- Vor dem Übernehmen sagen, ob es nach dev oder prod geht.
 - Der Screen zeigt keinen Wochenbezug — welche Woche gemeint ist, steckt allein im
   Dateinamen. Bei Zweifeln nachfragen statt raten.

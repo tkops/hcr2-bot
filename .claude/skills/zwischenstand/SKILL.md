@@ -10,7 +10,8 @@ Nur ein Einstieg. Die Arbeit steht in
 noch)"** — dort liegen Frames, Kaderzuordnung, Transliteration und der Ablauf.
 Bewusst nicht kopiert: eine zweite Kopie der Leseanleitung driftet von der ersten weg.
 
-Argument: die Match-ID (optional).
+Argument: die Match-ID (optional). Ohne Zusatz ist dev gemeint; für prod laufen Kader,
+Bericht und Post über `hcr2-prod`, wie in [[match-video]] beschrieben.
 
 ## Ablauf
 
