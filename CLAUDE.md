@@ -1022,8 +1022,27 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   oder Teamstärken, alles alphabetisch (in Auslosungsreihenfolge stünde die Schwächste
   jedes Teams unten), keine Namen von Aussetzenden — und ein Codeblock pro Team, weil
   Spielernamen Discord-Markdown tragen („||Jahziel" würde zum Spoiler).
-- Das Auslosen direkt aus `video apply` nach dem letzten Match kommt in einem eigenen
-  Schritt.
+- **Das Event-Ende ist eine Pflichtfrage der Lesung.** `results.json` trägt
+  `last_in_event` (und bei `true` `next_event`); `video apply` verweigert eine
+  Endstands-Lesung ohne — und `--force` überspringt das **nicht**, denn es ist keine
+  Lesefrage, die Antwort gibt es immer (Ende der Aufnahme oder wer hochgeladen hat).
+  Bei `true` markiert `apply` **nach** dem Schreiben der Scores (die Auslosung stuft
+  nach genau diesem Event ein) `teamevent.closed_by_match_id` (Migration `0008`), legt
+  das Folge-Event an und lost dessen Battle aus. Die Woche des Folge-Events ist die
+  des beendeten **plus eins**, nicht „heute" — Ergebnisse werden oft Tage später
+  eingetragen, deshalb läuft das bewusst an der Wochenprüfung von `teamevent add`
+  vorbei. Ein Event in dieser Woche wird wiederverwendet und **nicht umbenannt**
+  (Warnung mit fertigem `teamevent edit`); Tracks bekommen die Vorgaben, nicht die
+  des beendeten Events. `true` auf einem Match, nach dem im selben Event noch eins
+  liegt, ist ein Fehler; `false` auf dem Match, das das Event geschlossen hatte,
+  öffnet es wieder. Ohne Antwort (Excel-Weg, Handeintrag) bleibt es beim alten:
+  `teamevent add` und `.battle start`.
+- **Im Recap** (`match recap`) steht der Battle-Stand **bis einschließlich dieses
+  Matches** (`standings(through_match_id=…)`), damit das Blatt eines älteren Matches
+  die Tabelle seines Tages zeigt; `FINAL` und der Sieger nur, wenn genau dieses Match
+  das Event geschlossen hat. Mitglieder stehen nur bei den ersten drei — der Skill
+  nennt nie das letzte Team. Die neuen Teams postet der Skill danach als eigene
+  Nachricht über `battle announce`.
   Nicht verwechseln mit `stats battle`, dem Eins-gegen-eins-Vergleich zweier Spieler.
 
 ### Secrets

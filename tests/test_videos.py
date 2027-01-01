@@ -219,6 +219,7 @@ class ApplyResultsTests(TemporaryDatabaseTestCase):
             score_opponent=150,
             entries=[VideoEntry(pid=1, score=44000, points=210)],
             opponent="Rivals",
+            last_in_event=False,
         )
         base.update(overrides)
         return VideoResults(**base)
@@ -341,6 +342,7 @@ class ReviewNoteTests(TemporaryDatabaseTestCase):
             score_opponent=150,
             entries=entries,
             opponent=overrides.get("opponent", "Rivals"),
+            last_in_event=False,
         )
         outcome = video_service.apply_results(results, match_id=1, dry_run=True)
         self.assertEqual(outcome.status, "DRY_RUN", outcome.errors)
@@ -416,3 +418,117 @@ class ReviewNoteTests(TemporaryDatabaseTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EventEndTests(TemporaryDatabaseTestCase):
+    """Match 1 is the only match of team event 1 (2021/W21); player 1 scored 44000/210 below."""
+
+    def results(self, **overrides) -> VideoResults:
+        base = dict(
+            match_id=1,
+            score_ladys=210,
+            score_opponent=150,
+            entries=[VideoEntry(pid=1, score=44000, points=210)],
+            opponent="Rivals",
+            last_in_event=True,
+            next_event="White Knuckle",
+        )
+        base.update(overrides)
+        return VideoResults(**base)
+
+    def query(self, sql: str, params: tuple = ()):
+        import sqlite3
+
+        with sqlite3.connect(self.db_path) as conn:
+            return conn.execute(sql, params).fetchall()
+
+    def test_the_answer_is_mandatory_and_not_forceable(self) -> None:
+        for force in (False, True):
+            with self.subTest(force=force):
+                outcome = video_service.apply_results(
+                    self.results(last_in_event=None), match_id=1, force=force, dry_run=True
+                )
+                self.assertEqual(outcome.status, "VALIDATION_ERRORS")
+                self.assertTrue(any("last_in_event is missing" in e for e in outcome.errors))
+
+    def test_an_interim_reading_is_not_asked(self) -> None:
+        outcome = video_service.apply_results(
+            self.results(last_in_event=None, time_left="2h"), match_id=1, force=True, dry_run=True
+        )
+        self.assertFalse(any("last_in_event" in e for e in outcome.errors))
+
+    def test_last_needs_the_name_of_the_next_event(self) -> None:
+        outcome = video_service.apply_results(self.results(next_event=""), match_id=1, dry_run=True)
+        self.assertTrue(any("next_event is missing" in e for e in outcome.errors))
+
+    def test_last_is_refused_when_a_later_match_of_the_event_exists(self) -> None:
+        self.query(
+            "INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (2, 1, 2, '2021-06-07', 'Later')"
+        )
+        outcome = video_service.apply_results(self.results(), match_id=1, dry_run=True)
+        self.assertTrue(any("match 2 of the same team event comes after it" in e for e in outcome.errors))
+
+    def test_reading_parses_the_answer(self) -> None:
+        payload = {"match_id": 1, "entries": [{"pid": 1, "score": 1, "points": 1}],
+                   "last_in_event": True, "next_event": " White Knuckle "}
+        with mock.patch.object(Path, "read_text", return_value=json.dumps(payload)):
+            results, errors = video_service.load_results(Path("results.json"))
+        self.assertEqual((results.last_in_event, results.next_event, errors), (True, "White Knuckle", []))
+
+        payload["last_in_event"] = "yes"
+        with mock.patch.object(Path, "read_text", return_value=json.dumps(payload)):
+            _, errors = video_service.load_results(Path("results.json"))
+        self.assertIn("last_in_event must be true or false", errors)
+
+    def test_dry_run_only_says_what_would_happen(self) -> None:
+        outcome = video_service.apply_results(self.results(), match_id=1, dry_run=True)
+        self.assertEqual(outcome.transition.next_status, "would_create")
+        self.assertEqual((outcome.transition.next_year, outcome.transition.next_week), (2021, 22))
+        self.assertEqual(self.query("SELECT closed_by_match_id FROM teamevent WHERE id=1"), [(None,)])
+        self.assertEqual(self.query("SELECT COUNT(*) FROM teamevent"), [(1,)])
+
+    def test_last_closes_the_event_and_creates_the_next_week(self) -> None:
+        outcome = video_service.apply_results(self.results(), match_id=1)
+        self.assertEqual(outcome.status, "APPLIED")
+        self.assertEqual(self.query("SELECT closed_by_match_id FROM teamevent WHERE id=1"), [(1,)])
+        self.assertEqual(
+            self.query("SELECT name, iso_year, iso_week, tracks FROM teamevent WHERE id=?", (outcome.transition.next_id,)),
+            [("White Knuckle", 2021, 22, 4)],
+        )
+        self.assertEqual(outcome.battle.status, "too_few")  # one player is no battle
+
+    def test_an_existing_next_event_is_reused_not_renamed(self) -> None:
+        self.query("INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (5, 'Added By Hand', 2021, 22)")
+        outcome = video_service.apply_results(self.results(), match_id=1)
+        self.assertEqual((outcome.transition.next_id, outcome.transition.next_status), (5, "reused"))
+        self.assertEqual(outcome.transition.existing_name, "Added By Hand")
+        self.assertEqual(self.query("SELECT name FROM teamevent WHERE id=5"), [("Added By Hand",)])
+
+    def test_a_second_apply_does_not_create_a_second_event(self) -> None:
+        video_service.apply_results(self.results(), match_id=1)
+        again = video_service.apply_results(self.results(), match_id=1)
+        self.assertEqual(again.transition.next_status, "reused")
+        self.assertEqual(again.transition.existing_name, "")
+        self.assertEqual(self.query("SELECT COUNT(*) FROM teamevent"), [(2,)])
+
+    def test_more_to_come_takes_back_an_earlier_last(self) -> None:
+        video_service.apply_results(self.results(), match_id=1)
+        outcome = video_service.apply_results(self.results(last_in_event=False, next_event=""), match_id=1)
+        self.assertTrue(outcome.reopened)
+        self.assertEqual(self.query("SELECT closed_by_match_id FROM teamevent WHERE id=1"), [(None,)])
+
+    def test_output_names_the_next_steps(self) -> None:
+        import contextlib
+        import io
+
+        from hcr2.output import videos as video_output
+
+        self.query("INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (5, 'Other Name', 2021, 22)")
+        outcome = video_service.apply_results(self.results(), match_id=1)
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            video_output.print_apply_outcome(outcome, match_id=1)
+        text = buffer.getvalue()
+        self.assertIn("🏁 Team event 'Teamcup' finished with match 1.", text)
+        self.assertIn('teamevent edit --id 5 --name "White Knuckle"', text)
+        self.assertIn("No battle for 'Other Name'", text)

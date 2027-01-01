@@ -31,6 +31,7 @@ import statistics
 from datetime import date, timedelta
 
 from hcr2.models.recap import (
+    BattleRecapRow,
     AbsentEntry,
     EventMatch,
     ImprovementEntry,
@@ -43,6 +44,8 @@ from hcr2.models.recap import (
 )
 from hcr2.repositories import matches as match_repo
 from hcr2.repositories import recap as recap_repo
+from hcr2.services import battles as battle_service
+from hcr2.services import teamevents as teamevent_service
 
 
 # How far back "how often is this player up there" looks. Roughly two team events at four
@@ -193,8 +196,39 @@ def build_recap(match_id: int) -> MatchRecap:
         praised_recently=praise["recently"],
         unpraised_without_hook=praise["without_hook"],
         unpraised_more=praise["more"],
+        **_battle(match, match_id),
         notes=notes,
     )
+
+
+def _battle(match, match_id: int) -> dict:
+    """The battle table after this match, and whether it is the final one.
+
+    Final means the match-video skill answered "last match of the event" for exactly
+    this match; only then does the recap crown a winner. The next battle is already
+    drawn by then (video apply does it), so its event is passed on for the post.
+    """
+    table = battle_service.standings(match.teamevent_id, through_match_id=match_id)
+    if table.status != "ok" or not table.standings:
+        return {}
+    leader_total = table.standings[0].total
+    rows = [
+        BattleRecapRow(
+            rank=row.rank,
+            name=row.name,
+            total=row.total,
+            gap=leader_total - row.total,
+            members=[member.name for member in row.members],
+        )
+        for row in table.standings
+    ]
+    final = teamevent_service.closed_by(match.teamevent_id) == match_id
+    result = {"battle": rows, "battle_final": final}
+    if final:
+        following = battle_service.latest_battle_after(match.teamevent_id)
+        if following is not None:
+            result["next_battle_event_id"], result["next_battle_event"] = following
+    return result
 
 
 def _result(ladys: int, opponent: int) -> str:

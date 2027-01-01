@@ -162,6 +162,7 @@ def print_apply_outcome(outcome: ApplyOutcome, *, match_id: int) -> None:
             f"ℹ️  Dry run: {len(outcome.rows)} entries, points sum {total} "
             f"= team total {results.score_ladys if results else 0}. Nothing written."
         )
+        print_event_end(outcome, match_id=match_id)
         print_notes(outcome.notes)
         return
 
@@ -172,7 +173,56 @@ def print_apply_outcome(outcome: ApplyOutcome, *, match_id: int) -> None:
     )
     for message in outcome.errors:
         print(f"❌ {message}")
+    print_event_end(outcome, match_id=match_id)
     print_notes(outcome.notes)
+
+
+def print_event_end(outcome: ApplyOutcome, *, match_id: int) -> None:
+    """What the answer to "last match of the event?" set in motion."""
+    results = outcome.results
+    if outcome.reopened:
+        print(f"ℹ️  Match {match_id} is no longer marked as the last of its team event - the event is open again.")
+    if results is None or not results.last_in_event:
+        if results is not None and outcome.status == "DRY_RUN":
+            print("ℹ️  More matches to come in this team event.")
+        return
+
+    t = outcome.transition
+    if t is None:
+        return
+    week = f"{t.next_year}/W{t.next_week:02d}"
+    if outcome.status == "DRY_RUN":
+        action = (
+            f"reuse the existing team event {t.next_id}" if t.next_status == "would_reuse"
+            else f"create '{t.next_name}' ({week})"
+        )
+        print(f"ℹ️  Would finish team event '{t.closed_name}' with match {match_id}, {action} and draw its battle unless one is drawn already.")
+    else:
+        print(f"🏁 Team event '{t.closed_name}' finished with match {match_id}.")
+        if t.next_status == "created":
+            print(f"🆕 Team event {t.next_id} '{t.next_name}' ({week}) created.")
+        else:
+            print(f"♻️  Team event {t.next_id} for {week} already existed - reused.")
+    if t.existing_name:
+        print(
+            f"⚠️  The recording names the next event '{t.next_name}', the database has '{t.existing_name}'. "
+            f"If the recording is right: teamevent edit --id {t.next_id} --name \"{t.next_name}\""
+        )
+
+    battle = outcome.battle
+    if battle is None:
+        return
+    if battle.status == "ok":
+        print(
+            f"⚔️  Battle for '{battle.teamevent_name}' drawn: {len(battle.teams)} teams of four. "
+            f"Team-chat post: python3 hcr2.py battle announce --event {battle.teamevent_id}"
+        )
+    elif battle.status == "exists":
+        print(f"ℹ️  Battle for '{battle.teamevent_name}' was already drawn - left as it is.")
+    elif battle.status == "too_few":
+        print(f"⚠️  No battle for '{battle.teamevent_name}': only {battle.eligible} eligible players.")
+    else:
+        print(f"⚠️  No battle drawn for team event {battle.teamevent_id} ({battle.status}).")
 
 
 def print_entry_table(outcome: ApplyOutcome) -> None:

@@ -343,11 +343,17 @@ def latest_teamevent_id() -> Optional[int]:
     return battle_repo.latest_teamevent_id()
 
 
+def latest_battle_after(teamevent_id: int) -> Optional[tuple[int, str]]:
+    return battle_repo.first_battle_after(teamevent_id)
+
+
 def list_battles() -> list[tuple[int, int, str, int, int]]:
     return battle_repo.list_battles()
 
 
-def standings(teamevent_id: Optional[int] = None) -> StandingsResult:
+def standings(teamevent_id: Optional[int] = None, *, through_match_id: Optional[int] = None) -> StandingsResult:
+    """The table of a battle; with `through_match_id` only up to and including that
+    match, so the recap of an earlier match still shows the table of its day."""
     if teamevent_id is None:
         teamevent_id = battle_repo.latest_battle_event()
         if teamevent_id is None:
@@ -360,6 +366,10 @@ def standings(teamevent_id: Optional[int] = None) -> StandingsResult:
         return StandingsResult("no_battle", teamevent_id)
 
     matches = battle_repo.event_matches(teamevent_id)
+    if through_match_id is not None:
+        ids = [m[0] for m in matches]
+        if through_match_id in ids:
+            matches = matches[: ids.index(through_match_id) + 1]
     match_ids = [m[0] for m in matches]
     player_ids = [member.player_id for team in battle.teams for member in team.members]
     scores = battle_repo.scores_for(match_ids, player_ids)

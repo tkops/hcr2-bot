@@ -1,6 +1,7 @@
-VERSION = "1.35.0"
+VERSION = "1.36.0"
 
 HISTORY = [
+    ("1.36.0", "2027-01-01", "video apply: Pflichtangabe last_in_event; beim letzten Match wird das Event geschlossen, das n\u00e4chste angelegt und dessen Battle ausgelost. Recap zeigt den Battle-Stand und k\u00fcrt den Sieger."),
     ("1.35.0", "2027-01-01", "Bot: .battle zeigt den Stand des Team-Battles; Leader losen mit .battle start im Admin-Channel aus, die Teams gehen automatisch in den Teamchat."),
     ("1.34.4", "2027-01-01", "battle announce: jedes Team in einem eigenen Codeblock, Namen erscheinen exakt wie im Spiel."),
     ("1.34.3", "2027-01-01", "battle announce: Teamchat-Post der ausgelosten Teams, ohne Wertungen, alphabetisch."),

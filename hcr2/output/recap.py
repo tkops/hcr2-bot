@@ -58,6 +58,7 @@ def print_recap(recap: MatchRecap) -> None:
     _print_records(recap)
     _print_praise(recap)
     _print_event(recap)
+    _print_battle(recap)
     _print_opponent_history(recap)
     for note in recap.notes:
         print(f"⚠️  {note}")
@@ -201,6 +202,32 @@ def _print_event(recap: MatchRecap) -> None:
             f"{entry.score_ladys:>4}:{entry.score_opponent:<4} sum {entry.total_score:>9} "
             f"{entry.drivers} drivers{marker}"
         )
+    print()
+
+
+def _print_battle(recap: MatchRecap) -> None:
+    if not recap.battle:
+        return
+    stage = (
+        "FINAL - this was the last match of the event"
+        if recap.battle_final
+        else f"after match {recap.position_in_event} of the event"
+    )
+    print(f"⚔️  Battle, {stage} (sum of the members' scores)")
+    dotted = lambda value: f"{value:,}".replace(",", ".")  # noqa: E731
+    for row in recap.battle:
+        gap = "" if row.gap == 0 else f"  -{dotted(row.gap)}"
+        # Members only for the top three: the text names leaders, never the last team.
+        members = f"  [{', '.join(row.members)}]" if row.rank <= 3 else ""
+        print(f"   {row.rank:>2}. {row.name:<22} {dotted(row.total):>9}{gap}{members}")
+    if recap.battle_final:
+        winners = [row for row in recap.battle if row.rank == 1]
+        print(f"   🏆 winner: {' & '.join(row.name for row in winners)}  <- say this")
+        if recap.next_battle_event:
+            print(
+                f"   next battle already drawn for {recap.next_battle_event} - "
+                f"post it after the recap: battle announce --event {recap.next_battle_event_id}"
+            )
     print()
 
 

@@ -317,3 +317,70 @@ class LatestTests(BattleTestCase):
     def test_latest_draws_for_the_newest_event_by_week(self) -> None:
         output = self.capture_stdout(battle.handle_command, "draw", ["--latest", "--dry-run"])
         self.assertIn("Probe-Auslosung (nichts gespeichert): Target", output)
+
+
+class VideoApplyDrawTests(BattleTestCase):
+    """The last match of the previous event, applied from a reading, draws the next battle."""
+
+    def test_the_last_match_draws_the_battle_of_the_following_week(self) -> None:
+        from hcr2.models.video import VideoEntry, VideoResults
+        from hcr2.services import videos as video_service
+
+        entries = [VideoEntry(pid=pid, score=40000 - 1000 * i, points=100 - i) for i, pid in enumerate(PLAYERS)]
+        results = VideoResults(
+            match_id=102, score_ladys=sum(e.points for e in entries), score_opponent=1, entries=entries,
+            opponent="B", last_in_event=True, next_event="Target",
+        )
+        outcome = video_service.apply_results(results, match_id=102)
+
+        self.assertEqual(outcome.status, "APPLIED", outcome.errors)
+        self.assertEqual((outcome.transition.next_id, outcome.transition.next_status), (TARGET, "reused"))
+        self.assertEqual(outcome.battle.status, "ok")
+        self.assertEqual(outcome.battle.basis_teamevent_name, "Previous")
+        self.assertEqual(self.count("battle_team"), 3)
+
+
+class RecapTests(BattleTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.drawn = battle_service.draw(TARGET, names=["Alpha", "Beta", "Gamma"])
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent, score_ladys, score_opponent) "
+                 "VALUES (111, 11, 2, '2021-08-06', 'X', 100, 90)")
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent, score_ladys, score_opponent) "
+                 "VALUES (112, 11, 2, '2021-08-08', 'Y', 100, 90)")
+        for match_id in (111, 112):
+            for pid in PLAYERS:
+                self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (?, ?, 10000, 10)",
+                         (match_id, pid))
+        # In match 112 the first team's strongest member drives 5000 more.
+        self.boosted = self.drawn.teams[2].members[0].player_id
+        self.sql("UPDATE matchscore SET score = 15000 WHERE match_id = 112 AND player_id = ?", (self.boosted,))
+
+    def recap(self, match_id):
+        from hcr2.services import recap as recap_service
+
+        return recap_service.build_recap(match_id)
+
+    def test_the_table_stops_at_the_match_of_the_recap(self) -> None:
+        recap = self.recap(111)
+        self.assertEqual([row.total for row in recap.battle], [40000, 40000, 40000])
+        self.assertFalse(recap.battle_final)
+
+    def test_the_last_match_crowns_the_winner_and_names_the_next_battle(self) -> None:
+        self.sql("UPDATE teamevent SET closed_by_match_id = 112 WHERE id = 11")
+        self.sql("INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (12, 'Next', 2021, 32)")
+        battle_service.draw(12, names=["Delta", "Epsilon", "Zeta"])
+
+        recap = self.recap(112)
+        self.assertTrue(recap.battle_final)
+        self.assertEqual((recap.battle[0].name, recap.battle[0].total, recap.battle[1].gap),
+                         (self.drawn.teams[2].name, 85000, 5000))
+        self.assertEqual((recap.next_battle_event_id, recap.next_battle_event), (12, "Next"))
+
+        from hcr2.output import recap as recap_output
+
+        output = self.capture_stdout(recap_output.print_recap, recap)
+        self.assertIn("FINAL - this was the last match of the event", output)
+        self.assertIn(f"🏆 winner: {self.drawn.teams[2].name}", output)
+        self.assertIn("battle announce --event 12", output)
+        self.assertIn("-5.000", output)

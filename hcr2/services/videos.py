@@ -34,7 +34,9 @@ from hcr2.models.video import (
 from hcr2.repositories import matches as match_repo
 from hcr2.repositories import matchscores as matchscore_repo
 from hcr2.repositories import players as player_repo
+from hcr2.services import battles as battle_service
 from hcr2.services import matchscores as matchscore_service
+from hcr2.services import teamevents as teamevent_service
 from hcr2.timestamps import to_local
 
 
@@ -522,6 +524,11 @@ def load_results(path: Path) -> tuple[VideoResults | None, list[str]]:
             )
         )
 
+    last_in_event = payload.get("last_in_event")
+    if last_in_event is not None and not isinstance(last_in_event, bool):
+        errors.append("last_in_event must be true or false")
+        last_in_event = None
+
     results = VideoResults(
         match_id=_as_int(payload.get("match_id")) or 0,
         score_ladys=_as_int(payload.get("score_ladys")) or 0,
@@ -530,6 +537,8 @@ def load_results(path: Path) -> tuple[VideoResults | None, list[str]]:
         opponent=str(payload.get("opponent") or "").strip(),
         event=str(payload.get("event") or "").strip(),
         time_left=str(payload.get("time_left") or "").strip(),
+        last_in_event=last_in_event,
+        next_event=str(payload.get("next_event") or "").strip(),
     )
     return results, errors
 
@@ -659,6 +668,35 @@ def _check_event(results: VideoResults, stored: str) -> list[str]:
     ]
 
 
+def _check_event_end(results: VideoResults, match, match_id: int) -> list[str]:
+    """The end of the event is a question, not a reading - so --force does not skip it.
+
+    It decides whether the battle is over and whether the next event and its draw are
+    created, and the answer is always available: from the end of the recording or
+    from whoever uploaded it. A missing answer used to mean "nobody asked".
+    """
+    if results.last_in_event is None:
+        return [
+            "last_in_event is missing - ask whether this was the last match of the team event "
+            "and set it to true or false"
+        ]
+    if not results.last_in_event:
+        return []
+    errors = []
+    if not results.next_event:
+        errors.append(
+            "next_event is missing - last_in_event needs the name of the team event that follows "
+            "(end of the recording, or ask)"
+        )
+    if match is not None:
+        later = teamevent_service.later_match_in_event(match.teamevent_id, match_id)
+        if later is not None:
+            errors.append(
+                f"last_in_event is true, but match {later} of the same team event comes after it"
+            )
+    return errors
+
+
 def validate_results(
     results: VideoResults,
     *,
@@ -685,6 +723,8 @@ def validate_results(
             errors.append(message)
 
     match = match_repo.get_match(match_id)
+    if not results.time_left:
+        errors.extend(_check_event_end(results, match, match_id))
     if match is not None:
         opponent_errors, opponent_warnings = _check_opponent(results, match.opponent, force=force)
         errors.extend(opponent_errors)
@@ -937,8 +977,16 @@ def apply_results(
 
     notes = build_notes(results, match_id=match_id, rows=rows)
 
+    match = match_repo.get_match(match_id)
     if dry_run:
-        return ApplyOutcome(status="DRY_RUN", warnings=warnings, results=results, rows=rows, notes=notes)
+        transition = (
+            teamevent_service.finish_event(match.teamevent_id, match_id, results.next_event, dry_run=True)
+            if results.last_in_event
+            else None
+        )
+        return ApplyOutcome(
+            status="DRY_RUN", warnings=warnings, results=results, rows=rows, notes=notes, transition=transition
+        )
 
     imported = 0
     changed = 0
@@ -969,6 +1017,17 @@ def apply_results(
         {"score_ladys": results.score_ladys, "score_opponent": results.score_opponent},
     ) > 0
 
+    # After the scores: the next draw is ranked by the event that just ended, so this
+    # match has to be in the database before it runs.
+    transition = battle = None
+    reopened = False
+    if results.last_in_event:
+        transition = teamevent_service.finish_event(match.teamevent_id, match_id, results.next_event)
+        if transition is not None and transition.next_id is not None:
+            battle = battle_service.draw(transition.next_id)
+    else:
+        reopened = teamevent_service.reopen_if_closed_by(match.teamevent_id, match_id)
+
     return ApplyOutcome(
         status="APPLIED",
         errors=failures,
@@ -980,4 +1039,7 @@ def apply_results(
         changed=changed,
         failed=failed,
         score_updated=score_updated,
+        transition=transition,
+        battle=battle,
+        reopened=reopened,
     )
