@@ -34,6 +34,7 @@ _hcr2_entity_commands()
         video) echo "list pull frames roster apply player chest" ;;
         distance) echo "list show weeks add delete" ;;
         quote) echo "today posted sync check stock reminder" ;;
+        battle) echo "draw show list" ;;
         donations) echo "add delete edit show stats under list" ;;
     esac
 }
@@ -92,6 +93,8 @@ _hcr2_flags()
         distance:add) echo "--player --km --year --week" ;;
         distance:delete) echo "--id" ;;
         quote:today) echo "--date --for-post" ;;
+        battle:draw) echo "--event --dry-run --redraw" ;;
+        battle:show) echo "--event" ;;
         quote:posted) echo "--date" ;;
         quote:sync|quote:check) echo "--dir --history-dir" ;;
 
@@ -131,7 +134,7 @@ _hcr2()
     fi
 
     if (( COMP_CWORD == 1 )); then
-        _hcr2_comp_words "vehicle player teamevent season match matchscore stats sheet video distance donations quote version help -h --help" "$cur"
+        _hcr2_comp_words "vehicle player teamevent season match matchscore stats sheet video distance donations quote battle version help -h --help" "$cur"
         return
     fi
 

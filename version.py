@@ -1,6 +1,7 @@
-VERSION = "1.33.3"
+VERSION = "1.34.0"
 
 HISTORY = [
+    ("1.34.0", "2027-01-01", "Neu: battle draw/show/list \u2013 internes Battle mit Vierer-Teams pro Teamevent, ausgelost nach dem Vorevent in Lost\u00f6pfen, Tabelle aus der Scoresumme."),
     ("1.33.3", "2027-01-01", "teamevent add nimmt die Vorgabewoche nur noch, wenn sie die aktuelle ISO-Woche ist; sonst muss --week angegeben werden (verhindert ein Event in der \u00fcbern\u00e4chsten oder einer vergangenen Woche)."),
     ("1.33.2", "2027-01-01", "video player apply: Rueckkehrerinnen ohne Alias bekommen automatisch einen; scheitert eine Aenderung, bleibt nichts halb geschrieben und der Befehl endet mit Fehler statt Erfolg"),
     ("1.33.1", "2026-12-26", "Spruch des Tages: Chuck-Norris-Fakten kommen nur noch mittwochs; die Nachfuell-Erinnerung zaehlt sie nicht mehr mit"),
