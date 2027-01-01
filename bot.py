@@ -518,6 +518,7 @@ async def send_admin_help(channel):
             (".t+ <name> [week]", "Add team event"),
             (".battle start [<id>]", "Draw battle teams, post them to the battle channel"),
             (".battle redraw [<id>]", "Draw again (only before the first match)"),
+            (".battle on|off|auto <player-id> ...", "Wants in / out / not said; without id: list"),
         ]),
         inline=False,
     )
@@ -733,18 +734,20 @@ SEASON_ARG_RE = re.compile(r"s(\d{1,3})", re.IGNORECASE)
 
 BATTLE_USAGE = (
     "Usage: .battle [<event_id>] | .battle list\n"
-    "Leader (admin channel): .battle start [<event_id>] | .battle redraw [<event_id>]"
+    "Leader (admin channel): .battle start [<event_id>] | .battle redraw [<event_id>]\n"
+    "Leader (admin channel): .battle on|off|auto [<player_id> ...]"
 )
 
 
 def battle_call(args) -> tuple[str, list]:
-    """('table' | 'show' | 'draw' | 'usage', CLI args) for a .battle message.
+    """('table' | 'show' | 'draw' | 'mode' | 'usage', CLI args) for a .battle message.
 
     'table' is already Discord markdown and goes out as plain text, 'show' in a
     code block like every other CLI output.
 
     'draw' is the leader part: it stores teams and posts them to the battle channel, so
-    on_message gates it separately - .battle itself is public.
+    on_message gates it separately - .battle itself is public. 'mode' (who wants to take
+    part) is leader-only for the same reason; without ids it lists who has the setting.
     """
     words = [a.lower() for a in args]
     if not words:
@@ -753,6 +756,8 @@ def battle_call(args) -> tuple[str, list]:
         return "show", ["battle", "list"]
     if len(words) == 1 and words[0].isdigit():
         return "table", ["battle", "show", "--event", words[0], "--discord"]
+    if words[0] in ("on", "off", "auto") and all(w.isdecimal() for w in words[1:]):
+        return "mode", ["battle", *words]
     if words[0] in ("start", "redraw") and len(words) <= 2:
         target = ["--event", words[1]] if len(words) == 2 and words[1].isdigit() else ["--latest"]
         if len(words) == 2 and not words[1].isdigit():
@@ -1433,6 +1438,8 @@ async def on_message(message):
             if not (leader and in_admin_channel):
                 return
             await post_battle_draw(message.channel, call)
+            return
+        if kind == "mode" and not (leader and in_admin_channel):
             return
         output = await run_hcr2(call)
         if kind == "table" and output is not None and output.ok and output.strip():

@@ -50,7 +50,7 @@ def candidates(before_key: int) -> list[BattleCandidate]:
     with connect_db() as conn:
         rows = conn.execute(
             f"""
-            SELECT p.id, p.name, p.away_from, p.away_until,
+            SELECT p.id, p.name, p.away_from, p.away_until, p.battle_mode,
                    (SELECT COUNT(*)
                     FROM matchscore ms
                     JOIN match m ON m.id = ms.match_id
@@ -63,9 +63,24 @@ def candidates(before_key: int) -> list[BattleCandidate]:
             (before_key,),
         ).fetchall()
     return [
-        BattleCandidate(player_id=r[0], name=r[1], away_from=r[2], away_until=r[3], driven=r[4])
+        BattleCandidate(player_id=r[0], name=r[1], away_from=r[2], away_until=r[3], mode=r[4], driven=r[5])
         for r in rows
     ]
+
+
+def player_names(player_ids: list[int]) -> dict[int, str]:
+    marks = ",".join("?" * len(player_ids))
+    with connect_db() as conn:
+        return dict(
+            conn.execute(f"SELECT id, name FROM players WHERE id IN ({marks})", player_ids).fetchall()
+        )
+
+
+def set_battle_mode(player_ids: list[int], mode: str | None) -> None:
+    with connect_db() as conn:
+        conn.executemany(
+            "UPDATE players SET battle_mode = ? WHERE id = ?", [(mode, pid) for pid in player_ids]
+        )
 
 
 def match_medians(match_ids: set[int]) -> dict[int, float]:

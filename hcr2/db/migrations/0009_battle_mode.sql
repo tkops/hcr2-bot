@@ -1,0 +1,11 @@
+-- Does a player want to be in the internal battle?
+--
+-- 'on'  - has committed to it: seated before everybody else, and the 15-match hurdle
+--         is waived as long as she drove in the previous team event.
+-- 'off' - does not want to take part, is never drawn.
+-- NULL  - has not said anything ('auto'): eligible from 15 matches, fills the seats
+--         that are left.
+--
+-- A standing wish of the person, not a fact about one draw, so it sits in the profile.
+-- ALTER TABLE ... ADD COLUMN cannot say IF NOT EXISTS; the runner applies each file once.
+ALTER TABLE players ADD COLUMN battle_mode TEXT CHECK (battle_mode IN ('on', 'off'));

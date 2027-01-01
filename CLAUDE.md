@@ -1058,6 +1058,14 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   Schwächeren, ein Durchschnitt belohnte also das Team, dessen Schwächste fehlt. Mit
   den Punkten kostet ein Ausfall aber nur noch die Platzierung dieses einen Matches. Teilnahme: aktiver PLTE-Kader, mindestens `MIN_DRIVEN` (15) gefahrene
   Matches, im Eventfenster (Freitag 12 Uhr bis Freitag 12 Uhr) nicht abgemeldet.
+- **`players.battle_mode` ist der Wunsch der Person** (Migration `0009`, `battle on|off|auto
+  <id> …`, im Bot `.battle on|off|auto <id> …`, leader-only im Admin-Channel; ohne id
+  listet es, wer so steht). `off` wird nie ausgelost. `on` hebt die `MIN_DRIVEN`-Hürde auf,
+  verlangt darunter aber **mindestens eine Fahrt im Vorevent**. `on` bekommt zuerst einen
+  Platz; aussetzen müssen die Letzten der Rangliste unter `auto` (NULL), auch wenn sie
+  stärker sind als eine mit `on`. Nur wenn zu wenige `auto` da sind, trifft es auch `on`.
+  Abgemeldet schlägt `on`. Die Spalte steht in `EXCLUDED_PLAYER_COLS`, gehört also nicht
+  ins Ladys-Sheet.
 - **Teamnamen stehen in Git** (`data/battle/names.json`), wie die Sprüche: ausgelost
   wird in prod, ein Pool nur in der dev-DB käme dort nie an. Welche Namen vergeben
   wurden, steht schon in `battle_team.name`, eine Nutzungstabelle braucht es nicht.

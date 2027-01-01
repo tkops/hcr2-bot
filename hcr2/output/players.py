@@ -81,6 +81,7 @@ def print_player_detail(player: PlayerDetail) -> None:
     print(f"{'Last Match':<15}: {player.last_match or '-'}")
     print(f"{'Match Count':<15}: {player.match_count}")
     print(f"{'Avg km/week':<15}: {_avg_km(player)}")
+    print(f"{'Battle':<15}: {player.battle_mode or 'auto'}")
     _print_wrapped("About", player.about)
     _print_wrapped("Vehicles", player.preferred_vehicles)
     _print_wrapped("Playstyle", player.playstyle)

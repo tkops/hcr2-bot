@@ -9,7 +9,7 @@ import re
 from collections import Counter
 
 from hcr2.models.battle import Battle, DrawnMember, DrawnTeam, TeamStanding
-from hcr2.services.battles import TEAM_SIZE, DrawResult, StandingsResult
+from hcr2.services.battles import TEAM_SIZE, DrawResult, ModeResult, StandingsResult
 
 
 def _k(value: float) -> str:
@@ -63,7 +63,7 @@ def print_draw(result: DrawResult) -> None:
     basis = result.basis_teamevent_name or "kein Vorevent"
     spread = f"{result.spread:,.0f}".replace(",", ".")
     print(
-        f"{result.eligible} dabei, {len(result.teams)} Teams à {TEAM_SIZE}. "
+        f"{result.eligible} dabei (davon {result.committed} mit Battle on), {len(result.teams)} Teams à {TEAM_SIZE}. "
         f"Einstufung nach {basis}, Abstand stärkstes/schwächstes Team {spread}"
     )
     print()
@@ -84,6 +84,20 @@ def print_draw(result: DrawResult) -> None:
 def _print_excluded(result: DrawResult) -> None:
     if result.excluded:
         print("Nicht dabei: " + "; ".join(f"{e.name} ({e.reason})" for e in result.excluded))
+
+
+def print_mode_set(result: ModeResult) -> None:
+    if result.unknown:
+        print(f"❌ No player found for id {', '.join(map(str, result.unknown))}. Nothing changed.")
+        return
+    print(f"✅ Battle {result.mode}: " + ", ".join(f"{name} ({pid})" for pid, name in result.players))
+    print("Gilt ab der nächsten Auslosung.")
+
+
+def print_mode_list(result: ModeResult) -> None:
+    print(f"Battle {result.mode}: {len(result.players)}")
+    for pid, name in result.players:
+        print(f"{pid:>4}  {name}")
 
 
 def print_no_match(match_id: int) -> None:

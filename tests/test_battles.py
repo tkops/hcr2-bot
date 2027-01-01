@@ -87,6 +87,74 @@ class EligibilityTests(BattleTestCase):
         self.assertEqual(drawn, set(PLAYERS) - {100, 101})
 
 
+class BattleModeTests(BattleTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.sql("UPDATE players SET active = 0 WHERE id = 1")  # the shared fixture's Alice: one match
+
+    def excluded(self, result) -> dict[str, str]:
+        return {e.name: e.reason for e in result.excluded}
+
+    def newcomer(self, pid: int, score: int, match_id: int = 101) -> None:
+        self.sql("INSERT INTO players (id, name, active, team) VALUES (?, ?, 1, 'PLTE')", (pid, f"P{pid}"))
+        self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (?, ?, ?, 0)", (match_id, pid, score))
+
+    def test_off_is_never_drawn(self) -> None:
+        battle_service.set_mode([100], "off")
+        result = battle_service.draw(TARGET, dry_run=True)
+        self.assertEqual(self.excluded(result), {"P100": "Battle off"})
+        self.assertEqual(result.eligible, 11)
+
+    def test_on_waives_the_hurdle_and_takes_the_seat_of_an_undecided_one(self) -> None:
+        self.newcomer(112, 1000)
+        self.assertEqual(self.excluded(battle_service.draw(TARGET, dry_run=True)), {"P112": "erst 1 Matches"})
+        battle_service.set_mode([112], "on")
+        result = battle_service.draw(TARGET, dry_run=True)
+        # Lowest of all 13, yet she drives; the lowest undecided one sits out.
+        self.assertEqual([p.player_id for p in result.sitting_out], [111])
+        self.assertEqual(result.committed, 1)
+        pots = {m.player_id: m.pot for t in result.teams for m in t.members}
+        self.assertEqual(pots[112], 4)
+
+    def test_on_below_the_hurdle_needs_a_drive_in_the_previous_event(self) -> None:
+        self.newcomer(112, 30000, match_id=91)  # only drove the event before that
+        self.newcomer(113, 0)  # on the sheet, did not drive
+        battle_service.set_mode([112, 113], "on")
+        reason = "Battle on, aber im Vorevent nicht gefahren"
+        self.assertEqual(
+            self.excluded(battle_service.draw(TARGET, dry_run=True)), {"P112": reason, "P113": reason}
+        )
+
+    def test_on_with_enough_matches_may_have_missed_the_previous_event(self) -> None:
+        self.sql("DELETE FROM matchscore WHERE player_id = 100 AND match_id IN (101, 102)")
+        battle_service.set_mode([100], "on")
+        self.assertEqual(battle_service.draw(TARGET, dry_run=True).excluded, ())
+
+    def test_signed_off_beats_on(self) -> None:
+        battle_service.set_mode([110], "on")
+        self.sql("UPDATE players SET away_from='2021-08-10 00:00:00', away_until='2021-08-11 23:59:59' WHERE id=110")
+        self.assertIn("abgemeldet", self.excluded(battle_service.draw(TARGET, dry_run=True))["P110"])
+
+    def test_if_everybody_is_on_the_lowest_sit_out_as_before(self) -> None:
+        self.newcomer(112, 1000)
+        battle_service.set_mode([*PLAYERS, 112], "on")
+        result = battle_service.draw(TARGET, dry_run=True)
+        self.assertEqual([p.player_id for p in result.sitting_out], [112])
+
+    def test_command_sets_lists_and_resets(self) -> None:
+        out = self.capture_stdout(battle.handle_command, "on", ["100", "101"])
+        self.assertIn("✅ Battle on: P100 (100), P101 (101)", out)
+        self.assertIn("Battle on: 2", self.capture_stdout(battle.handle_command, "on", []))
+        self.capture_stdout(battle.handle_command, "auto", ["100"])
+        self.assertEqual(battle_service.list_mode("on").players, ((101, "P101"),))
+
+    def test_an_unknown_id_changes_nobody(self) -> None:
+        out = self.capture_stdout(battle.handle_command, "off", ["100", "999"])
+        self.assertIn("❌ No player found for id 999", out)
+        self.assertEqual(battle_service.list_mode("off").players, ())
+        self.assertIn("Usage", self.capture_stdout(battle.handle_command, "off", ["Solensia"]))
+
+
 class RatingTests(BattleTestCase):
     def test_rated_by_previous_event_else_by_recent_form(self) -> None:
         # 100 skipped the previous event; her older matches (30000, the median there) rate her.

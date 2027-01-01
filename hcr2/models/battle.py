@@ -12,6 +12,8 @@ class BattleCandidate:
     driven: int
     away_from: str | None
     away_until: str | None
+    mode: str | None = None
+    """'on' (committed), 'off' (does not want to) or None (auto)."""
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,8 @@ class RatedPlayer:
     name: str
     rating: float
     source: str
+    committed: bool = False
+    """Battle "on" in her profile: seated before everybody who has not said anything."""
 
 
 @dataclass(frozen=True)
