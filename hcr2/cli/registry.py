@@ -6,6 +6,7 @@ from typing import Callable
 
 import version
 from modules import (
+    battle,
     distance,
     donations,
     match,
@@ -74,6 +75,7 @@ ENTITY_SPECS: tuple[EntitySpec, ...] = (
     EntitySpec("distance", "Weekly kilometres from the distance chest", module=distance),
     EntitySpec("donations", "Manage Research Lab donations", module=donations),
     EntitySpec("quote", "Quote of the day for the team chat", module=quote),
+    EntitySpec("battle", "Internal battle: teams of four per team event", module=battle),
     EntitySpec(
         "version",
         "Print version",

@@ -56,7 +56,7 @@ Three consumers sit on top of one SQLite database:
 
 `hcr2/cli/registry.py` holds `ENTITY_SPECS` — the single list of top-level entities
 (`vehicle`, `player`, `teamevent`, `season`, `match`, `matchscore`, `stats`, `sheet`, `video`,
-`distance`, `donations`, `quote`, `version`), each mapping to a `modules/<entity>.py` that exposes `handle_command(cmd, args)`
+`distance`, `donations`, `quote`, `battle`, `version`), each mapping to a `modules/<entity>.py` that exposes `handle_command(cmd, args)`
 and `print_help()`. `hcr2/cli/app.py` registers each spec both as a Typer command and in a hand-rolled
 `CliApp.dispatch`; `_should_use_legacy_dispatch` routes bare/`help`/unknown argv to the hand-rolled
 path and everything else through Typer with `allow_extra_args`/`ignore_unknown_options` — so Typer
@@ -965,6 +965,108 @@ hält Auswahl und Prüfung, `hcr2/output/quotes.py` den deutschen Post,
   Feature nicht machen darf. Kurze Wörter („tod“, „brand“) greifen nur als ganzes Wort,
   sonst fiele „Brandenburger Tor“ durch. Eine kaputte Ereignisdatei hält die Sprüche
   nicht auf; `sync` meldet ❌, schreibt die Sprüche aber trotzdem.
+
+### Internes Battle (`battle`)
+
+Vierer-Teams innerhalb des Teams, einmal pro Teamevent ausgelost; gewertet wird mit
+Platzierungspunkten pro Match (N fürs beste von N Teams bis 1), die Scoresumme trennt
+nur Gleichstände. Ziel ist, dass sich die
+Mitglieder gegenseitig pushen. `hcr2/services/battles.py` hält die Regeln (mit
+Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
+`hcr2/output/battles.py` die deutsche Ausgabe, Migration `0007` die Tabellen
+`battle`, `battle_team`, `battle_member`, `battle_sitout`.
+
+- **Die Auslosung wird gespeichert, die Tabelle nicht.** Teams dürfen sich nach dem
+  Start nicht mehr verschieben (ein Neuzugang mitten im Event würfelte sonst alles
+  neu), die Stände dagegen werden aus `matchscore` gerechnet — eine Wahrheit. `rating`
+  und `source` halten fest, worauf die Auslosung beruhte, damit „warum war mein Team
+  so stark?" mit den Zahlen von damals beantwortbar bleibt. `--redraw` ersetzt eine
+  Auslosung nur, solange das Event noch kein Match hat.
+- **Eingestuft wird nach dem Vorevent**, nicht nach einer längeren Form: mittlerer
+  Abstand zum Match-Median dort. Über 25 Events gleicht das die Teams so gut aus wie
+  12 Matches Form (Streuung der echten Teamsummen 36,2k gegen 34,5k, 11:14 Events),
+  ist aber nachprüfbar („du warst im letzten Event Dritte") und hat einen
+  Accountwechsel nach einem Event erfasst. Wer im Vorevent keine Zeile hat —
+  Urlaub, Rückkehr, Gastaccount —, wird nach den letzten `FORM_WINDOW` Matches
+  eingestuft. **Eine Regel für alle, keine Ausnahme pro Person**; die Ausgabe
+  markiert diese Fälle mit `*`.
+- **Feste Vierer, Lostöpfe.** Die Rangliste wird in vier Töpfe geschnitten, per
+  Schlange verteilt und dann nur **innerhalb eines Topfs** getauscht: jedes Team hat
+  garantiert eine aus jedem Leistungsviertel. Gegen freies Tauschen kostete das im
+  Probelauf ~100 Punkte pro Match Ausgleich bei Teamsummen um 130k. Wer übrig bleibt,
+  setzt aus — vom Ende der Rangliste (Vorgabe der Teamleitung: ein Dreierteam
+  verlöre die Summe immer).
+- **Die Tausche minimieren die quadratische Abweichung, nicht die Spanne.** Auf der
+  Spanne allein zählt ein Tausch zwischen zwei Mittelfeldteams als kein Fortschritt,
+  und die Suche blieb hängen (White Knuckle 1.055 statt 750). Der Zufall ist mit der
+  Teamevent-id geseedet: dieselbe Auslosung ergibt dieselben Teams.
+- **Platzierungspunkte statt Scoresumme** — Vorgabe der Teamleitung, weil „28 : 27"
+  lesbar ist und „458.816 : 454.880" nicht. Nachgerechnet über 25 Events: derselbe
+  Sieger wie nach der Summe in 20, Gleichstand an der Spitze in 2 (dann entscheidet
+  die Summe). Gleiche Summen in einem Match teilen den besseren Platz; ein Match ohne
+  Ergebnisse gibt niemandem Punkte. `.battle` zeigt deshalb **keine Scores**, nur Punkte
+  pro Match und die Mitglieder — eine Spalte sechsstelliger Zahlen war genau das, was
+  die Punkte loswerden sollten.
+- **`.battle` postet Markdown, keinen Codeblock** (`battle show --discord`, im Bot über
+  `send_markdown`): eine Zeile pro Team, Platz/Team/Punkte in einem Inline-Code — der
+  einzigen Stelle mit fester Zeichenbreite in Discord, so stehen die Spalten wie bei
+  printf bündig —, die Mitglieder als Text dahinter. Kein Emoji im Inline-Code (der
+  Pokal steht dahinter), weil Emoji je nach Client verschieden breit sind. Die
+  Mitglieder erscheinen **ohne Clan-Kürzel** (`short_name`: Stücke aus höchstens drei
+  Großbuchstaben/Ziffern fallen weg, „PL|Lebe|S2W" → „Lebe"); würden zwei gleich
+  („J@n" / „PL|J@n"), bleiben beide voll. Das gilt **nur für die Tabelle** — die
+  Teamliste nach der Auslosung zeigt die vollen Namen, daran erkennt man sich zuerst.
+  Namen werden markdown-entschärft (ein zweites `|` startete einen Spoiler). Die
+  CLI-Ausgabe ohne `--discord` bleibt eine Klartexttabelle.
+- **Endstand bleibt sichtbar.** Nach dem letzten Match ist das nächste Battle schon
+  ausgelost; `standings()` ohne Event zeigt trotzdem das alte mit `Endstand 🏆` und
+  Sieger, bis im neuen Event ein Match gefahren ist, darunter der Hinweis auf die neuen
+  Teams. Wer am Abend nach dem Finale `.battle` tippt, will keine elf Nullen sehen.
+- **Ausfall ist Pech.** Nichts wird auf Köpfe umgelegt: ausfallen tun meist die
+  Schwächeren, ein Durchschnitt belohnte also das Team, dessen Schwächste fehlt. Mit
+  den Punkten kostet ein Ausfall aber nur noch die Platzierung dieses einen Matches. Teilnahme: aktiver PLTE-Kader, mindestens `MIN_DRIVEN` (15) gefahrene
+  Matches, im Eventfenster (Freitag 12 Uhr bis Freitag 12 Uhr) nicht abgemeldet.
+- **Teamnamen stehen in Git** (`data/battle/names.json`), wie die Sprüche: ausgelost
+  wird in prod, ein Pool nur in der dev-DB käme dort nie an. Welche Namen vergeben
+  wurden, steht schon in `battle_team.name`, eine Nutzungstabelle braucht es nicht.
+  `pick_names` nimmt zuerst nie vergebene, dann die am längsten ungenutzten; reicht der
+  Pool nicht, wird aufgefüllt mit `Team <n>` statt einen Namen doppelt zu vergeben. Der
+  Stil ist mit der Teamleitung ausgesucht: Fahrzeug- und Crash-Wortspiele als
+  Substantiv („Nitro-Nudeln", „Rampensäue"), keine ganzen Sätze („Bremse ist
+  optional" flog raus), geschlechtsneutral. `MAX_NAME_LEN` (22) ist die Tabellenspalte,
+  ein Test prüft die echte Datei.
+- **Bot:** `.battle` (Stand, öffentlich, steht in `PUBLIC_COMMANDS`), `.battle <event>`,
+  `.battle list`. `.battle start [<id>]` / `.battle redraw [<id>]` losen aus — ohne id
+  für das neueste Teamevent (`battle draw --latest`). Weil `.battle` öffentlich ist,
+  braucht das Auslosen **ein eigenes Gate** (`leader and in_admin_channel`) wie
+  `.stats broom`; ein Test in `tests/test_bot_contract.py` pinnt es. `post_battle_draw`
+  zeigt die volle Auslosung mit Werten den Leadern und postet `battle announce` in
+  `TEAMCHAT_CHANNEL_ID`. **Der öffentliche Post reiht niemanden**: keine Werte, Töpfe
+  oder Teamstärken, alles alphabetisch (in Auslosungsreihenfolge stünde die Schwächste
+  jedes Teams unten), keine Namen von Aussetzenden — und ein Codeblock pro Team, weil
+  Spielernamen Discord-Markdown tragen („||Jahziel" würde zum Spoiler).
+- **Das Event-Ende ist eine Pflichtfrage der Lesung.** `results.json` trägt
+  `last_in_event` (und bei `true` `next_event`); `video apply` verweigert eine
+  Endstands-Lesung ohne — und `--force` überspringt das **nicht**, denn es ist keine
+  Lesefrage, die Antwort gibt es immer (Ende der Aufnahme oder wer hochgeladen hat).
+  Bei `true` markiert `apply` **nach** dem Schreiben der Scores (die Auslosung stuft
+  nach genau diesem Event ein) `teamevent.closed_by_match_id` (Migration `0008`), legt
+  das Folge-Event an und lost dessen Battle aus. Die Woche des Folge-Events ist die
+  des beendeten **plus eins**, nicht „heute" — Ergebnisse werden oft Tage später
+  eingetragen, deshalb läuft das bewusst an der Wochenprüfung von `teamevent add`
+  vorbei. Ein Event in dieser Woche wird wiederverwendet und **nicht umbenannt**
+  (Warnung mit fertigem `teamevent edit`); Tracks bekommen die Vorgaben, nicht die
+  des beendeten Events. `true` auf einem Match, nach dem im selben Event noch eins
+  liegt, ist ein Fehler; `false` auf dem Match, das das Event geschlossen hatte,
+  öffnet es wieder. Ohne Antwort (Excel-Weg, Handeintrag) bleibt es beim alten:
+  `teamevent add` und `.battle start`.
+- **Im Recap** (`match recap`) steht der Battle-Stand **bis einschließlich dieses
+  Matches** (`standings(through_match_id=…)`), damit das Blatt eines älteren Matches
+  die Tabelle seines Tages zeigt; `FINAL` und der Sieger nur, wenn genau dieses Match
+  das Event geschlossen hat. Mitglieder stehen nur bei den ersten drei — der Skill
+  nennt nie das letzte Team. Die neuen Teams postet der Skill danach als eigene
+  Nachricht über `battle announce`.
+  Nicht verwechseln mit `stats battle`, dem Eins-gegen-eins-Vergleich zweier Spieler.
 
 ### Secrets
 

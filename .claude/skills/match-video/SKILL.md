@@ -170,9 +170,24 @@ durchsehen, nicht zusammenfassen, keinen Kaderabgleich daraus machen (dafür ist
   "entries": [
     {"pid": 89, "rank": 1, "name": "G|Turbo|PL", "score": 43635, "points": 262},
     {"pid": 50, "score": 0, "points": 0, "checkin": 1, "note": "hieß im Video PAX - 7"}
-  ]
+  ],
+  "last_in_event": true,
+  "next_event": "White Knuckle"
 }
 ```
+
+**`last_in_event` ist Pflicht** — `video apply` verweigert eine Endstands-Lesung ohne,
+und `--force` hilft nicht, denn es ist keine Lesefrage: die Antwort gibt es immer.
+Sie entscheidet, ob das interne Battle des Events vorbei ist und ob das nächste Event
+samt Auslosung angelegt wird.
+
+- **Läuft die Aufnahme über das Ende hinaus** und zeigt einen neuen Eventnamen, ist das
+  die Antwort: dem Nutzer vorschlagen („Sieht nach dem letzten Match aus, das neue Event
+  heißt ‚X' — stimmt das?"). Bestätigen lassen, nicht selbst entscheiden.
+- **Sonst fragen**: „War das das letzte Match im Teamevent?" — und bei Ja: „Wie heißt
+  das neue Event?"
+- `true` braucht `next_event` (den Namen so, wie ihn das Spiel zeigt). `false`: das Feld
+  weglassen.
 
 Alle Kaderspielerinnen aufnehmen, auch die mit 0/0.
 
@@ -206,6 +221,19 @@ dann erst:
 ```bash
 python3 hcr2.py video apply --match <id>
 ```
+
+**Bei `last_in_event: true` tut `apply` danach noch drei Dinge** und meldet jedes in
+einer eigenen Zeile: das Event als beendet markieren (`🏁`), das nächste Event in der
+Folgewoche anlegen (`🆕`, oder `♻️`, wenn es schon da war), und dessen Battle auslosen
+(`⚔️`). Die Vorschau mit `--dry-run` sagt vorher, was passieren würde.
+
+- `⚠️ The recording names the next event …, the database has …`: das Event war schon
+  angelegt, unter anderem Namen. Den vorgeschlagenen `teamevent edit`-Befehl zeigen,
+  **nicht** selbst ausführen.
+- `No battle … only N eligible`: kein Fehler, einfach zu wenige Teilnehmer.
+- Ein `false` auf einem Match, das vorher als letztes galt, öffnet das Event wieder
+  (`ℹ️ … is open again`) — so lässt sich eine falsche Antwort zurücknehmen. Das schon
+  angelegte Folge-Event und dessen Auslosung bleiben dabei stehen.
 
 ### 8. Auffälligkeiten durchgehen
 
@@ -407,6 +435,14 @@ dabei gilt:
 - **Alte Zahlen nur, wenn sie etwas sagen.** Eine Bestleistung, eine Serie im Event, ein
   Gegner, gegen den man zuletzt verloren hatte. Sonst weglassen. Score-**Summen** nur
   innerhalb desselben Team-Events vergleichen — andere Strecken, andere Größenordnung.
+- **Das Battle** (`⚔️`-Block, nur wenn für das Event ausgelost wurde). Gewertet wird mit
+  **Platzierungspunkten** (pro Match N Punkte fürs beste von N Teams bis 1 fürs letzte),
+  also im Text Punkte nennen, keine Scoresummen. Ein Satz zum Stand: wer führt, mit den
+  Namen aus der eckigen Klammer, und wie knapp es ist („einen Punkt vor …").
+  Steht dort `FINAL`, ist das die Siegerehrung — das Team mit `<- say this` bekommt den
+  eigenen Satz samt Mitgliedern. **Nie das letzte Team nennen** und keine Abstände nach
+  unten: das Battle soll pushen, nicht bloßstellen. Mitglieder stehen deshalb nur bei
+  den ersten drei.
 - **Kurz und abwechselnd.** Vier bis acht Sätze, unter 1200 Zeichen, kein Codeblock
   (wird am Handy gelesen). Nicht jedes Mal mit dem Ergebnis anfangen — mal mit einer
   Person, mal mit dem Event, mal mit dem Endspurt.
@@ -421,6 +457,21 @@ python3 scripts/post_discord.py --mode <dev|prod> --channel teamchat \
 Wieder: Text zeigen, **auf Bestätigung warten**, dann ohne `--dry-run`. Wenn der Nutzer
 etwas anders haben will, wird der Text geändert und nicht nachträglich ein zweiter Post
 hinterhergeschickt.
+
+**Nach dem letzten Match eines Events: die neuen Teams posten.** Das Faktenblatt sagt
+es im `⚔️`-Block (`next battle already drawn … battle announce --event <n>`). Der Post
+ist fertig formatiert — nicht umschreiben, er lässt absichtlich alles weg, was Leute
+reiht:
+
+```bash
+python3 hcr2.py battle announce --event <n> > tmp/video/<id>/battle.md
+python3 scripts/post_discord.py --mode <dev|prod> --channel teamchat \
+    --file tmp/video/<id>/battle.md --dry-run
+```
+
+Als **eigene Nachricht nach dem Recap**, nicht hineinkopiert. Bestätigung wie beim Recap;
+eine Bestätigung für beide zusammen reicht. Vorher mit `scripts/read_discord.py` prüfen,
+dass die Teams nicht schon über `.battle start` gepostet wurden.
 
 **Nach dem Senden vermerken, wer genannt wurde** — alle Namen aus dem Text, auch das
 Treppchen und die Steigerungen, nicht nur die aus dem `💬`-Block. Die ids stehen im

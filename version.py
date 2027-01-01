@@ -1,6 +1,16 @@
-VERSION = "1.33.2"
+VERSION = "1.38.0"
 
 HISTORY = [
+    ("1.38.0", "2027-01-01", "Battle: .battle als Discord-Tabelle \u2013 eine Zeile pro Team, Zahlen b\u00fcndig im Inline-Code, Mitglieder ohne Clan-K\u00fcrzel dahinter."),
+    ("1.37.0", "2027-01-01", "Battle: Wertung mit Platzierungspunkten pro Match statt Scoresumme; .battle zeigt Punkte und Mitglieder, nach dem Finale den Endstand mit Sieger, bis im neuen Event gefahren ist."),
+    ("1.36.0", "2027-01-01", "video apply: Pflichtangabe last_in_event; beim letzten Match wird das Event geschlossen, das n\u00e4chste angelegt und dessen Battle ausgelost. Recap zeigt den Battle-Stand und k\u00fcrt den Sieger."),
+    ("1.35.0", "2027-01-01", "Bot: .battle zeigt den Stand des Team-Battles; Leader losen mit .battle start im Admin-Channel aus, die Teams gehen automatisch in den Teamchat."),
+    ("1.34.4", "2027-01-01", "battle announce: jedes Team in einem eigenen Codeblock, Namen erscheinen exakt wie im Spiel."),
+    ("1.34.3", "2027-01-01", "battle announce: Teamchat-Post der ausgelosten Teams, ohne Wertungen, alphabetisch."),
+    ("1.34.2", "2027-01-01", "battle: 50 weitere Teamnamen, jetzt 85 im Pool."),
+    ("1.34.1", "2027-01-01", "battle: Teams bekommen Namen aus data/battle/names.json, zuerst nie vergebene, dann die am l\u00e4ngsten ungenutzten."),
+    ("1.34.0", "2027-01-01", "Neu: battle draw/show/list \u2013 internes Battle mit Vierer-Teams pro Teamevent, ausgelost nach dem Vorevent in Lost\u00f6pfen, Tabelle aus der Scoresumme."),
+    ("1.33.3", "2027-01-01", "teamevent add nimmt die Vorgabewoche nur noch, wenn sie die aktuelle ISO-Woche ist; sonst muss --week angegeben werden (verhindert ein Event in der \u00fcbern\u00e4chsten oder einer vergangenen Woche)."),
     ("1.33.2", "2027-01-01", "video player apply: Rueckkehrerinnen ohne Alias bekommen automatisch einen; scheitert eine Aenderung, bleibt nichts halb geschrieben und der Befehl endet mit Fehler statt Erfolg"),
     ("1.33.1", "2026-12-26", "Spruch des Tages: Chuck-Norris-Fakten kommen nur noch mittwochs; die Nachfuell-Erinnerung zaehlt sie nicht mehr mit"),
     ("1.33.0", "2026-12-19", "Recap: merkt sich, wer im Teamchat gelobt wurde (match recap --praised), und schlaegt im Faktenblatt Ladys vor, die seit 30 Tagen nicht genannt wurden - jeweils mit einem wahren Aufhaenger"),

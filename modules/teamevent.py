@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from datetime import date, timedelta
 from typing import Callable, Optional
 
 from hcr2.output.teamevents import (
+    print_default_week_not_current,
     print_teamevent_detail,
     print_teamevent_list,
     print_teamevent_summary_list,
@@ -11,6 +11,7 @@ from hcr2.output.teamevents import (
 from hcr2.output.deletions import print_delete_blocked, print_delete_not_found
 from hcr2.repositories import teamevents as teamevent_repo
 from hcr2.services import deletions as deletions_service
+from hcr2.services import teamevents as teamevent_service
 from modules.common import (
     get_arg_value,
     is_help_request,
@@ -64,7 +65,7 @@ def print_help() -> None:
             ("delete --id <id>", "Delete one team event"),
         ],
         notes=[
-            "Default week for add is the next free ISO week.",
+            "Default week for add is the next free ISO week, and only if that is the current week; otherwise pass --week.",
             "Optional add values must use flags.",
             "Legacy positional aliases are still accepted for show, edit and delete.",
         ],
@@ -112,19 +113,6 @@ def _parse_iso_week_token(value: str) -> tuple[Optional[int], Optional[int]]:
         return int(year_str), int(week_str)
     except (AttributeError, TypeError, ValueError):
         return None, None
-
-
-def _next_free_iso_week() -> tuple[int, int]:
-    latest = teamevent_repo.latest_iso_week()
-    if latest is None:
-        next_week = date.today() + timedelta(days=7)
-        iso_year, iso_week, _ = next_week.isocalendar()
-        return iso_year, iso_week
-
-    latest_year, latest_week = latest
-    next_monday = date.fromisocalendar(latest_year, latest_week, 1) + timedelta(days=7)
-    iso_year, iso_week, _ = next_monday.isocalendar()
-    return iso_year, iso_week
 
 
 def _resolve_vehicle_inputs(
@@ -232,7 +220,11 @@ def add_teamevent(args: list[str]) -> None:
             return
 
     if iso_year is None or iso_week is None:
-        iso_year, iso_week = _next_free_iso_week()
+        week = teamevent_service.default_week()
+        if not week.is_current:
+            print_default_week_not_current(name, week)
+            return
+        iso_year, iso_week = week.iso_year, week.iso_week
 
     if tail and tail[-1].isdigit():
         max_score = int(tail.pop())

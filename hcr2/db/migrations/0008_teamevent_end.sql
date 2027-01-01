@@ -1,0 +1,13 @@
+-- Which match ended a team event.
+--
+-- An event has three or four matches, and which one was the last is only known when
+-- it has been driven: the match-video skill asks for it, and `video apply` stores it
+-- here. It closes the battle of that event (the recap can then name the winner) and
+-- is what the next event and its draw are created from.
+--
+-- A column rather than a table: it is one fact about one event. NULL means still
+-- running, or finished without anybody saying so (Excel route, manual entry) - the
+-- next event then comes from `teamevent add` and `.battle start` as before.
+-- ALTER TABLE ... ADD COLUMN cannot say IF NOT EXISTS; the runner applies each file
+-- once, which is what keeps this safe.
+ALTER TABLE teamevent ADD COLUMN closed_by_match_id INTEGER REFERENCES match(id) ON DELETE SET NULL;

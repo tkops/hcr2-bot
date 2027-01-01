@@ -189,3 +189,48 @@ def _event_from_row(row) -> TeamEvent:
         max_score_per_track=row[5],
     )
 
+
+
+def get_closed_by(teamevent_id: int) -> int | None:
+    with connect_db() as conn:
+        row = conn.execute(
+            "SELECT closed_by_match_id FROM teamevent WHERE id = ?", (teamevent_id,)
+        ).fetchone()
+    return row[0] if row else None
+
+
+def set_closed_by(teamevent_id: int, match_id: int | None) -> None:
+    with connect_db() as conn:
+        conn.execute(
+            "UPDATE teamevent SET closed_by_match_id = ? WHERE id = ?", (match_id, teamevent_id)
+        )
+
+
+def event_at_week(iso_year: int, iso_week: int) -> TeamEvent | None:
+    with connect_db() as conn:
+        row = conn.execute(
+            """
+            SELECT id, name, iso_year, iso_week, tracks, max_score_per_track
+            FROM teamevent WHERE iso_year = ? AND iso_week = ?
+            """,
+            (iso_year, iso_week),
+        ).fetchone()
+    return _event_from_row(row) if row else None
+
+
+def later_match_in_event(teamevent_id: int, match_id: int) -> int | None:
+    """A match of the same event played after this one, if any."""
+    with connect_db() as conn:
+        row = conn.execute(
+            """
+            SELECT later.id
+            FROM match this
+            JOIN match later ON later.teamevent_id = this.teamevent_id
+            WHERE this.id = ? AND this.teamevent_id = ?
+              AND (later.start > this.start OR (later.start = this.start AND later.id > this.id))
+            ORDER BY later.start, later.id
+            LIMIT 1
+            """,
+            (match_id, teamevent_id),
+        ).fetchone()
+    return row[0] if row else None

@@ -122,6 +122,16 @@ class OpponentMeeting:
 
 
 @dataclass(frozen=True)
+class BattleRecapRow:
+    rank: int
+    name: str
+    points: int
+    match_points: list[int] = field(default_factory=list)
+    gap: int = 0  # points behind the leader; 0 for the leader
+    members: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class MatchRecap:
     status: str
     match_id: int
@@ -158,4 +168,9 @@ class MatchRecap:
     praised_recently: int = 0
     unpraised_without_hook: int = 0
     unpraised_more: int = 0
+    # The battle of this team event, standing after this match.
+    battle: list[BattleRecapRow] = field(default_factory=list)
+    battle_final: bool = False
+    next_battle_event_id: int = 0
+    next_battle_event: str = ""
     notes: list[str] = field(default_factory=list)

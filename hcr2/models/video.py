@@ -45,6 +45,13 @@ class VideoResults:
     """The countdown still shown in the header - the proof that the match was running
     when the recording was made. Set means the reading is an interim one, and
     `validate_results` refuses to write it as a final result."""
+    last_in_event: bool | None = None
+    """Was this the last match of its team event? Mandatory for a final result: the
+    skill asks, and `validate_results` refuses a reading without it. True closes the
+    event and its battle, creates `next_event` and draws the next battle."""
+    next_event: str = ""
+    """Name of the team event that follows - shown at the end of the recording, or
+    asked. Required when `last_in_event` is true."""
 
 
 @dataclass(frozen=True)
@@ -98,6 +105,9 @@ class ApplyOutcome:
     changed: int = 0
     failed: int = 0
     score_updated: bool = False
+    transition: object | None = None  # EventTransition when the event was finished
+    battle: object | None = None  # battles.DrawResult for the next event
+    reopened: bool = False
 
 
 # -------------------- Interim standings (match still running) --------------------
