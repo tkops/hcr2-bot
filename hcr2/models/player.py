@@ -45,6 +45,7 @@ class PlayerDetail:
     last_match: str | None
     avg_km: float = 0.0
     km_weeks: int = 0
+    battle_mode: str | None = None
 
 
 @dataclass(frozen=True)

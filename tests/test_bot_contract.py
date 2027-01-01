@@ -407,6 +407,16 @@ class BattleCommandTests(TemporaryDatabaseTestCase):
             with self.subTest(content=content):
                 self.assertEqual(self.send_message(bot.BATTLE_CHANNEL_ID, content, leader=True), [])
 
+    def test_battle_mode_is_for_leaders_in_the_admin_channel(self) -> None:
+        call = [["battle", "off", "312", "45"]]
+        admin = bot.ADMIN_CHANNEL_IDS[0]
+        self.assertEqual(self.send_message(admin, ".battle off 312 45", leader=True), call)
+        self.assertEqual(self.send_message(admin, ".battle on", leader=True), [["battle", "on"]])
+        self.assertEqual(self.send_message(admin, ".battle off 312 45", leader=False), [])
+        for channel in (bot.BATTLE_CHANNEL_ID, bot.CHANNEL_IDS[0]):
+            self.assertEqual(self.send_message(channel, ".battle off 312", leader=True), [])
+        self.assertEqual(bot.battle_call(["off", "Solensia"]), ("usage", []))
+
     def test_drawing_stays_in_the_admin_channel(self) -> None:
         self.assertEqual(self.send_message(bot.BATTLE_CHANNEL_ID, ".battle start", leader=True), [])
 

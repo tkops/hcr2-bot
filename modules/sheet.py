@@ -28,6 +28,7 @@ EXCLUDED_PLAYER_COLS = {
     "language",
     "country_code",
     "last_modified",
+    "battle_mode",
 }
 
 PLAYERS_LOCAL_TMP = sheet_service.PLAYERS_LOCAL_TMP

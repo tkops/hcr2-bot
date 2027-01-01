@@ -255,7 +255,7 @@ def get_player_detail(player_id: int) -> PlayerDetail | None:
             SELECT id, name, alias, garage_power, active, birthday, team, discord_name,
                    created_at, last_modified, active_modified, away_from, away_until,
                    COALESCE(is_leader, 0) AS is_leader,
-                   about, preferred_vehicles, playstyle, language, emoji
+                   about, preferred_vehicles, playstyle, language, emoji, battle_mode
             FROM players
             WHERE id = ?
             """,
@@ -409,4 +409,5 @@ def _detail_from_mapping(row, match_row, distance_row=None) -> PlayerDetail:
         last_match=match_row["last_match"] if match_row else None,
         avg_km=float(distance_row["avg_km"] or 0) if distance_row else 0.0,
         km_weeks=int(distance_row["km_weeks"] or 0) if distance_row else 0,
+        battle_mode=row["battle_mode"],
     )

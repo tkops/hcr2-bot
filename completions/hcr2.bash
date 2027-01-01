@@ -34,7 +34,7 @@ _hcr2_entity_commands()
         video) echo "list pull frames roster apply player chest" ;;
         distance) echo "list show weeks add delete" ;;
         quote) echo "today posted sync check stock reminder" ;;
-        battle) echo "draw show announce list" ;;
+        battle) echo "draw show announce list on off auto" ;;
         donations) echo "add delete edit show stats under list" ;;
     esac
 }

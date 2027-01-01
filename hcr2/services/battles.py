@@ -5,6 +5,10 @@ The rules, each decided with the team lead and measured against the real databas
 - **Who takes part**: the active PLTE roster with at least `MIN_DRIVEN` driven
   matches (a newcomer may not stay the season) and not signed off at any point of
   the event window (Friday noon to Friday noon - that is when events change).
+  The profile can override the hurdle either way (`players.battle_mode`): "off" is
+  never drawn, "on" has committed and needs no 15 matches - but, below them, at least
+  one driven match in the previous event, or there is nothing to rate her by and no
+  sign that she drives at all. Signed off beats "on".
 - **What she is ranked by**: her mean distance to the match median in the
   *previous* team event. It is the one number a player can check herself ("you were
   third last event"), and over 25 events it balanced the teams as well as a
@@ -14,7 +18,9 @@ The rules, each decided with the team lead and measured against the real databas
   return, a guest account - is rated by her last `FORM_WINDOW` matches instead.
   That is one rule for everybody, not an exception per person.
 - **Fixed size**: teams of exactly `TEAM_SIZE`. A field that does not split evenly
-  leaves the lowest-ranked out; a smaller team could never win on the sum.
+  leaves the lowest-ranked out; a smaller team could never win on the sum. Whoever is
+  "on" is seated first, so it hits those who have not said anything - even a stronger
+  one, who can say "on" as well.
 - **Pots**: the ranking is cut into `TEAM_SIZE` pots of one player per team, and a
   snake draft deals them out. Random swaps then even the teams out, but **only within
   a pot**, so every team keeps exactly one player from each quarter - which is what
@@ -82,6 +88,7 @@ class DrawResult:
     sitting_out: tuple[RatedPlayer, ...] = ()
     excluded: tuple[Exclusion, ...] = ()
     eligible: int = 0
+    committed: int = 0
 
     @property
     def spread(self) -> float:
@@ -147,7 +154,12 @@ def rate_players(
 
     eligible: list[BattleCandidate] = []
     for candidate in candidates:
-        if candidate.driven < MIN_DRIVEN:
+        committed = candidate.mode == "on"
+        if candidate.mode == "off":
+            excluded.append(Exclusion(candidate.name, "Battle off"))
+        elif committed and candidate.driven < MIN_DRIVEN and candidate.player_id not in basis_rows:
+            excluded.append(Exclusion(candidate.name, "Battle on, aber im Vorevent nicht gefahren"))
+        elif not committed and candidate.driven < MIN_DRIVEN:
             excluded.append(Exclusion(candidate.name, f"erst {candidate.driven} Matches"))
         elif _away_during(candidate, *window):
             excluded.append(
@@ -172,7 +184,9 @@ def rate_players(
         if rating is None:
             excluded.append(Exclusion(candidate.name, "keine gefahrenen Matches zum Einstufen"))
             continue
-        rated.append(RatedPlayer(candidate.player_id, candidate.name, rating, source))
+        rated.append(RatedPlayer(
+            candidate.player_id, candidate.name, rating, source, committed=candidate.mode == "on"
+        ))
 
     rated.sort(key=lambda p: (-p.rating, p.player_id))
     return rated, excluded
@@ -217,7 +231,11 @@ def _swap(teams: list[list[DrawnMember]], a: int, b: int, pot: int) -> None:
 def assign_teams(ranked: list[RatedPlayer], *, seed: int) -> tuple[list[list[DrawnMember]], list[RatedPlayer]]:
     """Cut the ranking into pots, snake-draft them, then even out by swaps within a pot."""
     team_count = len(ranked) // TEAM_SIZE
-    field, sitting_out = ranked[: team_count * TEAM_SIZE], ranked[team_count * TEAM_SIZE :]
+    # Seats go to the committed first, then by ranking; both lists stay in ranking order.
+    by_seat = sorted(range(len(ranked)), key=lambda i: (not ranked[i].committed, i))
+    seated = set(by_seat[: team_count * TEAM_SIZE])
+    field = [p for i, p in enumerate(ranked) if i in seated]
+    sitting_out = [p for i, p in enumerate(ranked) if i not in seated]
     if team_count < 2:
         return [], sitting_out
 
@@ -352,7 +370,34 @@ def draw(
         sitting_out=tuple(sitting_out),
         excluded=tuple(excluded),
         eligible=len(rated),
+        committed=sum(1 for player in rated if player.committed),
     )
+
+
+@dataclass(frozen=True)
+class ModeResult:
+    mode: str
+    players: tuple[tuple[int, str], ...] = ()
+    unknown: tuple[int, ...] = ()
+
+
+def set_mode(player_ids: list[int], mode: str) -> ModeResult:
+    """Set 'on', 'off' or 'auto'. One unknown id changes nobody - a typo in a list of
+    ids should be corrected, not half applied."""
+    ids = list(dict.fromkeys(player_ids))
+    names = battle_repo.player_names(ids)
+    unknown = tuple(pid for pid in ids if pid not in names)
+    if unknown:
+        return ModeResult(mode, unknown=unknown)
+    battle_repo.set_battle_mode(ids, None if mode == "auto" else mode)
+    return ModeResult(mode, tuple((pid, names[pid]) for pid in ids))
+
+
+def list_mode(mode: str) -> ModeResult:
+    """The active roster with this setting."""
+    wanted = None if mode == "auto" else mode
+    rows = [(c.player_id, c.name) for c in battle_repo.candidates(0) if c.mode == wanted]
+    return ModeResult(mode, tuple(sorted(rows, key=lambda row: row[1].casefold())))
 
 
 def latest_teamevent_id() -> Optional[int]:
