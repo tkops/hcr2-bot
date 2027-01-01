@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import sqlite3
 import unittest
@@ -7,6 +9,8 @@ from pathlib import Path
 from unittest import mock
 
 from hcr2.models.roster import RosterReading, RosterVideo
+from hcr2.output import rosters as roster_output
+from hcr2.output import status as output_status
 from hcr2.services import rosters as roster_service
 from tests.support import TemporaryDatabaseTestCase
 
@@ -129,6 +133,54 @@ class RosterPlanTests(TemporaryDatabaseTestCase):
         applied = roster_service.apply_plan(plan, video)
         self.assertTrue(all(c.status == "OK" for c in applied.changes), applied.changes)
         self.assertEqual(sorted(self.active_names()), ["Alice", "Betty"])
+
+    def set_player(self, sql: str, *params) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(sql, params)
+
+    def player_row(self, player_id: int):
+        with sqlite3.connect(self.db_path) as conn:
+            return conn.execute(
+                "SELECT name, alias, garage_power, active, team FROM players WHERE id = ?", (player_id,)
+            ).fetchone()
+
+    def apply_returning_betty(self):
+        video = self.video([
+            RosterReading(name="Alice", garage_power=5000),
+            RosterReading(name="G| Betty", garage_power=7000, reactivate=2),
+        ])
+        return roster_service.apply_plan(roster_service.build_plan(video), video)
+
+    def test_a_returning_player_without_an_alias_gets_one(self) -> None:
+        for missing in (None, ""):
+            with self.subTest(alias=missing):
+                self.set_player(
+                    "UPDATE players SET name = 'Betty', alias = ?, team = NULL, active = 0 WHERE id = 2", missing
+                )
+                applied = self.apply_returning_betty()
+                self.assertTrue(all(c.status == "OK" for c in applied.changes), applied.changes)
+                self.assertEqual(self.player_row(2), ("G| Betty", "gbetty1", 7000, 1, "PLTE"))
+                detail = next(c.detail for c in applied.changes if c.kind == "REACTIVATE")
+                self.assertIn("alias gbetty1", detail)
+
+    def test_a_returning_player_keeps_her_alias(self) -> None:
+        self.apply_returning_betty()
+        self.assertEqual(self.player_row(2), ("G| Betty", "betty", 7000, 1, "PLTE"))
+
+    def test_a_rejected_reactivation_writes_nothing_and_is_an_error(self) -> None:
+        # "alice2" contains Alice's alias, which edit_player rejects.
+        self.set_player("UPDATE players SET alias = 'alice2' WHERE id = 2")
+        before = self.player_row(2)
+        applied = self.apply_returning_betty()
+        self.assertEqual(self.player_row(2), before)
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            roster_output.print_summary(applied, dry_run=False)
+        text = out.getvalue()
+        self.assertIn("ALIAS_CONFLICT", text)
+        self.assertNotIn("✅", text)
+        self.assertTrue(any(output_status.is_error_line(line) for line in text.splitlines()))
 
     def active_names(self) -> list[str]:
         with sqlite3.connect(self.db_path) as conn:

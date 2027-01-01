@@ -1,6 +1,7 @@
-VERSION = "1.33.1"
+VERSION = "1.33.2"
 
 HISTORY = [
+    ("1.33.2", "2027-01-01", "video player apply: Rueckkehrerinnen ohne Alias bekommen automatisch einen; scheitert eine Aenderung, bleibt nichts halb geschrieben und der Befehl endet mit Fehler statt Erfolg"),
     ("1.33.1", "2026-12-26", "Spruch des Tages: Chuck-Norris-Fakten kommen nur noch mittwochs; die Nachfuell-Erinnerung zaehlt sie nicht mehr mit"),
     ("1.33.0", "2026-12-19", "Recap: merkt sich, wer im Teamchat gelobt wurde (match recap --praised), und schlaegt im Faktenblatt Ladys vor, die seit 30 Tagen nicht genannt wurden - jeweils mit einem wahren Aufhaenger"),
     ("1.32.0", "2026-12-19", "Spruch des Tages: Chuck-Norris-Fakten als eigene Kategorie, mittwochs bevorzugt, ohne falsche Autorenzeile"),

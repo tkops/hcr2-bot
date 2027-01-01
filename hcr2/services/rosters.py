@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import difflib
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from hcr2.models.roster import (
@@ -413,6 +414,35 @@ def apply_plan(plan: RosterPlan, video: RosterVideo) -> RosterPlan:
     )
 
 
+def _reactivate(change: RosterChange, reading: RosterReading) -> RosterChange:
+    """One single update, `active` included: activating first would leave a rejected
+    row half done - active, but without team, garage power and name.
+
+    Most former players have no alias, PLTE requires one - so generate it the way
+    `add_player` does. An existing alias is never replaced.
+    """
+    detail = change.detail
+    alias = None
+    if not player_service.has_alias(change.player_id):
+        base = player_service.alias_base_from_name(reading.name)
+        alias = player_service.next_free_alias(base, team_scope="PLTE")
+        if alias is None:
+            return replace(change, status="ALIAS_GENERATION_FAILED")
+        detail = f"{detail}, alias {alias}"
+
+    result = player_service.edit_player(
+        change.player_id,
+        name=reading.name,
+        alias=alias,
+        gp=reading.garage_power,
+        active=True,
+        team="PLTE",
+    )
+    if result.status != "UPDATED":
+        return replace(change, status=result.status)
+    return replace(change, detail=detail, status="OK")
+
+
 def _apply_change(change: RosterChange, reading: RosterReading | None) -> RosterChange:
     def done(status: str, detail: str | None = None) -> RosterChange:
         return RosterChange(
@@ -437,11 +467,7 @@ def _apply_change(change: RosterChange, reading: RosterReading | None) -> Roster
         return done("OK")
 
     if change.kind == "REACTIVATE" and reading is not None:
-        player_service.activate_player(change.player_id)
-        result = player_service.edit_player(
-            change.player_id, name=reading.name, gp=reading.garage_power, team="PLTE"
-        )
-        return done("OK" if result.status in ("UPDATED", "NOTHING_TO_UPDATE") else result.status)
+        return _reactivate(change, reading)
 
     if change.kind == "ADD" and reading is not None:
         result = player_service.add_player(name=reading.name, gp=reading.garage_power, team="PLTE")

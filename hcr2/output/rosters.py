@@ -77,7 +77,9 @@ def print_pending(pending: Sequence[PendingAddition]) -> None:
 
 
 def print_summary(plan: RosterPlan, *, dry_run: bool) -> None:
-    counts = {kind: len([c for c in plan.changes if c.kind == kind]) for kind in KIND_ORDER}
+    failed = [change for change in plan.changes if change.status not in ("", "OK")]
+    done = [change for change in plan.changes if change.status in ("", "OK")]
+    counts = {kind: len([c for c in done if c.kind == kind]) for kind in KIND_ORDER}
     summary = ", ".join(f"{counts[kind]} {kind.lower()}" for kind in KIND_ORDER if counts[kind])
     summary = summary or "no changes"
 
@@ -86,9 +88,15 @@ def print_summary(plan: RosterPlan, *, dry_run: bool) -> None:
         print(f"ℹ️  Dry run: {summary}; {plan.unchanged} unchanged. Nothing written.")
         return
 
-    failed = [change for change in plan.changes if change.status not in ("", "OK")]
     print()
-    print(f"✅ Roster updated: {summary}; {plan.unchanged} unchanged, {len(failed)} failed.")
+    if failed:
+        # Leading ❌ is what turns into exit code 1 (hcr2/output/status.py).
+        print(f"❌ Roster update incomplete: {len(failed)} failed; written: {summary}; "
+              f"{plan.unchanged} unchanged.")
+        for change in failed:
+            print(f"   {change.kind} {change.name} ({change.player_id or 'new'}): {change.status}")
+        return
+    print(f"✅ Roster updated: {summary}; {plan.unchanged} unchanged.")
 
 
 def print_needs_decision() -> None:

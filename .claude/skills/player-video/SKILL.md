@@ -147,4 +147,7 @@ wirklich unlesbar war — nie, um eine unvollständige Lesung durchzudrücken.
   `python3 -c "from hcr2.db import connection; print(connection.DB_PATH)"` zeigen.
 - Der Screen zeigt keine Geburtstage, Discord-Namen oder Fahrzeuge — die bleiben
   unangetastet, dafür ist weiterhin `sheet player import` da.
-- Ein Alias wird für neue Spielerinnen automatisch erzeugt; er steht danach im Ergebnis.
+- Ein Alias wird für neue Spielerinnen automatisch erzeugt, ebenso für Rückkehrerinnen
+  ohne Alias (das sind fast alle Ehemaligen); er steht danach im Ergebnis.
+- Scheitert eine Änderung, endet `apply` mit `❌ Roster update incomplete` und Exit-Code 1.
+  Die übrigen Änderungen sind dann trotzdem geschrieben.
