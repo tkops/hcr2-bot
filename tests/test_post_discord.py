@@ -32,6 +32,7 @@ CONFIG = {
     "BIRTHDAY_CHANNEL_ID": 333,
     "PODIUM_CHANNEL_ID": 444,
     "TEAMCHAT_CHANNEL_ID": 555,
+    "BATTLE_CHANNEL_ID": 666,
 }
 
 
@@ -42,6 +43,7 @@ class ResolveChannelTests(unittest.TestCase):
         self.assertEqual(resolve_channel(CONFIG, "birthday"), 333)
         self.assertEqual(resolve_channel(CONFIG, "podium"), 444)
         self.assertEqual(resolve_channel(CONFIG, "teamchat"), 555)
+        self.assertEqual(resolve_channel(CONFIG, "battle"), 666)
 
     def test_an_unconfigured_channel_says_which_key_is_missing(self) -> None:
         """The two new ids are filled in by hand - the error has to name the key."""

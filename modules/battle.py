@@ -17,7 +17,7 @@ from modules.common import (
 
 
 USAGE_DRAW = "Usage: battle draw --event <teamevent_id> | --latest [--dry-run] [--redraw]"
-USAGE_SHOW = "Usage: battle show [--event <teamevent_id>] [--discord]"
+USAGE_SHOW = "Usage: battle show [--event <teamevent_id> | --match <match_id>] [--discord]"
 USAGE_ANNOUNCE = "Usage: battle announce [--event <teamevent_id>]"
 
 
@@ -28,7 +28,8 @@ def print_help() -> None:
             ("draw --event <id> [--dry-run] [--redraw]", "Draw the teams of four for one team event"),
             ("draw --latest [--dry-run] [--redraw]", "Draw for the newest team event (by week)"),
             ("show [--event <id>] [--discord]", "Standings of a battle (default: the latest)"),
-            ("announce [--event <id>]", "Team-chat post of the drawn teams (no ratings)"),
+            ("show --match <id> [--discord]", "Standings as of this match (the post after a match)"),
+            ("announce [--event <id>]", "Battle-channel post of the drawn teams (no ratings)"),
             ("list", "All battles, newest first"),
         ],
         notes=[
@@ -93,8 +94,19 @@ def _handle_show(args: list[str]) -> None:
     ok, teamevent_id = _event_arg(args, USAGE_SHOW)
     if not ok:
         return
-    result = battle_service.standings(teamevent_id)
-    if "discord" in parse_flag_map(args):
+    flags = parse_flag_map(args)
+    if "match" in flags:
+        match_id = parse_int(get_arg_value(args, "match"), default=None)
+        if match_id is None or teamevent_id is not None:
+            print(USAGE_SHOW)
+            return
+        result = battle_service.standings_after_match(match_id)
+        if result.status == "no_match":
+            battle_output.print_no_match(match_id)
+            return
+    else:
+        result = battle_service.standings(teamevent_id)
+    if "discord" in flags:
         battle_output.print_standings_discord(result)
     else:
         battle_output.print_standings(result)
@@ -103,7 +115,7 @@ def _handle_show(args: list[str]) -> None:
 def _handle_announce(args: list[str]) -> None:
     ok, teamevent_id = _event_arg(args, USAGE_ANNOUNCE)
     if ok:
-        battle_output.print_announcement(battle_service.standings(teamevent_id))
+        battle_output.print_announcement(battle_service.announced_battle(teamevent_id))
 
 
 def _handle_list(args: list[str]) -> None:

@@ -18,7 +18,7 @@ python3 hcr2.py <entity> <command> [flags]           # legacy-compatible entry p
 python3 migrate_db.py [--db /path/to/hcr2.db]        # apply SQL migrations
 python3 bot.py dev | python3 bot.py prod             # Discord bot (needs secrets_config.py)
 python3 scripts/bump_version.py patch "Changelog text"
-python3 scripts/post_discord.py --mode prod --channel admin --file note.md  # manual post
+python3 scripts/post_discord.py --mode dev --channel admin --file note.md  # manual post (prod: hcr2-prod post)
 source completions/hcr2.bash                         # bash completion
 ```
 
@@ -40,7 +40,7 @@ Three consumers sit on top of one SQLite database:
 
    `scripts/post_discord.py` goes the other way: the bot only ever writes as a reaction to a
    command, so an announcement needs this. It reads `secrets_config.CONFIG` for token and channel
-   ids, so `--channel user|admin|birthday` means exactly what it means in `bot.py`. `--mode` is
+   ids, so `--channel user|admin|birthday|battle|…` means exactly what it means in `bot.py`. `--mode` is
    required (dev and prod are different servers, and a post cannot be un-sent), `--dry-run` shows
    what would go out, `--split` cuts on line boundaries past the 2000-character limit. `birthday`
    is the one channel the bot posts to but takes **no** commands in — `on_message` listens only in
@@ -155,6 +155,38 @@ journalctl -u hcr2-bot-dev -n 50
 ```
 
 Never start the bot in `prod` mode from here, and never write toward `/home/nextcloud/...`.
+
+#### dev oder prod: `hcr2-prod`
+
+Claude arbeitet nur in diesem dev-Checkout, für beide Umgebungen. **Ohne Zusatz ist immer
+dev gemeint**; prod nur, wenn der Auftrag es sagt, und dann **ausschließlich über
+`hcr2-prod`** — nie `--mode prod` von hier aus, auch wenn die dev-`secrets_config.py`
+einen prod-Block hat. Die Skills schreiben Befehle, die es in beiden Umgebungen gibt, mit
+diesen Kürzeln (es sind keine echten Kommandos):
+
+| Kürzel | dev | prod |
+|---|---|---|
+| `HCR2 …` | `python3 hcr2.py …` | `hcr2-prod cli …` |
+| `POST …` | `python3 scripts/post_discord.py --mode dev …` | `hcr2-prod post …` |
+| `READ …` | `python3 scripts/read_discord.py --mode dev …` | `hcr2-prod read …` |
+| `--file`/`--image <pfad>` | der Pfad selbst | erst `hcr2-prod put <pfad> <name>`, dann `@<name>` |
+
+- **Lokal bleibt alles, was Dateien erzeugt**: `video frames`, `video player frames`,
+  `video chest frames`, `video list/pull` laufen immer als `python3 hcr2.py …` hier. Sie
+  lesen nur Nextcloud, und das teilen sich beide. Lesungen entstehen unter `tmp/video/`.
+- **Kader, Ids, Match und Saison kommen aus der Ziel-DB**, für prod also aus
+  `hcr2-prod cli …` — die dev-DB kann älter sein. Steht ein Match nur in prod, brauchen
+  die lokalen `video`-Befehle `--season <n>`.
+- Ausgaben in eine Datei: `HCR2 … > tmp/…` leitet auch bei prod lokal um. `--out` ist
+  über `hcr2-prod` gesperrt.
+- Namen in der Ablage: Buchstaben, Ziffern, `-`, `_`, Endung json/md/txt/jpg/png, höchstens
+  15 MB. Die Match-ID gehört hinein (`results-868.json`), sonst überschreibt das nächste Match.
+- `hcr2-prod` sichert die prod-DB vor `migrate`, `video … apply` und `delete`, vor anderen
+  Änderungen (`player edit`, `match add`) nicht — dafür gibt es `hcr2-prod backup`.
+  `sheet player import` und `sheet donations import` sind gesperrt.
+- `hcr2-prod status` zeigt Code-Stand, offene Migrationen und Bot. Code, Bot-Neustart und
+  prod-`secrets_config.py` gehen darüber **nicht**: Code kommt per Deploy, den Rest macht
+  der Owner.
 
 The owner refreshes dev with prod data by hand — a one-way copy, prod → dev:
 
@@ -1041,7 +1073,7 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   braucht das Auslosen **ein eigenes Gate** (`leader and in_admin_channel`) wie
   `.stats broom`; ein Test in `tests/test_bot_contract.py` pinnt es. `post_battle_draw`
   zeigt die volle Auslosung mit Werten den Leadern und postet `battle announce` in
-  `TEAMCHAT_CHANNEL_ID`. **Der öffentliche Post reiht niemanden**: keine Werte, Töpfe
+  `BATTLE_CHANNEL_ID`. **Der öffentliche Post reiht niemanden**: keine Werte, Töpfe
   oder Teamstärken, alles alphabetisch (in Auslosungsreihenfolge stünde die Schwächste
   jedes Teams unten), keine Namen von Aussetzenden — und ein Codeblock pro Team, weil
   Spielernamen Discord-Markdown tragen („||Jahziel" würde zum Spoiler).
@@ -1060,20 +1092,28 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   liegt, ist ein Fehler; `false` auf dem Match, das das Event geschlossen hatte,
   öffnet es wieder. Ohne Antwort (Excel-Weg, Handeintrag) bleibt es beim alten:
   `teamevent add` und `.battle start`.
-- **Im Recap** (`match recap`) steht der Battle-Stand **bis einschließlich dieses
-  Matches** (`standings(through_match_id=…)`), damit das Blatt eines älteren Matches
-  die Tabelle seines Tages zeigt; `FINAL` und der Sieger nur, wenn genau dieses Match
-  das Event geschlossen hat. Mitglieder stehen nur bei den ersten drei — der Skill
-  nennt nie das letzte Team. Die neuen Teams postet der Skill danach als eigene
-  Nachricht über `battle announce`.
+- **Eigener Kanal: `BATTLE_CHANNEL_ID`.** Auslosung, neue Teams und der Stand nach jedem
+  Match gehen dorthin, **nicht in den Teamchat**; `match recap` trägt das Battle deshalb
+  gar nicht mehr. Der Bot beantwortet dort `.battle` und sonst nichts (`on_message`),
+  ausgelost wird weiter nur im Admin-Channel. Fehlt die ID, sagt der Bot das den Leadern,
+  statt in den Teamchat auszuweichen. In dev ist es derselbe Kanal wie der User-Channel.
+- **Stand nach einem Match:** `battle show --match <id> --discord` zeigt die Tabelle **bis
+  einschließlich dieses Matches**, damit der Post zu einem älteren Match die Tabelle
+  seines Tages zeigt; `Endstand` und der Sieger nur, wenn genau dieses Match das Event
+  geschlossen hat. Gepostet wird er vom Skill `match-video`, nach dem letzten Match
+  gefolgt von `battle announce` als eigener Nachricht.
+- **`battle announce` ohne Event nimmt das neueste Battle** (`announced_battle`), nicht die
+  Vorgabe von `show`: die zeigt bis zum ersten neuen Match den alten Endstand, und
+  `.battle start` hätte damit die alten Teams gepostet.
   Nicht verwechseln mit `stats battle`, dem Eins-gegen-eins-Vergleich zweier Spieler.
 
 ### Secrets
 
 `secrets_config.py` is gitignored and exports `CONFIG` (per-mode Discord token, channel and role IDs)
 and `NEXTCLOUD_AUTH` (`(user, password)`). Besides the channels the bot listens in, `CONFIG` carries
-the write-only ones: `BIRTHDAY_CHANNEL_ID`, `PODIUM_CHANNEL_ID` and `TEAMCHAT_CHANNEL_ID` — a missing
-one is reported by name, because those three are filled in by hand per server. `bot.py` and `hcr2/integrations/nextcloud.py` import it at
+the write-only ones: `BIRTHDAY_CHANNEL_ID`, `PODIUM_CHANNEL_ID` and `TEAMCHAT_CHANNEL_ID`, plus
+`BATTLE_CHANNEL_ID`, where only `.battle` is answered — a missing one is reported by name, because
+these are filled in by hand per server. `bot.py` and `hcr2/integrations/nextcloud.py` import it at
 module load, so those two fail on a fresh checkout without it. Tests avoid importing them.
 
 ## Conventions

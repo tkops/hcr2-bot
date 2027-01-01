@@ -215,7 +215,7 @@ def print_event_end(outcome: ApplyOutcome, *, match_id: int) -> None:
     if battle.status == "ok":
         print(
             f"⚔️  Battle for '{battle.teamevent_name}' drawn: {len(battle.teams)} teams of four. "
-            f"Team-chat post: python3 hcr2.py battle announce --event {battle.teamevent_id}"
+            f"Battle channel post: python3 hcr2.py battle announce --event {battle.teamevent_id}"
         )
     elif battle.status == "exists":
         print(f"ℹ️  Battle for '{battle.teamevent_name}' was already drawn - left as it is.")

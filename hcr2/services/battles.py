@@ -55,6 +55,7 @@ from hcr2.models.battle import (
     TeamStanding,
 )
 from hcr2.repositories import battles as battle_repo
+from hcr2.repositories import matches as match_repo
 from hcr2.repositories import teamevents as teamevent_repo
 
 TEAM_SIZE = 4
@@ -92,7 +93,7 @@ class DrawResult:
 
 @dataclass(frozen=True)
 class StandingsResult:
-    status: str  # "ok", "not_found", "no_battle"
+    status: str  # "ok", "not_found", "no_battle", "no_match"
     teamevent_id: Optional[int] = None
     battle: Optional[Battle] = None
     matches: tuple[tuple[int, str, str], ...] = ()
@@ -358,8 +359,25 @@ def latest_teamevent_id() -> Optional[int]:
     return battle_repo.latest_teamevent_id()
 
 
-def latest_battle_after(teamevent_id: int) -> Optional[tuple[int, str]]:
-    return battle_repo.first_battle_after(teamevent_id)
+def standings_after_match(match_id: int) -> StandingsResult:
+    """The table as it stood after one match - what goes to the battle channel then."""
+    match = match_repo.get_match(match_id)
+    if match is None:
+        return StandingsResult("no_match")
+    return standings(match.teamevent_id, through_match_id=match_id)
+
+
+def announced_battle(teamevent_id: Optional[int] = None) -> StandingsResult:
+    """The battle whose teams get announced; without an event the newest one.
+
+    Not the default of `standings()`: that keeps showing the finished battle until the
+    next one has a match, so right after a draw it would announce the old teams.
+    """
+    if teamevent_id is None:
+        teamevent_id = battle_repo.latest_battle_event()
+        if teamevent_id is None:
+            return StandingsResult("no_battle")
+    return standings(teamevent_id)
 
 
 def list_battles() -> list[tuple[int, int, str, int, int]]:
@@ -380,7 +398,7 @@ def match_points(totals: list[int]) -> list[int]:
 
 def standings(teamevent_id: Optional[int] = None, *, through_match_id: Optional[int] = None) -> StandingsResult:
     """The table of a battle; with `through_match_id` only up to and including that
-    match, so the recap of an earlier match still shows the table of its day.
+    match, so the post for an earlier match still shows the table of its day.
 
     Without an event: the newest battle - unless it has no match yet and an older one
     exists. Right after the last match the next battle is already drawn, and whoever

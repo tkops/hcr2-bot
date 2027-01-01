@@ -56,6 +56,7 @@ CHANNEL_IDS = CONFIG[mode]["CHANNEL_IDS"]               # User-Channel(s)
 LEADER_ROLE_IDS = CONFIG[mode].get("LEADER_ROLE_IDS", [])
 BIRTHDAY_CHANNEL_ID = CONFIG[mode].get("BIRTHDAY_CHANNEL_ID")
 TEAMCHAT_CHANNEL_ID = CONFIG[mode].get("TEAMCHAT_CHANNEL_ID")  # Spruch des Tages, nur Schreibkanal
+BATTLE_CHANNEL_ID = CONFIG[mode].get("BATTLE_CHANNEL_ID")  # Battle: Auslosung und Stand; einziges Kommando hier ist .battle
 ADMIN_CHANNEL_IDS = CONFIG[mode].get("ADMIN_CHANNEL_IDS", [])  # Admin-Channel(s), separat
 
 def validate_config():
@@ -515,7 +516,7 @@ async def send_admin_help(channel):
             (".T <id>", "Show team event details"),
             (".t <id> key:value", "Edit team event"),
             (".t+ <name> [week]", "Add team event"),
-            (".battle start [<id>]", "Draw battle teams, post them to the team chat"),
+            (".battle start [<id>]", "Draw battle teams, post them to the battle channel"),
             (".battle redraw [<id>]", "Draw again (only before the first match)"),
         ]),
         inline=False,
@@ -742,7 +743,7 @@ def battle_call(args) -> tuple[str, list]:
     'table' is already Discord markdown and goes out as plain text, 'show' in a
     code block like every other CLI output.
 
-    'draw' is the leader part: it stores teams and posts them to the team chat, so
+    'draw' is the leader part: it stores teams and posts them to the battle channel, so
     on_message gates it separately - .battle itself is public.
     """
     words = [a.lower() for a in args]
@@ -763,7 +764,7 @@ def battle_call(args) -> tuple[str, list]:
 async def post_battle_draw(admin_channel, call: list) -> None:
     """Draw, show the full draw (with ratings) to the leaders, post the public list.
 
-    The ratings stay in the admin channel; the team chat gets `battle announce`,
+    The ratings stay in the admin channel; the battle channel gets `battle announce`,
     which names no ratings, pots or who sits out.
     """
     output = await run_hcr2(call)
@@ -774,18 +775,18 @@ async def post_battle_draw(admin_channel, call: list) -> None:
     event = call[call.index("--event") + 1] if "--event" in call else None
     announcement = await run_hcr2(["battle", "announce"] + (["--event", event] if event else []))
     if announcement is None or not announcement.ok or not announcement.strip():
-        await admin_channel.send("⚠️ Teams stored, but the team-chat post could not be built.")
+        await admin_channel.send("⚠️ Teams stored, but the battle channel post could not be built.")
         return
-    channel = client.get_channel(TEAMCHAT_CHANNEL_ID) if TEAMCHAT_CHANNEL_ID else None
+    channel = client.get_channel(BATTLE_CHANNEL_ID) if BATTLE_CHANNEL_ID else None
     if channel is None:
-        await admin_channel.send("⚠️ Teams stored, but TEAMCHAT_CHANNEL_ID is not configured or not found.")
+        await admin_channel.send("⚠️ Teams stored, but BATTLE_CHANNEL_ID is not configured or not found.")
         return
     text = announcement.strip()
     if len(text) > MAX_DISCORD_MSG_LEN:
         await admin_channel.send(f"⚠️ Teams stored, but the post has {len(text)} characters - too long for Discord.")
         return
     await channel.send(text, allowed_mentions=discord.AllowedMentions.none())
-    await admin_channel.send("✅ Teams posted to the team chat.")
+    await admin_channel.send("✅ Teams posted to the battle channel.")
 
 
 def broom_call(args) -> list:
@@ -906,8 +907,10 @@ async def on_message(message):
     in_user_channel = _in_channels(message, CHANNEL_IDS)
     in_admin_channel = _in_channels(message, ADMIN_CHANNEL_IDS)
 
-    # Nur Nachrichten aus User- oder Admin-Channels zulassen
-    if not (in_user_channel or in_admin_channel):
+    in_battle_channel = bool(BATTLE_CHANNEL_ID) and _in_channels(message, [BATTLE_CHANNEL_ID])
+
+    # Nur Nachrichten aus User-, Admin- oder Battle-Channel zulassen
+    if not (in_user_channel or in_admin_channel or in_battle_channel):
         return
 
     content = (message.content or "").strip()
@@ -917,6 +920,10 @@ async def on_message(message):
     parts = content.split()
     cmd = parts[0]
     args = parts[1:] if len(parts) > 0 else []
+
+    # Im Battle-Channel gibt es nur .battle; alles andere bleibt im User-Channel.
+    if not (in_user_channel or in_admin_channel) and cmd != ".battle":
+        return
 
     leader = await is_leader(message.author)
     admin_cmd = not is_public(cmd)
@@ -1420,7 +1427,7 @@ async def on_message(message):
         if kind == "usage":
             await message.channel.send(BATTLE_USAGE)
             return
-        # .battle is public; drawing stores teams and posts to the team chat, so it
+        # .battle is public; drawing stores teams and posts to the battle channel, so it
         # needs its own gate - silently ignored like every other admin command.
         if kind == "draw":
             if not (leader and in_admin_channel):
