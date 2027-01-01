@@ -34,7 +34,7 @@ _hcr2_entity_commands()
         video) echo "list pull frames roster apply player chest" ;;
         distance) echo "list show weeks add delete" ;;
         quote) echo "today posted sync check stock reminder" ;;
-        battle) echo "draw show list" ;;
+        battle) echo "draw show announce list" ;;
         donations) echo "add delete edit show stats under list" ;;
     esac
 }
@@ -94,7 +94,7 @@ _hcr2_flags()
         distance:delete) echo "--id" ;;
         quote:today) echo "--date --for-post" ;;
         battle:draw) echo "--event --dry-run --redraw" ;;
-        battle:show) echo "--event" ;;
+        battle:show|battle:announce) echo "--event" ;;
         quote:posted) echo "--date" ;;
         quote:sync|quote:check) echo "--dir --history-dir" ;;
 

@@ -1,6 +1,7 @@
-VERSION = "1.34.2"
+VERSION = "1.34.3"
 
 HISTORY = [
+    ("1.34.3", "2027-01-01", "battle announce: Teamchat-Post der ausgelosten Teams, ohne Wertungen, alphabetisch."),
     ("1.34.2", "2027-01-01", "battle: 50 weitere Teamnamen, jetzt 85 im Pool."),
     ("1.34.1", "2027-01-01", "battle: Teams bekommen Namen aus data/battle/names.json, zuerst nie vergebene, dann die am l\u00e4ngsten ungenutzten."),
     ("1.34.0", "2027-01-01", "Neu: battle draw/show/list \u2013 internes Battle mit Vierer-Teams pro Teamevent, ausgelost nach dem Vorevent in Lost\u00f6pfen, Tabelle aus der Scoresumme."),

@@ -291,3 +291,21 @@ class NameTests(BattleTestCase):
         battle_service.draw(TARGET, names=pool)
         again = battle_service.draw(TARGET, names=pool, redraw=True)
         self.assertEqual(sorted(t.name for t in again.teams), pool)
+
+
+class AnnouncementTests(BattleTestCase):
+    def test_public_post_ranks_nobody(self) -> None:
+        self.sql("UPDATE players SET active = 0 WHERE id = 111")  # 11 players: three sit out
+        battle_service.draw(TARGET, names=["Zeta", "Alpha"])
+        post = battle_output.format_announcement(battle_service.standings(TARGET).battle)
+
+        self.assertIn("⚔️ **Battle – Target**", post)
+        self.assertLess(post.index("**Alpha**"), post.index("**Zeta**"))
+        self.assertNotRegex(post, r"[+-]\d+(\.\d)?k")  # no ratings
+        for name in ("P108", "P109", "P110"):  # the ones sitting out are not named
+            self.assertNotIn(name, post)
+        for line in post.splitlines():
+            if " · " in line:
+                members = line.split(" · ")
+                self.assertEqual(members, sorted(members, key=str.casefold))
+        self.assertLess(len(post), 2000)

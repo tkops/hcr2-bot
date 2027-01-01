@@ -18,6 +18,7 @@ from modules.common import (
 
 USAGE_DRAW = "Usage: battle draw --event <teamevent_id> [--dry-run] [--redraw]"
 USAGE_SHOW = "Usage: battle show [--event <teamevent_id>]"
+USAGE_ANNOUNCE = "Usage: battle announce [--event <teamevent_id>]"
 
 
 def print_help() -> None:
@@ -26,6 +27,7 @@ def print_help() -> None:
         commands=[
             ("draw --event <id> [--dry-run] [--redraw]", "Draw the teams of four for one team event"),
             ("show [--event <id>]", "Standings of a battle (default: the latest)"),
+            ("announce [--event <id>]", "Team-chat post of the drawn teams (no ratings)"),
             ("list", "All battles, newest first"),
         ],
         notes=[
@@ -49,6 +51,7 @@ def handle_command(command: str, args: list[str]) -> None:
     handlers: dict[str, Callable[[list[str]], None]] = {
         "draw": _handle_draw,
         "show": _handle_show,
+        "announce": _handle_announce,
         "list": _handle_list,
     }
     handler = handlers.get(command)
@@ -73,13 +76,25 @@ def _handle_draw(args: list[str]) -> None:
     battle_output.print_draw(result)
 
 
-def _handle_show(args: list[str]) -> None:
+def _event_arg(args: list[str], usage: str) -> tuple[bool, int | None]:
     raw = get_arg_value(args, "event")
     teamevent_id = parse_int(raw, default=None)
     if raw is not None and teamevent_id is None:
-        print(USAGE_SHOW)
-        return
-    battle_output.print_standings(battle_service.standings(teamevent_id))
+        print(usage)
+        return False, None
+    return True, teamevent_id
+
+
+def _handle_show(args: list[str]) -> None:
+    ok, teamevent_id = _event_arg(args, USAGE_SHOW)
+    if ok:
+        battle_output.print_standings(battle_service.standings(teamevent_id))
+
+
+def _handle_announce(args: list[str]) -> None:
+    ok, teamevent_id = _event_arg(args, USAGE_ANNOUNCE)
+    if ok:
+        battle_output.print_announcement(battle_service.standings(teamevent_id))
 
 
 def _handle_list(args: list[str]) -> None:
