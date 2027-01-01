@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""CLI adapter for the internal battle (teams of four per team event)."""
+from __future__ import annotations
+
+from typing import Callable
+
+from hcr2.output import battles as battle_output
+from hcr2.services import battles as battle_service
+from modules.common import (
+    get_arg_value,
+    is_help_request,
+    parse_flag_map,
+    parse_int,
+    print_command_help,
+    print_unknown_command,
+)
+
+
+USAGE_DRAW = "Usage: battle draw --event <teamevent_id> [--dry-run] [--redraw]"
+USAGE_SHOW = "Usage: battle show [--event <teamevent_id>]"
+
+
+def print_help() -> None:
+    print_command_help(
+        usage="hcr2.py battle <command> [options]",
+        commands=[
+            ("draw --event <id> [--dry-run] [--redraw]", "Draw the teams of four for one team event"),
+            ("show [--event <id>]", "Standings of a battle (default: the latest)"),
+            ("list", "All battles, newest first"),
+        ],
+        notes=[
+            "Eligible: active PLTE, at least 15 driven matches, not signed off during the event.",
+            "Ranked by the previous team event; without a row there by the last 12 matches.",
+            "--dry-run prints the draw without storing it; --redraw replaces one before its first match.",
+        ],
+        examples=[
+            "battle draw --event 260 --dry-run",
+            "battle draw --event 260",
+            "battle show",
+        ],
+    )
+
+
+def handle_command(command: str, args: list[str]) -> None:
+    if is_help_request(command, *args):
+        print_help()
+        return
+
+    handlers: dict[str, Callable[[list[str]], None]] = {
+        "draw": _handle_draw,
+        "show": _handle_show,
+        "list": _handle_list,
+    }
+    handler = handlers.get(command)
+    if handler is None:
+        print_unknown_command("battle", command)
+        print_help()
+        return
+    handler(args)
+
+
+def _handle_draw(args: list[str]) -> None:
+    teamevent_id = parse_int(get_arg_value(args, "event"), default=None)
+    if teamevent_id is None:
+        print(USAGE_DRAW)
+        return
+    flags = parse_flag_map(args)
+    result = battle_service.draw(
+        teamevent_id,
+        dry_run="dry-run" in flags,
+        redraw="redraw" in flags,
+    )
+    battle_output.print_draw(result)
+
+
+def _handle_show(args: list[str]) -> None:
+    raw = get_arg_value(args, "event")
+    teamevent_id = parse_int(raw, default=None)
+    if raw is not None and teamevent_id is None:
+        print(USAGE_SHOW)
+        return
+    battle_output.print_standings(battle_service.standings(teamevent_id))
+
+
+def _handle_list(args: list[str]) -> None:
+    battle_output.print_battle_list(battle_service.list_battles())

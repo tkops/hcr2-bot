@@ -1,0 +1,248 @@
+from __future__ import annotations
+
+import sqlite3
+from datetime import datetime
+from unittest import mock
+
+from hcr2.models.battle import RatedPlayer
+from hcr2.output import battles as battle_output
+from hcr2.services import battles as battle_service
+from modules import battle
+from tests.support import TemporaryDatabaseTestCase
+
+# Fixture: older event 9 (two matches, everybody 30000), previous event 10 (2021/W30, two matches), target event 11 (2021/W31,
+# window Fri 2021-08-06 12:00 to Fri 2021-08-13 12:00), players 100..111.
+PREV, TARGET = 10, 11
+PLAYERS = range(100, 112)
+
+
+class BattleTestCase(TemporaryDatabaseTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        patcher = mock.patch.object(battle_service, "MIN_DRIVEN", 2)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        with sqlite3.connect(self.db_path) as conn:
+            conn.executemany(
+                "INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (?, ?, ?, ?)",
+                [(9, "Older", 2021, 29), (PREV, "Previous", 2021, 30), (TARGET, "Target", 2021, 31)],
+            )
+            conn.executemany(
+                "INSERT INTO players (id, name, active, team) VALUES (?, ?, 1, 'PLTE')",
+                [(pid, f"P{pid}") for pid in PLAYERS],
+            )
+            conn.executemany(
+                "INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (?, ?, 2, ?, ?)",
+                [(90, 9, "2021-07-23", "Old"), (91, 9, "2021-07-25", "Old2"), (101, PREV, "2021-07-30", "A"), (102, PREV, "2021-08-01", "B")],
+            )
+            # Player 100+i scores 40000 - 1000*i in both previous matches: a clean ranking.
+            rows = []
+            for i, pid in enumerate(PLAYERS):
+                rows.append((90, pid, 30000))
+                rows.append((91, pid, 30000))
+                rows.append((101, pid, 40000 - 1000 * i))
+                rows.append((102, pid, 40000 - 1000 * i))
+            conn.executemany(
+                "INSERT INTO matchscore (match_id, player_id, score, points) VALUES (?, ?, ?, 0)", rows
+            )
+
+    def sql(self, statement: str, params: tuple = ()) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(statement, params)
+
+    def count(self, table: str) -> int:
+        with sqlite3.connect(self.db_path) as conn:
+            return conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+
+
+class EligibilityTests(BattleTestCase):
+    def test_window_is_friday_noon_to_friday_noon(self) -> None:
+        self.assertEqual(
+            battle_service.event_window(2021, 31),
+            (datetime(2021, 8, 6, 12), datetime(2021, 8, 13, 12)),
+        )
+
+    def test_newcomer_and_away_player_are_left_out(self) -> None:
+        self.sql("DELETE FROM matchscore WHERE player_id = 111 AND match_id != 102")  # 1 driven match
+        self.sql("UPDATE players SET away_from='2021-08-10 00:00:00', away_until='2021-08-11 23:59:59' WHERE id=110")
+        # Back before the window opens: takes part.
+        self.sql("UPDATE players SET away_from='2021-08-01 00:00:00', away_until='2021-08-05 23:59:59' WHERE id=109")
+
+        result = battle_service.draw(TARGET, dry_run=True)
+
+        reasons = {e.name: e.reason for e in result.excluded}
+        self.assertEqual(reasons["P111"], "erst 1 Matches")
+        self.assertTrue(reasons["P110"].startswith("abgemeldet 2021-08-10"))
+        self.assertNotIn("P109", reasons)
+        self.assertEqual(result.eligible, 10)
+
+    def test_inactive_and_other_teams_are_not_candidates(self) -> None:
+        self.sql("UPDATE players SET active = 0 WHERE id = 100")
+        self.sql("UPDATE players SET team = 'PL1' WHERE id = 101")
+        result = battle_service.draw(TARGET, dry_run=True)
+        drawn = {m.player_id for t in result.teams for m in t.members} | {p.player_id for p in result.sitting_out}
+        self.assertEqual(drawn, set(PLAYERS) - {100, 101})
+
+
+class RatingTests(BattleTestCase):
+    def test_rated_by_previous_event_else_by_recent_form(self) -> None:
+        # 100 skipped the previous event; her older matches (30000, the median there) rate her.
+        self.sql("DELETE FROM matchscore WHERE player_id = 100 AND match_id IN (101, 102)")
+        self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (101, 100, 0, 0)")
+
+        result = battle_service.draw(TARGET, dry_run=True)
+        members = {m.player_id: m for t in result.teams for m in t.members}
+        members.update({p.player_id: p for p in result.sitting_out})
+
+        self.assertEqual(members[100].source, "form")
+        self.assertEqual(members[100].rating, 0)
+        self.assertEqual(members[101].source, "event")
+        # Median of 11 drivers 39000..29000 is 34000; 101 drove 39000.
+        self.assertEqual(members[101].rating, 5000)
+
+    def test_a_later_event_does_not_leak_into_the_rating(self) -> None:
+        self.sql("INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (12, 'Later', 2021, 32)")
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (120, 12, 2, '2021-08-14', 'C')")
+        self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (120, 111, 60000, 0)")
+        result = battle_service.draw(TARGET, dry_run=True)
+        self.assertEqual(result.basis_teamevent_name, "Previous")
+        members = {m.player_id: m for t in result.teams for m in t.members}
+        # 12 drivers 40000..29000, median 34500; the 60000 of the later event is ignored.
+        self.assertEqual(members[111].rating, -5500)
+
+
+class AssignmentTests(BattleTestCase):
+    def test_fixed_teams_of_four_and_the_lowest_sit_out(self) -> None:
+        result = battle_service.draw(TARGET, dry_run=True)
+        self.assertEqual(len(result.teams), 3)
+        self.assertTrue(all(len(t.members) == 4 for t in result.teams))
+        self.assertEqual(result.sitting_out, ())
+
+        self.sql("INSERT INTO players (id, name, active, team) VALUES (112, 'P112', 1, 'PLTE')")
+        self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (90, 112, 1000, 0)")
+        self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (101, 112, 1000, 0)")
+        result = battle_service.draw(TARGET, dry_run=True)
+        self.assertEqual([p.player_id for p in result.sitting_out], [112])
+
+    def test_every_team_has_one_player_from_each_pot(self) -> None:
+        ranked = [RatedPlayer(i, f"P{i}", float(1000 - i * i), "event") for i in range(44)]
+        teams, _ = battle_service.assign_teams(ranked, seed=260)
+        self.assertEqual(len(teams), 11)
+        for team in teams:
+            self.assertEqual([m.pot for m in team], [1, 2, 3, 4])
+            # Pot k holds ranking places 11k-10 .. 11k.
+            for member in team:
+                self.assertEqual(member.player_id // 11 + 1, member.pot)
+
+    def test_swaps_even_out_the_snake_and_are_reproducible(self) -> None:
+        ranked = [RatedPlayer(i, f"P{i}", float(1000 - i * i), "event") for i in range(44)]
+        snake = battle_service.snake(ranked, 11)
+        swapped, _ = battle_service.assign_teams(ranked, seed=260)
+        again, _ = battle_service.assign_teams(ranked, seed=260)
+
+        self.assertLess(battle_service._spread(swapped), battle_service._spread(snake))
+        self.assertEqual(
+            [[m.player_id for m in t] for t in swapped], [[m.player_id for m in t] for t in again]
+        )
+
+    def test_fewer_than_two_teams_is_refused(self) -> None:
+        self.sql("UPDATE players SET active = 0 WHERE id > 106")
+        result = battle_service.draw(TARGET)
+        self.assertEqual(result.status, "too_few")
+        self.assertEqual(self.count("battle"), 0)
+
+
+class StorageTests(BattleTestCase):
+    def test_dry_run_stores_nothing(self) -> None:
+        battle_service.draw(TARGET, dry_run=True)
+        self.assertEqual(self.count("battle"), 0)
+
+    def test_draw_is_stored_once_and_read_back_unchanged(self) -> None:
+        drawn = battle_service.draw(TARGET)
+        self.assertEqual(drawn.status, "ok")
+        self.assertEqual((self.count("battle_team"), self.count("battle_member")), (3, 12))
+
+        stored = battle_service.standings(TARGET).battle
+        self.assertEqual(stored.basis_teamevent_name, "Previous")
+        self.assertEqual(
+            [[m.player_id for m in t.members] for t in stored.teams],
+            [[m.player_id for m in t.members] for t in drawn.teams],
+        )
+        self.assertEqual(battle_service.draw(TARGET).status, "exists")
+
+    def test_redraw_is_allowed_only_before_the_first_match(self) -> None:
+        battle_service.draw(TARGET)
+        self.sql("UPDATE players SET active = 0 WHERE id IN (100, 101, 102, 103)")
+        self.assertEqual(battle_service.draw(TARGET, redraw=True).status, "ok")
+        self.assertEqual(self.count("battle_member"), 8)
+
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (111, 11, 2, '2021-08-06', 'X')")
+        self.assertEqual(battle_service.draw(TARGET, redraw=True).status, "started")
+        self.assertEqual(self.count("battle_member"), 8)
+
+    def test_sitting_out_is_stored(self) -> None:
+        self.sql("UPDATE players SET active = 0 WHERE id = 111")
+        battle_service.draw(TARGET)
+        self.assertEqual([p.player_id for p in battle_service.standings(TARGET).battle.sitting_out], [108, 109, 110])
+
+
+class StandingsTests(BattleTestCase):
+    def test_sum_of_scores_and_a_dropout_counts_zero(self) -> None:
+        drawn = battle_service.draw(TARGET)
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (111, 11, 2, '2021-08-06', 'X')")
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (112, 11, 2, '2021-08-08', 'Y')")
+        first, second = drawn.teams[0], drawn.teams[1]
+        for m in first.members:
+            self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (111, ?, 10000, 0)", (m.player_id,))
+            self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (112, ?, 10000, 0)", (m.player_id,))
+        for m in second.members[:3]:  # one member drops out: bad luck, no correction
+            self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (111, ?, 12000, 0)", (m.player_id,))
+            self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (112, ?, 12000, 0)", (m.player_id,))
+
+        table = battle_service.standings(TARGET).standings
+        self.assertEqual(
+            [(r.number, r.total, r.match_totals) for r in table[:2]],
+            [(first.number, 80000, (40000, 40000)), (second.number, 72000, (36000, 36000))],
+        )
+        self.assertEqual(table[2].total, 0)
+        self.assertEqual(table[2].rank, 3)
+
+    def test_before_the_first_match_all_teams_share_rank_one(self) -> None:
+        battle_service.draw(TARGET)
+        self.assertEqual([r.rank for r in battle_service.standings(TARGET).standings], [1, 1, 1])
+
+    def test_show_defaults_to_the_latest_battle(self) -> None:
+        self.assertEqual(battle_service.standings().status, "no_battle")
+        battle_service.draw(TARGET)
+        self.assertEqual(battle_service.standings().teamevent_id, TARGET)
+
+
+class OutputTests(BattleTestCase):
+    def test_duplicate_names_carry_the_player_id(self) -> None:
+        self.sql("UPDATE players SET name = 'J@n' WHERE id IN (100, 105)")
+        output = self.capture_stdout(battle.handle_command, "draw", ["--event", str(TARGET), "--dry-run"])
+        self.assertIn("J@n (#100)", output)
+        self.assertIn("J@n (#105)", output)
+
+    def test_form_rated_players_are_marked(self) -> None:
+        self.sql("DELETE FROM matchscore WHERE player_id = 100 AND match_id IN (101, 102)")
+        output = self.capture_stdout(battle.handle_command, "draw", ["--event", str(TARGET), "--dry-run"])
+        self.assertIn("* nicht im Vorevent gefahren", output)
+        self.assertIn("Probe-Auslosung", output)
+
+    def test_errors_carry_the_error_prefix(self) -> None:
+        output = self.capture_stdout(battle.handle_command, "draw", ["--event", "999"])
+        self.assertTrue(output.startswith("❌"))
+        battle_service.draw(TARGET)
+        output = self.capture_stdout(battle.handle_command, "draw", ["--event", str(TARGET)])
+        self.assertTrue(output.startswith("❌"))
+
+    def test_missing_event_prints_usage(self) -> None:
+        output = self.capture_stdout(battle.handle_command, "draw", [])
+        self.assertEqual(output.strip(), battle.USAGE_DRAW)
+
+    def test_standings_output(self) -> None:
+        battle_service.draw(TARGET)
+        output = self.capture_stdout(battle.handle_command, "show", [])
+        self.assertIn("⚔️ Battle – Target (0 Matches)", output)
+        self.assertIn(" 1. Team 1", output)

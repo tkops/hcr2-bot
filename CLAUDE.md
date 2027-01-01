@@ -56,7 +56,7 @@ Three consumers sit on top of one SQLite database:
 
 `hcr2/cli/registry.py` holds `ENTITY_SPECS` — the single list of top-level entities
 (`vehicle`, `player`, `teamevent`, `season`, `match`, `matchscore`, `stats`, `sheet`, `video`,
-`distance`, `donations`, `quote`, `version`), each mapping to a `modules/<entity>.py` that exposes `handle_command(cmd, args)`
+`distance`, `donations`, `quote`, `battle`, `version`), each mapping to a `modules/<entity>.py` that exposes `handle_command(cmd, args)`
 and `print_help()`. `hcr2/cli/app.py` registers each spec both as a Typer command and in a hand-rolled
 `CliApp.dispatch`; `_should_use_legacy_dispatch` routes bare/`help`/unknown argv to the hand-rolled
 path and everything else through Typer with `allow_extra_args`/`ignore_unknown_options` — so Typer
@@ -965,6 +965,47 @@ hält Auswahl und Prüfung, `hcr2/output/quotes.py` den deutschen Post,
   Feature nicht machen darf. Kurze Wörter („tod“, „brand“) greifen nur als ganzes Wort,
   sonst fiele „Brandenburger Tor“ durch. Eine kaputte Ereignisdatei hält die Sprüche
   nicht auf; `sync` meldet ❌, schreibt die Sprüche aber trotzdem.
+
+### Internes Battle (`battle`)
+
+Vierer-Teams innerhalb des Teams, einmal pro Teamevent ausgelost; das Team mit der
+höchsten Scoresumme über die Matches des Events gewinnt. Ziel ist, dass sich die
+Mitglieder gegenseitig pushen. `hcr2/services/battles.py` hält die Regeln (mit
+Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
+`hcr2/output/battles.py` die deutsche Ausgabe, Migration `0007` die Tabellen
+`battle`, `battle_team`, `battle_member`, `battle_sitout`.
+
+- **Die Auslosung wird gespeichert, die Tabelle nicht.** Teams dürfen sich nach dem
+  Start nicht mehr verschieben (ein Neuzugang mitten im Event würfelte sonst alles
+  neu), die Stände dagegen werden aus `matchscore` gerechnet — eine Wahrheit. `rating`
+  und `source` halten fest, worauf die Auslosung beruhte, damit „warum war mein Team
+  so stark?" mit den Zahlen von damals beantwortbar bleibt. `--redraw` ersetzt eine
+  Auslosung nur, solange das Event noch kein Match hat.
+- **Eingestuft wird nach dem Vorevent**, nicht nach einer längeren Form: mittlerer
+  Abstand zum Match-Median dort. Über 25 Events gleicht das die Teams so gut aus wie
+  12 Matches Form (Streuung der echten Teamsummen 36,2k gegen 34,5k, 11:14 Events),
+  ist aber nachprüfbar („du warst im letzten Event Dritte") und hat einen
+  Accountwechsel nach einem Event erfasst. Wer im Vorevent keine Zeile hat —
+  Urlaub, Rückkehr, Gastaccount —, wird nach den letzten `FORM_WINDOW` Matches
+  eingestuft. **Eine Regel für alle, keine Ausnahme pro Person**; die Ausgabe
+  markiert diese Fälle mit `*`.
+- **Feste Vierer, Lostöpfe.** Die Rangliste wird in vier Töpfe geschnitten, per
+  Schlange verteilt und dann nur **innerhalb eines Topfs** getauscht: jedes Team hat
+  garantiert eine aus jedem Leistungsviertel. Gegen freies Tauschen kostete das im
+  Probelauf ~100 Punkte pro Match Ausgleich bei Teamsummen um 130k. Wer übrig bleibt,
+  setzt aus — vom Ende der Rangliste (Vorgabe der Teamleitung: ein Dreierteam
+  verlöre die Summe immer).
+- **Die Tausche minimieren die quadratische Abweichung, nicht die Spanne.** Auf der
+  Spanne allein zählt ein Tausch zwischen zwei Mittelfeldteams als kein Fortschritt,
+  und die Suche blieb hängen (White Knuckle 1.055 statt 750). Der Zufall ist mit der
+  Teamevent-id geseedet: dieselbe Auslosung ergibt dieselben Teams.
+- **Ausfall ist Pech.** Die Summe wird nicht auf Köpfe umgelegt: ausfallen tun meist
+  die Schwächeren, ein Durchschnitt belohnte also das Team, dessen Schwächste
+  fehlt. Teilnahme: aktiver PLTE-Kader, mindestens `MIN_DRIVEN` (15) gefahrene
+  Matches, im Eventfenster (Freitag 12 Uhr bis Freitag 12 Uhr) nicht abgemeldet.
+- Teamnamen sind noch Platzhalter (`Team 1`); Bot-Befehle, Namenspool und das
+  Auslosen direkt aus `video apply` nach dem letzten Match kommen in eigenen Schritten.
+  Nicht verwechseln mit `stats battle`, dem Eins-gegen-eins-Vergleich zweier Spieler.
 
 ### Secrets
 
