@@ -1007,6 +1007,17 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   Ergebnisse gibt niemandem Punkte. `.battle` zeigt deshalb **keine Scores**, nur Punkte
   pro Match und die Mitglieder — eine Spalte sechsstelliger Zahlen war genau das, was
   die Punkte loswerden sollten.
+- **`.battle` postet Markdown, keinen Codeblock** (`battle show --discord`, im Bot über
+  `send_markdown`): eine Zeile pro Team, Platz/Team/Punkte in einem Inline-Code — der
+  einzigen Stelle mit fester Zeichenbreite in Discord, so stehen die Spalten wie bei
+  printf bündig —, die Mitglieder als Text dahinter. Kein Emoji im Inline-Code (der
+  Pokal steht dahinter), weil Emoji je nach Client verschieden breit sind. Die
+  Mitglieder erscheinen **ohne Clan-Kürzel** (`short_name`: Stücke aus höchstens drei
+  Großbuchstaben/Ziffern fallen weg, „PL|Lebe|S2W" → „Lebe"); würden zwei gleich
+  („J@n" / „PL|J@n"), bleiben beide voll. Das gilt **nur für die Tabelle** — die
+  Teamliste nach der Auslosung zeigt die vollen Namen, daran erkennt man sich zuerst.
+  Namen werden markdown-entschärft (ein zweites `|` startete einen Spoiler). Die
+  CLI-Ausgabe ohne `--discord` bleibt eine Klartexttabelle.
 - **Endstand bleibt sichtbar.** Nach dem letzten Match ist das nächste Battle schon
   ausgelost; `standings()` ohne Event zeigt trotzdem das alte mit `Endstand 🏆` und
   Sieger, bis im neuen Event ein Match gefahren ist, darunter der Hinweis auf die neuen

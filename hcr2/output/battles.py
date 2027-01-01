@@ -5,6 +5,7 @@ English like the rest of the CLI, so the ❌ exit-code convention reads the same
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 from hcr2.models.battle import Battle, DrawnMember, DrawnTeam, TeamStanding
@@ -178,3 +179,87 @@ def print_announcement(result: StandingsResult) -> None:
         print_standings(result)
         return
     print(format_announcement(result.battle))
+
+
+# ---------------------------------------------------------------- Discord table
+
+_TAG = re.compile(r"^[A-Z0-9]{1,3}$")
+_MARKDOWN = re.compile(r"([\\*_~`|>])")
+
+
+def short_name(name: str) -> str:
+    """The name without clan tags: "PL|Lebe|S2W" -> "Lebe", "PL Mr.L" -> "Mr.L".
+
+    A piece between "|" of at most three capitals or digits counts as a tag. If every
+    piece looks like one ("PL|1HP|AL"), the longest stays.
+    """
+    text = re.sub(r"^(PL|Pl|pl)\s+", "", name.strip())
+    parts = [part.strip() for part in text.split("|") if part.strip()]
+    if not parts:
+        return name
+    kept = [part for part in parts if not _TAG.match(part)]
+    return max(kept or parts, key=len)
+
+
+def _short_names(teams) -> dict[int, str]:
+    """Short names, except where two would come out the same ("J@n" / "PL|J@n")."""
+    members = [m for team in teams for m in team.members]
+    counts = Counter(short_name(m.name) for m in members)
+    return {
+        m.player_id: short_name(m.name) if counts[short_name(m.name)] == 1 else m.name
+        for m in members
+    }
+
+
+def _escape(text: str) -> str:
+    """Player names carry Discord markdown - a second "|" would start a spoiler."""
+    return _MARKDOWN.sub(r"\\\1", text)
+
+
+def format_standings_discord(result: StandingsResult) -> str:
+    """The table as `.battle` posts it: one line per team.
+
+    Rank, team and points sit in an inline code span - the one place where Discord
+    uses a fixed-width font, so the columns line up like printf output. The members
+    follow as plain text with their clan tags dropped, which keeps a line short
+    enough for a phone more often. No emoji inside the span: their width differs
+    between clients and would shift the columns.
+    """
+    battle = result.battle
+    played = len(result.matches)
+    if result.final:
+        stage = "Endstand 🏆"
+    elif played == 0:
+        stage = "noch kein Match gefahren"
+    else:
+        stage = f"nach {played} {'Match' if played == 1 else 'Matches'}"
+
+    width = max(len(row.name) for row in result.standings)
+    head = f"{'Pl':>3} {'Team':<{width}}  {'Pkt':>3}" + "".join(
+        f" {'M' + str(i + 1):>3}" for i in range(played)
+    )
+    names = _short_names(battle.teams)
+    winners = {row.number for row in result.winners}
+    lines = [f"⚔️ **Battle – {_escape(battle.teamevent_name)} · {stage}**", "", f"`{head} `"]
+    for row in result.standings:
+        per_match = "".join(f" {p:>3}" for p in row.match_points)
+        crown = "🏆 " if row.number in winners else ""
+        members = " · ".join(_escape(names[m.player_id]) for m in row.members)
+        lines.append(f"`{row.rank:>2}. {row.name:<{width}}  {row.points:>3}{per_match} ` {crown}{members}")
+
+    teams = len(result.standings)
+    lines.append("")
+    lines.append(f"-# Pro Match {teams} Punkte für Platz 1 bis 1 für Platz {teams}, Gleichstand: Scoresumme")
+    if battle.sitting_out:
+        lines.append("-# Setzt aus: " + ", ".join(_escape(p.name) for p in battle.sitting_out))
+    if result.upcoming:
+        upcoming_id, upcoming_name = result.upcoming
+        lines.append(f"Neue Teams für {_escape(upcoming_name)} stehen fest – `.battle {upcoming_id}`")
+    return "\n".join(lines)
+
+
+def print_standings_discord(result: StandingsResult) -> None:
+    if result.status != "ok":
+        print_standings(result)
+        return
+    print(format_standings_discord(result))

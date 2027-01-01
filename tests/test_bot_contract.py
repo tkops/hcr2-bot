@@ -299,8 +299,10 @@ class BattleCommandTests(TemporaryDatabaseTestCase):
     """'.battle' is public for the standings; drawing is the leader part."""
 
     def test_words_map_to_the_cli(self) -> None:
-        self.assertEqual(bot.battle_call([]), ("show", ["battle", "show"]))
-        self.assertEqual(bot.battle_call(["260"]), ("show", ["battle", "show", "--event", "260"]))
+        self.assertEqual(bot.battle_call([]), ("table", ["battle", "show", "--discord"]))
+        self.assertEqual(
+            bot.battle_call(["260"]), ("table", ["battle", "show", "--event", "260", "--discord"])
+        )
         self.assertEqual(bot.battle_call(["list"]), ("show", ["battle", "list"]))
         self.assertEqual(bot.battle_call(["start"]), ("draw", ["battle", "draw", "--latest"]))
         self.assertEqual(bot.battle_call(["Start", "260"]), ("draw", ["battle", "draw", "--event", "260"]))

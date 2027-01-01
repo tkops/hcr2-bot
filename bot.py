@@ -278,6 +278,12 @@ def _unfence(text: str) -> str:
     return body.split("\n", 1)[1] if body.startswith(("python", "text", "ansi")) else body
 
 
+async def send_markdown(channel, text: str):
+    """Output that is already Discord markdown: as it is, split on line boundaries."""
+    for chunk in codeblock_chunks(text, budget=MAX_DISCORD_MSG_LEN)[:CODEBLOCK_MAX_MESSAGES]:
+        await channel.send(chunk, allowed_mentions=discord.AllowedMentions.none())
+
+
 async def send_codeblock(channel, text: str):
     if not text:
         await send_warning(channel, "No data found or an error occurred.")
@@ -731,18 +737,21 @@ BATTLE_USAGE = (
 
 
 def battle_call(args) -> tuple[str, list]:
-    """('show' | 'draw' | 'usage', CLI args) for a .battle message.
+    """('table' | 'show' | 'draw' | 'usage', CLI args) for a .battle message.
+
+    'table' is already Discord markdown and goes out as plain text, 'show' in a
+    code block like every other CLI output.
 
     'draw' is the leader part: it stores teams and posts them to the team chat, so
     on_message gates it separately - .battle itself is public.
     """
     words = [a.lower() for a in args]
     if not words:
-        return "show", ["battle", "show"]
+        return "table", ["battle", "show", "--discord"]
     if words == ["list"]:
         return "show", ["battle", "list"]
     if len(words) == 1 and words[0].isdigit():
-        return "show", ["battle", "show", "--event", words[0]]
+        return "table", ["battle", "show", "--event", words[0], "--discord"]
     if words[0] in ("start", "redraw") and len(words) <= 2:
         target = ["--event", words[1]] if len(words) == 2 and words[1].isdigit() else ["--latest"]
         if len(words) == 2 and not words[1].isdigit():
@@ -1419,6 +1428,9 @@ async def on_message(message):
             await post_battle_draw(message.channel, call)
             return
         output = await run_hcr2(call)
+        if kind == "table" and output is not None and output.ok and output.strip():
+            await send_markdown(message.channel, output.strip())
+            return
         await send_codeblock(message.channel, output)
         return
 

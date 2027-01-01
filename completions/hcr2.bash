@@ -94,7 +94,8 @@ _hcr2_flags()
         distance:delete) echo "--id" ;;
         quote:today) echo "--date --for-post" ;;
         battle:draw) echo "--event --latest --dry-run --redraw" ;;
-        battle:show|battle:announce) echo "--event" ;;
+        battle:show) echo "--event --discord" ;;
+        battle:announce) echo "--event" ;;
         quote:posted) echo "--date" ;;
         quote:sync|quote:check) echo "--dir --history-dir" ;;
 

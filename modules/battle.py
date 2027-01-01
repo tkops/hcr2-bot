@@ -17,7 +17,7 @@ from modules.common import (
 
 
 USAGE_DRAW = "Usage: battle draw --event <teamevent_id> | --latest [--dry-run] [--redraw]"
-USAGE_SHOW = "Usage: battle show [--event <teamevent_id>]"
+USAGE_SHOW = "Usage: battle show [--event <teamevent_id>] [--discord]"
 USAGE_ANNOUNCE = "Usage: battle announce [--event <teamevent_id>]"
 
 
@@ -27,7 +27,7 @@ def print_help() -> None:
         commands=[
             ("draw --event <id> [--dry-run] [--redraw]", "Draw the teams of four for one team event"),
             ("draw --latest [--dry-run] [--redraw]", "Draw for the newest team event (by week)"),
-            ("show [--event <id>]", "Standings of a battle (default: the latest)"),
+            ("show [--event <id>] [--discord]", "Standings of a battle (default: the latest)"),
             ("announce [--event <id>]", "Team-chat post of the drawn teams (no ratings)"),
             ("list", "All battles, newest first"),
         ],
@@ -35,6 +35,7 @@ def print_help() -> None:
             "Eligible: active PLTE, at least 15 driven matches, not signed off during the event.",
             "Ranked by the previous team event; without a row there by the last 12 matches.",
             "--dry-run prints the draw without storing it; --redraw replaces one before its first match.",
+            "show --discord prints the table as the bot posts it (markdown, short names).",
         ],
         examples=[
             "battle draw --event 260 --dry-run",
@@ -90,8 +91,13 @@ def _event_arg(args: list[str], usage: str) -> tuple[bool, int | None]:
 
 def _handle_show(args: list[str]) -> None:
     ok, teamevent_id = _event_arg(args, USAGE_SHOW)
-    if ok:
-        battle_output.print_standings(battle_service.standings(teamevent_id))
+    if not ok:
+        return
+    result = battle_service.standings(teamevent_id)
+    if "discord" in parse_flag_map(args):
+        battle_output.print_standings_discord(result)
+    else:
+        battle_output.print_standings(result)
 
 
 def _handle_announce(args: list[str]) -> None:

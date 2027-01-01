@@ -452,3 +452,50 @@ class PointsTests(BattleTestCase):
         self.assertNotIn("31234", output)
         self.assertNotIn("124.936", output)  # nor the team sum
         self.assertIn(" · ".join(m.name for m in self.drawn.teams[0].members), output)
+
+
+class DiscordTableTests(BattleTestCase):
+    def test_short_names_drop_clan_tags(self) -> None:
+        cases = {
+            "PL|Lebe|S2W": "Lebe", "PL|Turbo|G": "Turbo", "G| El B@rt0": "El B@rt0",
+            "PL Mr.L": "Mr.L", "||Jahziel": "Jahziel", "TT|Energy 4K": "Energy 4K",
+            "PL|1HP|AL": "1HP", "HDK#superior": "HDK#superior", "NKHanma love": "NKHanma love",
+        }
+        for name, expected in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(battle_output.short_name(name), expected)
+
+    def table(self) -> str:
+        return battle_output.format_standings_discord(battle_service.standings(TARGET))
+
+    def test_colliding_short_names_keep_the_full_name(self) -> None:
+        self.sql("UPDATE players SET name = 'J@n' WHERE id = 100")
+        self.sql("UPDATE players SET name = 'PL|J@n' WHERE id = 105")
+        self.sql("UPDATE players SET name = 'PL|Lebe|S2W' WHERE id = 106")
+        battle_service.draw(TARGET, names=["A", "B", "C"])
+        table = self.table()
+        self.assertIn("PL\\|J@n", table)  # full, with the pipe escaped
+        self.assertIn(" J@n", table)
+        self.assertIn("Lebe", table)
+        self.assertNotIn("S2W", table)
+
+    def test_columns_line_up_inside_the_code_spans(self) -> None:
+        battle_service.draw(TARGET, names=["A", "A Much Longer Name", "C"])
+        spans = [line.split("`")[1] for line in self.table().splitlines() if line.startswith("`")]
+        self.assertEqual(len(spans), 4)  # head + three teams
+        self.assertEqual(len({len(span) for span in spans}), 1)
+        self.assertFalse(any(ord(ch) > 0x2000 for span in spans for ch in span))  # no emoji in a span
+
+    def test_winner_crown_sits_outside_the_span(self) -> None:
+        drawn = battle_service.draw(TARGET, names=["A", "B", "C"])
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (111, 11, 2, '2021-08-06', 'X')")
+        for i, team in enumerate(drawn.teams):
+            for m in team.members:
+                self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (111, ?, ?, 0)",
+                         (m.player_id, 10000 * (i + 1)))
+        self.sql("UPDATE teamevent SET closed_by_match_id = 111 WHERE id = 11")
+        table = self.table()
+        self.assertIn("· Endstand 🏆**", table)
+        winner_line = next(line for line in table.splitlines() if "🏆 " in line and line.startswith("`"))
+        self.assertIn("` 🏆 ", winner_line)
+        self.assertLess(len(table), 1990)
