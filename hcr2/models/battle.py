@@ -85,7 +85,14 @@ class TeamStanding:
     name: str
     match_totals: tuple[int, ...]
     members: tuple[MemberResult, ...]
+    match_points: tuple[int, ...] = ()
+    """Placement points per match: first of N teams gets N, last gets 1."""
 
     @property
     def total(self) -> int:
+        """Score sum - only the tie-break, never shown as the standing."""
         return sum(self.match_totals)
+
+    @property
+    def points(self) -> int:
+        return sum(self.match_points)

@@ -435,8 +435,10 @@ dabei gilt:
 - **Alte Zahlen nur, wenn sie etwas sagen.** Eine Bestleistung, eine Serie im Event, ein
   Gegner, gegen den man zuletzt verloren hatte. Sonst weglassen. Score-**Summen** nur
   innerhalb desselben Team-Events vergleichen — andere Strecken, andere Größenordnung.
-- **Das Battle** (`⚔️`-Block, nur wenn für das Event ausgelost wurde). Ein Satz zum
-  Stand: wer führt, mit den Namen aus der eckigen Klammer, und wie knapp es ist.
+- **Das Battle** (`⚔️`-Block, nur wenn für das Event ausgelost wurde). Gewertet wird mit
+  **Platzierungspunkten** (pro Match N Punkte fürs beste von N Teams bis 1 fürs letzte),
+  also im Text Punkte nennen, keine Scoresummen. Ein Satz zum Stand: wer führt, mit den
+  Namen aus der eckigen Klammer, und wie knapp es ist („einen Punkt vor …").
   Steht dort `FINAL`, ist das die Siegerehrung — das Team mit `<- say this` bekommt den
   eigenen Satz samt Mitgliedern. **Nie das letzte Team nennen** und keine Abstände nach
   unten: das Battle soll pushen, nicht bloßstellen. Mitglieder stehen deshalb nur bei

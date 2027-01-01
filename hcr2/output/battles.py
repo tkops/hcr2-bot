@@ -85,11 +85,12 @@ def _print_excluded(result: DrawResult) -> None:
         print("Nicht dabei: " + "; ".join(f"{e.name} ({e.reason})" for e in result.excluded))
 
 
-def _score(value: int | None) -> str:
-    return "-" if value is None else f"{value:,}".replace(",", ".")
-
-
 def print_standings(result: StandingsResult) -> None:
+    """Points table: rank, team, points, the points of each match, members underneath.
+
+    No scores: the sum only breaks ties, and a column of six-digit numbers is what the
+    points were introduced to get rid of. Members without scores for the same reason.
+    """
     if result.status == "not_found":
         print(f"❌ Team event {result.teamevent_id} not found.")
         return
@@ -102,21 +103,34 @@ def print_standings(result: StandingsResult) -> None:
 
     battle = result.battle
     played = len(result.matches)
-    print(f"⚔️ Battle – {battle.teamevent_name} ({played} {'Match' if played == 1 else 'Matches'})")
+    if result.final:
+        stage = "Endstand 🏆"
+    elif played == 0:
+        stage = "noch kein Match gefahren"
+    else:
+        stage = f"nach {played} {'Match' if played == 1 else 'Matches'}"
+    print(f"⚔️ Battle – {battle.teamevent_name} · {stage}")
     print()
+
     names = _display_names(battle.teams)
+    match_heads = "".join(f" {'M' + str(i + 1):>3}" for i in range(played))
+    print(f"    {'Team':<22} {'Pkt':>3}{match_heads}")
     for row in result.standings:
-        _print_team(row, names, played)
+        per_match = "".join(f" {p:>3}" for p in row.match_points)
+        print(f"{row.rank:>2}. {row.name:<22} {row.points:>3}{per_match}")
+        print("    " + " · ".join(names[m.player_id] for m in row.members))
+
+    if result.winners:
+        print()
+        print("🏆 Sieger: " + " & ".join(row.name for row in result.winners))
+    teams = len(result.standings)
+    print()
+    print(f"Pro Match {teams} Punkte für Platz 1 bis 1 Punkt für Platz {teams}; bei Gleichstand zählt die Scoresumme.")
     if battle.sitting_out:
         print("Setzt aus: " + ", ".join(p.name for p in battle.sitting_out))
-
-
-def _print_team(row: TeamStanding, names: dict[int, str], played: int) -> None:
-    per_match = " / ".join(_score(total) for total in row.match_totals)
-    print(f"{row.rank:>2}. {row.name:<22} {_score(row.total):>9}" + (f"   ({per_match})" if played > 1 else ""))
-    for member in row.members:
-        print(f"      {names[member.player_id]:<22} {_score(member.total if any(s is not None for s in member.scores) else None):>9}")
-    print()
+    if result.upcoming:
+        upcoming_id, upcoming_name = result.upcoming
+        print(f"Neue Teams für {upcoming_name} stehen fest – .battle {upcoming_id}")
 
 
 def print_battle_list(rows: list[tuple[int, int, str, int, int]]) -> None:
@@ -140,8 +154,10 @@ def format_announcement(battle: Battle) -> str:
     lines = [
         f"⚔️ **Battle – {battle.teamevent_name}**",
         f"{len(battle.teams)} Teams à {TEAM_SIZE}, gleich stark ausgelost: jedes Team hat "
-        "eine aus jedem Leistungsviertel. Es zählt die Summe eurer Scores über alle "
-        "Matches des Events. Pusht euch gegenseitig! 💪",
+        "eine aus jedem Leistungsviertel. In jedem Match zählt die Summe eurer Scores: "
+        f"das beste Team bekommt {len(battle.teams)} Punkte, das nächste "
+        f"{len(battle.teams) - 1} und so weiter. Wer nach dem Event die meisten Punkte "
+        "hat, gewinnt. Pusht euch gegenseitig! 💪",
         "",
     ]
     # One code block per team: player names carry Discord markdown ("||Jahziel"

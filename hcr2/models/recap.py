@@ -125,8 +125,9 @@ class OpponentMeeting:
 class BattleRecapRow:
     rank: int
     name: str
-    total: int
-    gap: int  # behind the leader; 0 for the leader
+    points: int
+    match_points: list[int] = field(default_factory=list)
+    gap: int = 0  # points behind the leader; 0 for the leader
     members: list[str] = field(default_factory=list)
 
 

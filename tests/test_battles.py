@@ -247,9 +247,10 @@ class OutputTests(BattleTestCase):
     def test_standings_output(self) -> None:
         battle_service.draw(TARGET)
         output = self.capture_stdout(battle.handle_command, "show", [])
-        self.assertIn("⚔️ Battle – Target (0 Matches)", output)
+        self.assertIn("⚔️ Battle – Target · noch kein Match gefahren", output)
         pool, _ = battle_service.load_names()
         self.assertEqual(sum(f" 1. {name} " in output for name in pool), 3)  # all tied on rank 1
+        self.assertIn("Pro Match 3 Punkte für Platz 1", output)
 
 
 class NameTests(BattleTestCase):
@@ -363,7 +364,8 @@ class RecapTests(BattleTestCase):
 
     def test_the_table_stops_at_the_match_of_the_recap(self) -> None:
         recap = self.recap(111)
-        self.assertEqual([row.total for row in recap.battle], [40000, 40000, 40000])
+        # Three equal sums share the best place: 3 points each.
+        self.assertEqual([row.points for row in recap.battle], [3, 3, 3])
         self.assertFalse(recap.battle_final)
 
     def test_the_last_match_crowns_the_winner_and_names_the_next_battle(self) -> None:
@@ -373,8 +375,10 @@ class RecapTests(BattleTestCase):
 
         recap = self.recap(112)
         self.assertTrue(recap.battle_final)
-        self.assertEqual((recap.battle[0].name, recap.battle[0].total, recap.battle[1].gap),
-                         (self.drawn.teams[2].name, 85000, 5000))
+        self.assertEqual(
+            (recap.battle[0].name, recap.battle[0].points, recap.battle[0].match_points, recap.battle[1].gap),
+            (self.drawn.teams[2].name, 6, [3, 3], 1),
+        )
         self.assertEqual((recap.next_battle_event_id, recap.next_battle_event), (12, "Next"))
 
         from hcr2.output import recap as recap_output
@@ -383,4 +387,68 @@ class RecapTests(BattleTestCase):
         self.assertIn("FINAL - this was the last match of the event", output)
         self.assertIn(f"🏆 winner: {self.drawn.teams[2].name}", output)
         self.assertIn("battle announce --event 12", output)
-        self.assertIn("-5.000", output)
+        self.assertIn("  6 pts (3/3)", output)
+
+
+class PointsTests(BattleTestCase):
+    def test_placement_points_of_one_match(self) -> None:
+        self.assertEqual(battle_service.match_points([50, 70, 60]), [1, 3, 2])
+        self.assertEqual(battle_service.match_points([70, 70, 60]), [3, 3, 1])  # ties share the better place
+        self.assertEqual(battle_service.match_points([0, 0, 0]), [0, 0, 0])  # no results yet
+
+    def add_match(self, match_id: int, start: str, team_scores: dict[int, int]) -> None:
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (?, 11, 2, ?, 'X')",
+                 (match_id, start))
+        for team_index, score in team_scores.items():
+            for member in self.drawn.teams[team_index].members:
+                self.sql("INSERT INTO matchscore (match_id, player_id, score, points) VALUES (?, ?, ?, 0)",
+                         (match_id, member.player_id, score))
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.drawn = battle_service.draw(TARGET, names=["A", "B", "C"])
+
+    def test_points_rank_and_the_score_sum_only_breaks_ties(self) -> None:
+        # Team 0 wins match 1 by a mile, then comes last; team 1 is second twice.
+        self.add_match(111, "2021-08-06", {0: 50000, 1: 11000, 2: 10000})
+        self.add_match(112, "2021-08-08", {0: 9000, 1: 11000, 2: 12500})
+        table = battle_service.standings(TARGET).standings
+        by_team = {row.number: row for row in table}
+        self.assertEqual(by_team[1].match_points, (3, 1))
+        self.assertEqual(by_team[2].match_points, (2, 2))
+        self.assertEqual(by_team[3].match_points, (1, 3))
+        # All on 4 points: the sum decides (236k, 90k, 88k), and nobody shares a rank.
+        self.assertEqual([row.number for row in table], [1, 3, 2])
+        self.assertEqual([row.rank for row in table], [1, 2, 3])
+
+    def test_final_only_once_a_shown_match_closed_the_event(self) -> None:
+        self.add_match(111, "2021-08-06", {0: 30000, 1: 20000, 2: 10000})
+        self.assertFalse(battle_service.standings(TARGET).final)
+        self.sql("UPDATE teamevent SET closed_by_match_id = 111 WHERE id = 11")
+        result = battle_service.standings(TARGET)
+        self.assertTrue(result.final)
+        self.assertEqual([row.number for row in result.winners], [1])
+        output = self.capture_stdout(battle_output.print_standings, result)
+        self.assertIn("· Endstand 🏆", output)
+        self.assertIn("🏆 Sieger: A", output)
+
+    def test_default_keeps_the_final_table_until_the_next_battle_starts(self) -> None:
+        self.add_match(111, "2021-08-06", {0: 30000, 1: 20000, 2: 10000})
+        self.sql("UPDATE teamevent SET closed_by_match_id = 111 WHERE id = 11")
+        self.sql("INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (12, 'Next', 2021, 32)")
+        battle_service.draw(12, names=["D", "E", "F"])
+
+        result = battle_service.standings()
+        self.assertEqual((result.teamevent_id, result.upcoming), (TARGET, (12, "Next")))
+        self.assertIn("Neue Teams für Next stehen fest – .battle 12",
+                      self.capture_stdout(battle_output.print_standings, result))
+
+        self.sql("INSERT INTO match (id, teamevent_id, season_number, start, opponent) VALUES (121, 12, 2, '2021-08-13', 'Y')")
+        self.assertEqual(battle_service.standings().teamevent_id, 12)
+
+    def test_members_are_listed_without_scores(self) -> None:
+        self.add_match(111, "2021-08-06", {0: 31234, 1: 20000, 2: 10000})
+        output = self.capture_stdout(battle_output.print_standings, battle_service.standings(TARGET))
+        self.assertNotIn("31234", output)
+        self.assertNotIn("124.936", output)  # nor the team sum
+        self.assertIn(" · ".join(m.name for m in self.drawn.teams[0].members), output)

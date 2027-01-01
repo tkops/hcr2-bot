@@ -144,6 +144,24 @@ def first_battle_after(teamevent_id: int) -> tuple[int, str] | None:
     return (row[0], row[1]) if row else None
 
 
+def previous_battle_event(teamevent_id: int) -> int | None:
+    """The battle before the given event's, by week."""
+    with connect_db() as conn:
+        row = conn.execute(
+            f"""
+            SELECT te.id
+            FROM battle b
+            JOIN teamevent te ON te.id = b.teamevent_id
+            JOIN teamevent this ON this.id = ?
+            WHERE {_WEEK_KEY} < (this.iso_year * 100 + this.iso_week)
+            ORDER BY te.iso_year DESC, te.iso_week DESC, te.id DESC
+            LIMIT 1
+            """,
+            (teamevent_id,),
+        ).fetchone()
+    return row[0] if row else None
+
+
 def latest_battle_event() -> int | None:
     with connect_db() as conn:
         row = conn.execute(

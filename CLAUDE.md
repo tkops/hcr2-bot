@@ -968,8 +968,9 @@ hält Auswahl und Prüfung, `hcr2/output/quotes.py` den deutschen Post,
 
 ### Internes Battle (`battle`)
 
-Vierer-Teams innerhalb des Teams, einmal pro Teamevent ausgelost; das Team mit der
-höchsten Scoresumme über die Matches des Events gewinnt. Ziel ist, dass sich die
+Vierer-Teams innerhalb des Teams, einmal pro Teamevent ausgelost; gewertet wird mit
+Platzierungspunkten pro Match (N fürs beste von N Teams bis 1), die Scoresumme trennt
+nur Gleichstände. Ziel ist, dass sich die
 Mitglieder gegenseitig pushen. `hcr2/services/battles.py` hält die Regeln (mit
 Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
 `hcr2/output/battles.py` die deutsche Ausgabe, Migration `0007` die Tabellen
@@ -999,9 +1000,20 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   Spanne allein zählt ein Tausch zwischen zwei Mittelfeldteams als kein Fortschritt,
   und die Suche blieb hängen (White Knuckle 1.055 statt 750). Der Zufall ist mit der
   Teamevent-id geseedet: dieselbe Auslosung ergibt dieselben Teams.
-- **Ausfall ist Pech.** Die Summe wird nicht auf Köpfe umgelegt: ausfallen tun meist
-  die Schwächeren, ein Durchschnitt belohnte also das Team, dessen Schwächste
-  fehlt. Teilnahme: aktiver PLTE-Kader, mindestens `MIN_DRIVEN` (15) gefahrene
+- **Platzierungspunkte statt Scoresumme** — Vorgabe der Teamleitung, weil „28 : 27"
+  lesbar ist und „458.816 : 454.880" nicht. Nachgerechnet über 25 Events: derselbe
+  Sieger wie nach der Summe in 20, Gleichstand an der Spitze in 2 (dann entscheidet
+  die Summe). Gleiche Summen in einem Match teilen den besseren Platz; ein Match ohne
+  Ergebnisse gibt niemandem Punkte. `.battle` zeigt deshalb **keine Scores**, nur Punkte
+  pro Match und die Mitglieder — eine Spalte sechsstelliger Zahlen war genau das, was
+  die Punkte loswerden sollten.
+- **Endstand bleibt sichtbar.** Nach dem letzten Match ist das nächste Battle schon
+  ausgelost; `standings()` ohne Event zeigt trotzdem das alte mit `Endstand 🏆` und
+  Sieger, bis im neuen Event ein Match gefahren ist, darunter der Hinweis auf die neuen
+  Teams. Wer am Abend nach dem Finale `.battle` tippt, will keine elf Nullen sehen.
+- **Ausfall ist Pech.** Nichts wird auf Köpfe umgelegt: ausfallen tun meist die
+  Schwächeren, ein Durchschnitt belohnte also das Team, dessen Schwächste fehlt. Mit
+  den Punkten kostet ein Ausfall aber nur noch die Platzierung dieses einen Matches. Teilnahme: aktiver PLTE-Kader, mindestens `MIN_DRIVEN` (15) gefahrene
   Matches, im Eventfenster (Freitag 12 Uhr bis Freitag 12 Uhr) nicht abgemeldet.
 - **Teamnamen stehen in Git** (`data/battle/names.json`), wie die Sprüche: ausgelost
   wird in prod, ein Pool nur in der dev-DB käme dort nie an. Welche Namen vergeben

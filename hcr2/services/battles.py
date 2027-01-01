@@ -22,9 +22,14 @@ The rules, each decided with the team lead and measured against the real databas
   match of balance on team sums around 130k (643 vs 537 on White Knuckle).
 - **Reproducible**: the random swaps are seeded with the team event id, so a draw can be
   recomputed and gives the same teams.
-- **Scoring**: the sum of the members' scores. A member who drops out counts 0 - bad
-  luck, not something to correct for; averaging would reward a team whose weakest
-  member stays away.
+- **Scoring: placement points per match.** In every match the teams are ranked by
+  the sum of their members' scores; first of N teams gets N points, last gets 1, and
+  the points add up over the event. The score sum itself only breaks ties. Decided
+  with the team lead for readability ("31 : 30" instead of "458.816 : 454.880"), and
+  measured over 25 events: the same winner as by score sum in 20, a tie at the top
+  in 2. A member who drops out still counts 0 - bad luck, not corrected for
+  (averaging would reward a team whose weakest member stays away) - but it now
+  costs one match's placement rather than hanging over the whole event.
 """
 
 from __future__ import annotations
@@ -92,6 +97,16 @@ class StandingsResult:
     battle: Optional[Battle] = None
     matches: tuple[tuple[int, str, str], ...] = ()
     standings: tuple[TeamStanding, ...] = ()
+    final: bool = False
+    """The event was closed by one of the matches shown: this is the final table."""
+    upcoming: Optional[tuple[int, str]] = None
+    """A newer battle that is drawn but not started - shown instead of it by default."""
+
+    @property
+    def winners(self) -> tuple[TeamStanding, ...]:
+        if not self.final:
+            return ()
+        return tuple(row for row in self.standings if row.rank == 1)
 
 
 def event_window(iso_year: int, iso_week: int) -> tuple[datetime, datetime]:
@@ -351,13 +366,37 @@ def list_battles() -> list[tuple[int, int, str, int, int]]:
     return battle_repo.list_battles()
 
 
+def match_points(totals: list[int]) -> list[int]:
+    """Placement points of one match: N for the best of N teams, 1 for the last.
+
+    Equal sums share the better place. A match in which no team has a score yet (the
+    row exists, the results do not) gives nobody anything.
+    """
+    if not any(totals):
+        return [0] * len(totals)
+    count = len(totals)
+    return [count - sum(1 for other in totals if other > total) for total in totals]
+
+
 def standings(teamevent_id: Optional[int] = None, *, through_match_id: Optional[int] = None) -> StandingsResult:
     """The table of a battle; with `through_match_id` only up to and including that
-    match, so the recap of an earlier match still shows the table of its day."""
+    match, so the recap of an earlier match still shows the table of its day.
+
+    Without an event: the newest battle - unless it has no match yet and an older one
+    exists. Right after the last match the next battle is already drawn, and whoever
+    asks that evening wants the final table, not eleven zeros.
+    """
+    upcoming = None
     if teamevent_id is None:
         teamevent_id = battle_repo.latest_battle_event()
         if teamevent_id is None:
             return StandingsResult("no_battle")
+        if battle_repo.event_match_count(teamevent_id) == 0:
+            previous = battle_repo.previous_battle_event(teamevent_id)
+            if previous is not None:
+                event = teamevent_repo.get_teamevent(teamevent_id)
+                upcoming = (teamevent_id, event.name if event else "")
+                teamevent_id = previous
     elif teamevent_repo.get_teamevent(teamevent_id) is None:
         return StandingsResult("not_found", teamevent_id)
 
@@ -385,16 +424,28 @@ def standings(teamevent_id: Optional[int] = None, *, through_match_id: Optional[
             for m in team.members
         )
         totals = tuple(sum(member.scores[i] or 0 for member in members) for i in range(len(match_ids)))
-        rows.append((team, members, totals))
+        rows.append([team, members, totals, ()])
 
-    rows.sort(key=lambda row: (-sum(row[2]), row[0].number))
-    table = []
-    for index, (team, members, totals) in enumerate(rows):
-        # Equal totals share a rank - before the first match every team is tied.
+    per_match = [match_points([row[2][i] for row in rows]) for i in range(len(match_ids))]
+    for index, row in enumerate(rows):
+        row[3] = tuple(points[index] for points in per_match)
+
+    rows.sort(key=lambda row: (-sum(row[3]), -sum(row[2]), row[0].number))
+    table: list[TeamStanding] = []
+    for index, (team, members, totals, points) in enumerate(rows):
+        # Equal points and equal sums share a rank - before the first match everybody does.
         previous = table[-1] if table else None
-        rank = previous.rank if previous and previous.total == sum(totals) else index + 1
-        table.append(TeamStanding(rank, team.number, team.name, totals, members))
+        tied = previous is not None and previous.points == sum(points) and previous.total == sum(totals)
+        rank = previous.rank if tied else index + 1
+        table.append(TeamStanding(rank, team.number, team.name, totals, members, points))
 
+    closed_by = teamevent_repo.get_closed_by(teamevent_id)
     return StandingsResult(
-        "ok", teamevent_id, battle, tuple(matches), tuple(table)
+        "ok",
+        teamevent_id,
+        battle,
+        tuple(matches),
+        tuple(table),
+        final=closed_by is not None and closed_by in match_ids,
+        upcoming=upcoming,
     )

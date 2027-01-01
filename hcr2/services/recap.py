@@ -211,13 +211,14 @@ def _battle(match, match_id: int) -> dict:
     table = battle_service.standings(match.teamevent_id, through_match_id=match_id)
     if table.status != "ok" or not table.standings:
         return {}
-    leader_total = table.standings[0].total
+    leader = table.standings[0].points
     rows = [
         BattleRecapRow(
             rank=row.rank,
             name=row.name,
-            total=row.total,
-            gap=leader_total - row.total,
+            points=row.points,
+            match_points=list(row.match_points),
+            gap=leader - row.points,
             members=[member.name for member in row.members],
         )
         for row in table.standings

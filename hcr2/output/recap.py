@@ -213,13 +213,14 @@ def _print_battle(recap: MatchRecap) -> None:
         if recap.battle_final
         else f"after match {recap.position_in_event} of the event"
     )
-    print(f"⚔️  Battle, {stage} (sum of the members' scores)")
-    dotted = lambda value: f"{value:,}".replace(",", ".")  # noqa: E731
+    teams = len(recap.battle)
+    print(f"⚔️  Battle, {stage} (placement points: {teams} for first in a match down to 1; ties by score sum)")
     for row in recap.battle:
-        gap = "" if row.gap == 0 else f"  -{dotted(row.gap)}"
+        gap = "" if row.gap == 0 else f"  -{row.gap}"
+        per_match = "/".join(str(p) for p in row.match_points)
         # Members only for the top three: the text names leaders, never the last team.
         members = f"  [{', '.join(row.members)}]" if row.rank <= 3 else ""
-        print(f"   {row.rank:>2}. {row.name:<22} {dotted(row.total):>9}{gap}{members}")
+        print(f"   {row.rank:>2}. {row.name:<22} {row.points:>3} pts ({per_match}){gap}{members}")
     if recap.battle_final:
         winners = [row for row in recap.battle if row.rank == 1]
         print(f"   🏆 winner: {' & '.join(row.name for row in winners)}  <- say this")
