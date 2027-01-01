@@ -167,7 +167,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--channel",
         required=True,
-        help="user | admin | birthday | <channel id>",
+        help="user | admin | birthday | podium | teamchat | battle | <channel id>",
     )
     parser.add_argument(
         "--limit",

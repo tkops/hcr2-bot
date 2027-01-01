@@ -1,6 +1,7 @@
-VERSION = "1.38.0"
+VERSION = "1.39.0"
 
 HISTORY = [
+    ("1.39.0", "2027-01-01", "Battle: eigener Discord-Kanal (BATTLE_CHANNEL_ID) f\u00fcr Auslosung, neue Teams und Stand nach jedem Match, .battle geht auch dort; der Recap tr\u00e4gt das Battle nicht mehr; battle show --match; nach .battle start werden die neuen statt der alten Teams gepostet"),
     ("1.38.0", "2027-01-01", "Battle: .battle als Discord-Tabelle \u2013 eine Zeile pro Team, Zahlen b\u00fcndig im Inline-Code, Mitglieder ohne Clan-K\u00fcrzel dahinter."),
     ("1.37.0", "2027-01-01", "Battle: Wertung mit Platzierungspunkten pro Match statt Scoresumme; .battle zeigt Punkte und Mitglieder, nach dem Finale den Endstand mit Sieger, bis im neuen Event gefahren ist."),
     ("1.36.0", "2027-01-01", "video apply: Pflichtangabe last_in_event; beim letzten Match wird das Event geschlossen, das n\u00e4chste angelegt und dessen Battle ausgelost. Recap zeigt den Battle-Stand und k\u00fcrt den Sieger."),

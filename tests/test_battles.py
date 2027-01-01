@@ -341,7 +341,7 @@ class VideoApplyDrawTests(BattleTestCase):
         self.assertEqual(self.count("battle_team"), 3)
 
 
-class RecapTests(BattleTestCase):
+class AfterMatchTests(BattleTestCase):
     def setUp(self) -> None:
         super().setUp()
         self.drawn = battle_service.draw(TARGET, names=["Alpha", "Beta", "Gamma"])
@@ -357,37 +357,49 @@ class RecapTests(BattleTestCase):
         self.boosted = self.drawn.teams[2].members[0].player_id
         self.sql("UPDATE matchscore SET score = 15000 WHERE match_id = 112 AND player_id = ?", (self.boosted,))
 
-    def recap(self, match_id):
-        from hcr2.services import recap as recap_service
-
-        return recap_service.build_recap(match_id)
-
-    def test_the_table_stops_at_the_match_of_the_recap(self) -> None:
-        recap = self.recap(111)
+    def test_the_table_stops_at_the_match_asked_for(self) -> None:
         # Three equal sums share the best place: 3 points each.
-        self.assertEqual([row.points for row in recap.battle], [3, 3, 3])
-        self.assertFalse(recap.battle_final)
+        result = battle_service.standings_after_match(111)
+        self.assertEqual([row.points for row in result.standings], [3, 3, 3])
+        self.assertFalse(result.final)
+        output = self.capture_stdout(battle.handle_command, "show", ["--match", "111", "--discord"])
+        self.assertIn("nach 1 Match", output)
 
-    def test_the_last_match_crowns_the_winner_and_names_the_next_battle(self) -> None:
+    def test_only_the_closing_match_shows_the_final_table(self) -> None:
         self.sql("UPDATE teamevent SET closed_by_match_id = 112 WHERE id = 11")
+        self.assertFalse(battle_service.standings_after_match(111).final)
+        output = self.capture_stdout(battle.handle_command, "show", ["--match", "112", "--discord"])
+        self.assertIn("Endstand 🏆", output)
+        self.assertEqual(
+            [row.name for row in battle_service.standings_after_match(112).winners], [self.drawn.teams[2].name]
+        )
+
+    def test_unknown_match_and_mixed_selectors(self) -> None:
+        self.assertIn("❌ No match found for id 999", self.capture_stdout(battle.handle_command, "show", ["--match", "999"]))
+        for args in (["--match"], ["--match", "x"], ["--match", "111", "--event", "11"]):
+            with self.subTest(args=args):
+                self.assertIn("Usage: battle show", self.capture_stdout(battle.handle_command, "show", args))
+
+    def test_a_match_without_battle_is_no_error(self) -> None:
+        output = self.capture_stdout(battle.handle_command, "show", ["--match", "101", "--discord"])
+        self.assertIn("ℹ️ No battle for team event 10", output)
+
+    def test_announce_without_event_takes_the_new_teams_not_the_old_battle(self) -> None:
+        """`.battle start` announces without an event, before the new battle has a match."""
         self.sql("INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (12, 'Next', 2021, 32)")
         battle_service.draw(12, names=["Delta", "Epsilon", "Zeta"])
+        output = self.capture_stdout(battle.handle_command, "announce", [])
+        self.assertIn("⚔️ **Battle – Next**", output)
+        self.assertIn("**Delta**", output)
 
-        recap = self.recap(112)
-        self.assertTrue(recap.battle_final)
-        self.assertEqual(
-            (recap.battle[0].name, recap.battle[0].points, recap.battle[0].match_points, recap.battle[1].gap),
-            (self.drawn.teams[2].name, 6, [3, 3], 1),
-        )
-        self.assertEqual((recap.next_battle_event_id, recap.next_battle_event), (12, "Next"))
+    def test_the_recap_no_longer_carries_the_battle(self) -> None:
+        """The standings have their own channel; the team chat gets only the match."""
+        from modules import match
 
-        from hcr2.output import recap as recap_output
-
-        output = self.capture_stdout(recap_output.print_recap, recap)
-        self.assertIn("FINAL - this was the last match of the event", output)
-        self.assertIn(f"🏆 winner: {self.drawn.teams[2].name}", output)
-        self.assertIn("battle announce --event 12", output)
-        self.assertIn("  6 pts (3/3)", output)
+        output = self.capture_stdout(match.handle_command, "recap", ["--id", "112"])
+        self.assertIn("Recap facts - match 112", output)
+        self.assertNotIn("Battle", output)
+        self.assertNotIn(self.drawn.teams[0].name, output)
 
 
 class PointsTests(BattleTestCase):

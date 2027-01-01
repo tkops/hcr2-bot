@@ -127,7 +127,3 @@ def reopen_if_closed_by(teamevent_id: int, match_id: int) -> bool:
 
 def later_match_in_event(teamevent_id: int, match_id: int) -> int | None:
     return teamevent_repo.later_match_in_event(teamevent_id, match_id)
-
-
-def closed_by(teamevent_id: int) -> int | None:
-    return teamevent_repo.get_closed_by(teamevent_id)

@@ -37,6 +37,7 @@ def _import_bot():
             "LEADER_ROLE_IDS": [3],
             "BIRTHDAY_CHANNEL_ID": 4,
             "TEAMCHAT_CHANNEL_ID": 5,
+            "BATTLE_CHANNEL_ID": 6,
         }
     }
     stub.NEXTCLOUD_AUTH = ("user", "password")
@@ -322,7 +323,7 @@ class BattleCommandTests(TemporaryDatabaseTestCase):
         self.assertIn('if kind == "draw":\n            if not (leader and in_admin_channel):', source)
 
     def run_draw(self, outputs: dict, call: list) -> tuple[list, list, list]:
-        calls, admin, teamchat = [], [], []
+        calls, admin, posted = [], [], []
 
         async def fake_run(args):
             calls.append(args)
@@ -337,12 +338,12 @@ class BattleCommandTests(TemporaryDatabaseTestCase):
                 self.sink.append(text)
 
         with mock.patch.object(bot, "run_hcr2", fake_run), \
-                mock.patch.object(bot.client, "get_channel", side_effect={bot.TEAMCHAT_CHANNEL_ID: Channel(teamchat)}.get):
+                mock.patch.object(bot.client, "get_channel", side_effect={bot.BATTLE_CHANNEL_ID: Channel(posted)}.get):
             asyncio.run(bot.post_battle_draw(Channel(admin), call))
-        return calls, admin, teamchat
+        return calls, admin, posted
 
-    def test_a_draw_goes_to_the_leaders_and_the_list_to_the_team_chat(self) -> None:
-        calls, admin, teamchat = self.run_draw(
+    def test_a_draw_goes_to_the_leaders_and_the_list_to_the_battle_channel(self) -> None:
+        calls, admin, posted = self.run_draw(
             {
                 ("battle", "draw", "--latest"): ("✅ Battle ausgelost: X\nTeam +1.2k", True),
                 ("battle", "announce"): ("⚔️ **Battle – X**\n", True),
@@ -350,8 +351,8 @@ class BattleCommandTests(TemporaryDatabaseTestCase):
             ["battle", "draw", "--latest"],
         )
         self.assertEqual(calls[1], ["battle", "announce"])
-        self.assertEqual(teamchat, ["⚔️ **Battle – X**"])
-        self.assertIn("✅ Teams posted to the team chat.", admin)
+        self.assertEqual(posted, ["⚔️ **Battle – X**"])
+        self.assertIn("✅ Teams posted to the battle channel.", admin)
         self.assertTrue(any("+1.2k" in (text or "") for text in admin))  # ratings stay with the leaders
 
     def test_a_draw_for_a_named_event_announces_that_event(self) -> None:
@@ -361,8 +362,53 @@ class BattleCommandTests(TemporaryDatabaseTestCase):
         self.assertEqual(calls[1], ["battle", "announce", "--event", "260"])
 
     def test_a_refused_draw_posts_nothing(self) -> None:
-        calls, admin, teamchat = self.run_draw(
+        calls, admin, posted = self.run_draw(
             {("battle", "draw", "--latest"): ("❌ already has a battle", False)}, ["battle", "draw", "--latest"]
         )
-        self.assertEqual(teamchat, [])
+        self.assertEqual(posted, [])
         self.assertEqual(len(calls), 1)
+
+    def test_without_a_battle_channel_the_leaders_are_told(self) -> None:
+        """No fallback to the team chat: that is exactly where the teams should not go."""
+        with mock.patch.object(bot, "BATTLE_CHANNEL_ID", None):
+            _, admin, posted = self.run_draw(
+                {
+                    ("battle", "draw", "--latest"): ("✅ ok", True),
+                    ("battle", "announce"): ("⚔️ **Battle – X**", True),
+                },
+                ["battle", "draw", "--latest"],
+            )
+        self.assertEqual(posted, [])
+        self.assertTrue(any("BATTLE_CHANNEL_ID" in (text or "") for text in admin))
+
+    def send_message(self, channel_id: int, content: str, *, leader: bool) -> list:
+        """One message through the real on_message; returns the CLI calls it caused."""
+        calls = []
+
+        async def fake_run(args):
+            calls.append(args)
+            return bot.CliResult("⚔️ **Battle – X**", ok=True)
+
+        async def fake_leader(_author):
+            return leader
+
+        channel = mock.Mock(id=channel_id, parent_id=None, send=mock.AsyncMock())
+        message = mock.Mock(channel=channel, content=content)
+        message.author.bot = False
+        with mock.patch.object(bot, "run_hcr2", fake_run), mock.patch.object(bot, "is_leader", fake_leader):
+            asyncio.run(bot.on_message(message))
+        return calls
+
+    def test_the_battle_channel_answers_battle_and_nothing_else(self) -> None:
+        show = [["battle", "show", "--discord"]]
+        self.assertEqual(self.send_message(bot.BATTLE_CHANNEL_ID, ".battle", leader=False), show)
+        self.assertEqual(self.send_message(bot.CHANNEL_IDS[0], ".battle", leader=False), show)
+        for content in (".donations", ".stats", ".B", ".p", "hallo"):
+            with self.subTest(content=content):
+                self.assertEqual(self.send_message(bot.BATTLE_CHANNEL_ID, content, leader=True), [])
+
+    def test_drawing_stays_in_the_admin_channel(self) -> None:
+        self.assertEqual(self.send_message(bot.BATTLE_CHANNEL_ID, ".battle start", leader=True), [])
+
+    def test_the_team_chat_still_takes_no_commands(self) -> None:
+        self.assertEqual(self.send_message(bot.TEAMCHAT_CHANNEL_ID, ".battle", leader=True), [])

@@ -86,6 +86,10 @@ def _print_excluded(result: DrawResult) -> None:
         print("Nicht dabei: " + "; ".join(f"{e.name} ({e.reason})" for e in result.excluded))
 
 
+def print_no_match(match_id: int) -> None:
+    print(f"❌ No match found for id {match_id}.")
+
+
 def print_standings(result: StandingsResult) -> None:
     """Points table: rank, team, points, the points of each match, members underneath.
 
@@ -144,7 +148,7 @@ def print_battle_list(rows: list[tuple[int, int, str, int, int]]) -> None:
 
 
 def format_announcement(battle: Battle) -> str:
-    """The team-chat post after a draw.
+    """The battle-channel post after a draw.
 
     Public, so it leaves out everything that ranks people: no ratings, no pots, no
     team strength, and members and teams in alphabetical order - the draw order
@@ -170,7 +174,7 @@ def format_announcement(battle: Battle) -> str:
         lines.append("```")
         lines.extend(members)
         lines.append("```")
-    lines.append("Den Stand gibt's nach jedem Match im Recap.")
+    lines.append("Den Stand gibt's nach jedem Match hier im Kanal, jederzeit auch mit `.battle`.")
     return "\n".join(lines)
 
 

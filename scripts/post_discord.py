@@ -12,9 +12,11 @@ names here mean exactly what they mean in bot.py:
                                     commands in this channel
     podium    PODIUM_CHANNEL_ID     the winners' podium picture after a match
     teamchat  TEAMCHAT_CHANNEL_ID   the internal team chat, where the match recap goes
+    battle    BATTLE_CHANNEL_ID     drawn teams and standings of the internal battle;
+                                    the bot answers `.battle` here, nothing else
 
-The last two are written to by the match-video skill, not by bot.py - like
-`birthday` they take no commands, so a reply typed under such a post does nothing.
+podium and teamchat take no commands, like `birthday`, so a reply typed under such
+a post does nothing.
 
 Usage:
     python3 scripts/post_discord.py --mode prod --channel admin --file note.md
@@ -71,6 +73,7 @@ CHANNELS = {
     "birthday": ("BIRTHDAY_CHANNEL_ID", False),
     "podium": ("PODIUM_CHANNEL_ID", False),
     "teamchat": ("TEAMCHAT_CHANNEL_ID", False),
+    "battle": ("BATTLE_CHANNEL_ID", False),
 }
 
 
@@ -259,7 +262,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--channel",
         required=True,
-        help="user | admin | birthday | podium | teamchat | <channel id>",
+        help="user | admin | birthday | podium | teamchat | battle | <channel id>",
     )
     parser.add_argument("--image", help="attach this file (picture, screenshot)")
     parser.add_argument(
