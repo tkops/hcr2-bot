@@ -403,6 +403,11 @@ def sanitize_alias_token(alias: str | None) -> str:
     return ALIAS_BASE_RE.sub("", (alias or "").lower())
 
 
+def has_alias(player_id: int) -> bool:
+    current = player_repo.get_player_team_alias(player_id)
+    return bool(current and (current[1] or "").strip())
+
+
 def next_free_alias(base: str, *, team_scope: str | None) -> str | None:
     for n in range(1, 10):
         candidate = f"{base}{n}"
