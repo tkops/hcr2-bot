@@ -304,8 +304,10 @@ class AnnouncementTests(BattleTestCase):
         self.assertNotRegex(post, r"[+-]\d+(\.\d)?k")  # no ratings
         for name in ("P108", "P109", "P110"):  # the ones sitting out are not named
             self.assertNotIn(name, post)
-        for line in post.splitlines():
-            if " · " in line:
-                members = line.split(" · ")
-                self.assertEqual(members, sorted(members, key=str.casefold))
+        blocks = post.split("```")[1::2]  # the insides of the code blocks
+        self.assertEqual(len(blocks), 2)
+        for block in blocks:
+            members = block.strip().splitlines()
+            self.assertEqual(len(members), 4)
+            self.assertEqual(members, sorted(members, key=str.casefold))
         self.assertLess(len(post), 2000)

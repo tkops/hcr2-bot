@@ -1,6 +1,7 @@
-VERSION = "1.34.3"
+VERSION = "1.34.4"
 
 HISTORY = [
+    ("1.34.4", "2027-01-01", "battle announce: jedes Team in einem eigenen Codeblock, Namen erscheinen exakt wie im Spiel."),
     ("1.34.3", "2027-01-01", "battle announce: Teamchat-Post der ausgelosten Teams, ohne Wertungen, alphabetisch."),
     ("1.34.2", "2027-01-01", "battle: 50 weitere Teamnamen, jetzt 85 im Pool."),
     ("1.34.1", "2027-01-01", "battle: Teams bekommen Namen aus data/battle/names.json, zuerst nie vergebene, dann die am l\u00e4ngsten ungenutzten."),

@@ -144,11 +144,15 @@ def format_announcement(battle: Battle) -> str:
         "Matches des Events. Pusht euch gegenseitig! 💪",
         "",
     ]
+    # One code block per team: player names carry Discord markdown ("||Jahziel"
+    # would turn into a spoiler, "_" into italics), and inside a block they show
+    # exactly as typed in the game.
     for team in sorted(battle.teams, key=lambda t: t.name.casefold()):
         members = sorted((names[m.player_id] for m in team.members), key=str.casefold)
         lines.append(f"**{team.name}**")
-        lines.append(" · ".join(members))
-        lines.append("")
+        lines.append("```")
+        lines.extend(members)
+        lines.append("```")
     lines.append("Den Stand gibt's nach jedem Match im Recap.")
     return "\n".join(lines)
 
