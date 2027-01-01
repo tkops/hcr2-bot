@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+from datetime import date
+from unittest import mock
+
 from hcr2.repositories import matches as match_repo
 from hcr2.repositories import seasons as season_repo
 from hcr2.repositories import teamevents as teamevent_repo
+from hcr2.services import teamevents as teamevent_service
 from hcr2.services import vehicles as vehicle_service
 from modules import match, season, teamevent, vehicle
 from tests.support import TemporaryDatabaseTestCase
@@ -175,7 +179,9 @@ class CoreDomainTests(TemporaryDatabaseTestCase):
         self.assertIsNone(teamevent_repo.get_teamevent(teamevent_id))
 
     def test_teamevent_add_cli_accepts_name_only_positional_form(self) -> None:
-        output = self.capture_stdout(teamevent.handle_command, "add", ["New Cup"])
+        # The default week is only taken in its own week (see tests/test_teamevents.py).
+        with mock.patch.object(teamevent_service, "today", return_value=date(2021, 6, 4)):
+            output = self.capture_stdout(teamevent.handle_command, "add", ["New Cup"])
         self.assertIn("✅ Team event added:", output)
 
         detail = teamevent_repo.get_teamevent(2)

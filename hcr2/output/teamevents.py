@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from hcr2.models.teamevent import TeamEvent, TeamEventVehicle
+from hcr2.services.teamevents import DefaultWeek
 
 
 def print_teamevent_list(events: list[TeamEvent]) -> None:
@@ -33,3 +34,13 @@ def print_teamevent_detail(event: TeamEvent, vehicles: list[TeamEventVehicle]) -
     else:
         print("    (none)")
 
+
+
+def print_default_week_not_current(name: str, week: DefaultWeek) -> None:
+    next_week = f"{week.iso_year}/W{week.iso_week:02d}"
+    print(
+        f"❌ Next free week is {next_week}, but today is in "
+        f"{week.current_year}/W{week.current_week:02d}. Nothing was added."
+    )
+    print(f'   Pass the week explicitly: teamevent add --name "{name}" --week {next_week}')
+    print(f"   In Discord: .t+ {name} {week.iso_year}/{week.iso_week}")

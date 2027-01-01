@@ -1521,7 +1521,7 @@ async def on_message(message):
 
     if cmd == ".t+":
         if not args:
-            await message.channel.send("Usage: .t+ <name> [week]  (e.g. .t+ Teamcup 2025/38)\nDefault week: next free ISO week.")
+            await message.channel.send("Usage: .t+ <name> [week]  (e.g. .t+ Teamcup 2025/38)\nDefault week: next free ISO week, only if that is the current week.")
             return
 
         parsed_args = parse_teamevent_add_args(args)
