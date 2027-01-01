@@ -20,6 +20,15 @@ def week_key(iso_year: int, iso_week: int) -> int:
     return iso_year * 100 + iso_week
 
 
+def latest_teamevent_id() -> int | None:
+    """The newest team event by week - the one a draw after the last match is for."""
+    with connect_db() as conn:
+        row = conn.execute(
+            "SELECT id FROM teamevent te ORDER BY te.iso_year DESC, te.iso_week DESC, te.id DESC LIMIT 1"
+        ).fetchone()
+    return row[0] if row else None
+
+
 def previous_event_with_matches(before_key: int) -> tuple[int, str] | None:
     with connect_db() as conn:
         row = conn.execute(

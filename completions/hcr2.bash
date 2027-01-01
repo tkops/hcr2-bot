@@ -93,7 +93,7 @@ _hcr2_flags()
         distance:add) echo "--player --km --year --week" ;;
         distance:delete) echo "--id" ;;
         quote:today) echo "--date --for-post" ;;
-        battle:draw) echo "--event --dry-run --redraw" ;;
+        battle:draw) echo "--event --latest --dry-run --redraw" ;;
         battle:show|battle:announce) echo "--event" ;;
         quote:posted) echo "--date" ;;
         quote:sync|quote:check) echo "--dir --history-dir" ;;

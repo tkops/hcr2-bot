@@ -16,7 +16,7 @@ from modules.common import (
 )
 
 
-USAGE_DRAW = "Usage: battle draw --event <teamevent_id> [--dry-run] [--redraw]"
+USAGE_DRAW = "Usage: battle draw --event <teamevent_id> | --latest [--dry-run] [--redraw]"
 USAGE_SHOW = "Usage: battle show [--event <teamevent_id>]"
 USAGE_ANNOUNCE = "Usage: battle announce [--event <teamevent_id>]"
 
@@ -26,6 +26,7 @@ def print_help() -> None:
         usage="hcr2.py battle <command> [options]",
         commands=[
             ("draw --event <id> [--dry-run] [--redraw]", "Draw the teams of four for one team event"),
+            ("draw --latest [--dry-run] [--redraw]", "Draw for the newest team event (by week)"),
             ("show [--event <id>]", "Standings of a battle (default: the latest)"),
             ("announce [--event <id>]", "Team-chat post of the drawn teams (no ratings)"),
             ("list", "All battles, newest first"),
@@ -63,11 +64,13 @@ def handle_command(command: str, args: list[str]) -> None:
 
 
 def _handle_draw(args: list[str]) -> None:
+    flags = parse_flag_map(args)
     teamevent_id = parse_int(get_arg_value(args, "event"), default=None)
+    if "latest" in flags and teamevent_id is None:
+        teamevent_id = battle_service.latest_teamevent_id()
     if teamevent_id is None:
         print(USAGE_DRAW)
         return
-    flags = parse_flag_map(args)
     result = battle_service.draw(
         teamevent_id,
         dry_run="dry-run" in flags,

@@ -41,7 +41,7 @@ PUBLIC_COMMANDS = [
     ".vehicles", ".about", ".language", ".playstyle", ".birthday", ".emoji",
     ".leader", ".profile",
     ".search", ".player", ".stats", ".d", ".donations", ".garagepower",
-    ".km"
+    ".km", ".battle"
 ]
 
 # ===================== Mode/Config laden ====================================
@@ -472,6 +472,7 @@ async def send_public_help(channel):
             (".stats", "Current performance"),
             (".donations", "Donation index below 100"),
             (".km [<player>|weeks]", "Kilometres of the last week"),
+            (".battle [<event>|list]", "Standings of the team battle"),
         ]),
         inline=False,
     )
@@ -508,6 +509,8 @@ async def send_admin_help(channel):
             (".T <id>", "Show team event details"),
             (".t <id> key:value", "Edit team event"),
             (".t+ <name> [week]", "Add team event"),
+            (".battle start [<id>]", "Draw battle teams, post them to the team chat"),
+            (".battle redraw [<id>]", "Draw again (only before the first match)"),
         ]),
         inline=False,
     )
@@ -719,6 +722,61 @@ def is_public(cmd: str) -> bool:
     return cmd in PUBLIC_COMMANDS
 
 SEASON_ARG_RE = re.compile(r"s(\d{1,3})", re.IGNORECASE)
+
+
+BATTLE_USAGE = (
+    "Usage: .battle [<event_id>] | .battle list\n"
+    "Leader (admin channel): .battle start [<event_id>] | .battle redraw [<event_id>]"
+)
+
+
+def battle_call(args) -> tuple[str, list]:
+    """('show' | 'draw' | 'usage', CLI args) for a .battle message.
+
+    'draw' is the leader part: it stores teams and posts them to the team chat, so
+    on_message gates it separately - .battle itself is public.
+    """
+    words = [a.lower() for a in args]
+    if not words:
+        return "show", ["battle", "show"]
+    if words == ["list"]:
+        return "show", ["battle", "list"]
+    if len(words) == 1 and words[0].isdigit():
+        return "show", ["battle", "show", "--event", words[0]]
+    if words[0] in ("start", "redraw") and len(words) <= 2:
+        target = ["--event", words[1]] if len(words) == 2 and words[1].isdigit() else ["--latest"]
+        if len(words) == 2 and not words[1].isdigit():
+            return "usage", []
+        return "draw", ["battle", "draw", *target] + (["--redraw"] if words[0] == "redraw" else [])
+    return "usage", []
+
+
+async def post_battle_draw(admin_channel, call: list) -> None:
+    """Draw, show the full draw (with ratings) to the leaders, post the public list.
+
+    The ratings stay in the admin channel; the team chat gets `battle announce`,
+    which names no ratings, pots or who sits out.
+    """
+    output = await run_hcr2(call)
+    await send_codeblock(admin_channel, output)
+    if output is None or not output.ok:
+        return
+
+    event = call[call.index("--event") + 1] if "--event" in call else None
+    announcement = await run_hcr2(["battle", "announce"] + (["--event", event] if event else []))
+    if announcement is None or not announcement.ok or not announcement.strip():
+        await admin_channel.send("⚠️ Teams stored, but the team-chat post could not be built.")
+        return
+    channel = client.get_channel(TEAMCHAT_CHANNEL_ID) if TEAMCHAT_CHANNEL_ID else None
+    if channel is None:
+        await admin_channel.send("⚠️ Teams stored, but TEAMCHAT_CHANNEL_ID is not configured or not found.")
+        return
+    text = announcement.strip()
+    if len(text) > MAX_DISCORD_MSG_LEN:
+        await admin_channel.send(f"⚠️ Teams stored, but the post has {len(text)} characters - too long for Discord.")
+        return
+    await channel.send(text, allowed_mentions=discord.AllowedMentions.none())
+    await admin_channel.send("✅ Teams posted to the team chat.")
 
 
 def broom_call(args) -> list:
@@ -1343,6 +1401,23 @@ async def on_message(message):
             call = ["distance", "show", "--player", " ".join(args)]
         else:
             call = ["distance", "list"]
+        output = await run_hcr2(call)
+        await send_codeblock(message.channel, output)
+        return
+
+    # --- Internes Battle ---
+    if cmd == ".battle":
+        kind, call = battle_call(args)
+        if kind == "usage":
+            await message.channel.send(BATTLE_USAGE)
+            return
+        # .battle is public; drawing stores teams and posts to the team chat, so it
+        # needs its own gate - silently ignored like every other admin command.
+        if kind == "draw":
+            if not (leader and in_admin_channel):
+                return
+            await post_battle_draw(message.channel, call)
+            return
         output = await run_hcr2(call)
         await send_codeblock(message.channel, output)
         return

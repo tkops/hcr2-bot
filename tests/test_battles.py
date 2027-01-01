@@ -311,3 +311,9 @@ class AnnouncementTests(BattleTestCase):
             self.assertEqual(len(members), 4)
             self.assertEqual(members, sorted(members, key=str.casefold))
         self.assertLess(len(post), 2000)
+
+
+class LatestTests(BattleTestCase):
+    def test_latest_draws_for_the_newest_event_by_week(self) -> None:
+        output = self.capture_stdout(battle.handle_command, "draw", ["--latest", "--dry-run"])
+        self.assertIn("Probe-Auslosung (nichts gespeichert): Target", output)

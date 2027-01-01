@@ -1012,8 +1012,18 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   Substantiv („Nitro-Nudeln", „Rampensäue"), keine ganzen Sätze („Bremse ist
   optional" flog raus), geschlechtsneutral. `MAX_NAME_LEN` (22) ist die Tabellenspalte,
   ein Test prüft die echte Datei.
-- Bot-Befehle und das Auslosen direkt aus `video apply` nach dem letzten Match kommen
-  in eigenen Schritten.
+- **Bot:** `.battle` (Stand, öffentlich, steht in `PUBLIC_COMMANDS`), `.battle <event>`,
+  `.battle list`. `.battle start [<id>]` / `.battle redraw [<id>]` losen aus — ohne id
+  für das neueste Teamevent (`battle draw --latest`). Weil `.battle` öffentlich ist,
+  braucht das Auslosen **ein eigenes Gate** (`leader and in_admin_channel`) wie
+  `.stats broom`; ein Test in `tests/test_bot_contract.py` pinnt es. `post_battle_draw`
+  zeigt die volle Auslosung mit Werten den Leadern und postet `battle announce` in
+  `TEAMCHAT_CHANNEL_ID`. **Der öffentliche Post reiht niemanden**: keine Werte, Töpfe
+  oder Teamstärken, alles alphabetisch (in Auslosungsreihenfolge stünde die Schwächste
+  jedes Teams unten), keine Namen von Aussetzenden — und ein Codeblock pro Team, weil
+  Spielernamen Discord-Markdown tragen („||Jahziel" würde zum Spoiler).
+- Das Auslosen direkt aus `video apply` nach dem letzten Match kommt in einem eigenen
+  Schritt.
   Nicht verwechseln mit `stats battle`, dem Eins-gegen-eins-Vergleich zweier Spieler.
 
 ### Secrets

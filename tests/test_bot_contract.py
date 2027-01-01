@@ -293,3 +293,74 @@ class QuoteOfTheDayContractTests(TemporaryDatabaseTestCase):
         self.assertIn("„Ein Satz.“", first)
         self.capture_stdout(quote.handle_command, "posted", [])
         self.assertEqual(self.capture_stdout(quote.handle_command, "today", ["--for-post"]), "")
+
+
+class BattleCommandTests(TemporaryDatabaseTestCase):
+    """'.battle' is public for the standings; drawing is the leader part."""
+
+    def test_words_map_to_the_cli(self) -> None:
+        self.assertEqual(bot.battle_call([]), ("show", ["battle", "show"]))
+        self.assertEqual(bot.battle_call(["260"]), ("show", ["battle", "show", "--event", "260"]))
+        self.assertEqual(bot.battle_call(["list"]), ("show", ["battle", "list"]))
+        self.assertEqual(bot.battle_call(["start"]), ("draw", ["battle", "draw", "--latest"]))
+        self.assertEqual(bot.battle_call(["Start", "260"]), ("draw", ["battle", "draw", "--event", "260"]))
+        self.assertEqual(
+            bot.battle_call(["redraw"]), ("draw", ["battle", "draw", "--latest", "--redraw"])
+        )
+
+    def test_anything_else_is_the_usage_line(self) -> None:
+        for args in (["start", "x"], ["foo"], ["260", "261"], ["start", "1", "2"]):
+            with self.subTest(args=args):
+                self.assertEqual(bot.battle_call(args), ("usage", []))
+
+    def test_drawing_has_its_own_gate(self) -> None:
+        """.battle is public, so without this gate any member could draw and post."""
+        self.assertTrue(bot.is_public(".battle"))
+        source = (Path(__file__).resolve().parent.parent / "bot.py").read_text(encoding="utf-8")
+        self.assertIn('if kind == "draw":\n            if not (leader and in_admin_channel):', source)
+
+    def run_draw(self, outputs: dict, call: list) -> tuple[list, list, list]:
+        calls, admin, teamchat = [], [], []
+
+        async def fake_run(args):
+            calls.append(args)
+            text, ok = outputs.get(tuple(args), ("", True))
+            return bot.CliResult(text, ok=ok)
+
+        class Channel:
+            def __init__(self, sink):
+                self.sink = sink
+
+            async def send(self, text=None, **kwargs):
+                self.sink.append(text)
+
+        with mock.patch.object(bot, "run_hcr2", fake_run), \
+                mock.patch.object(bot.client, "get_channel", side_effect={bot.TEAMCHAT_CHANNEL_ID: Channel(teamchat)}.get):
+            asyncio.run(bot.post_battle_draw(Channel(admin), call))
+        return calls, admin, teamchat
+
+    def test_a_draw_goes_to_the_leaders_and_the_list_to_the_team_chat(self) -> None:
+        calls, admin, teamchat = self.run_draw(
+            {
+                ("battle", "draw", "--latest"): ("✅ Battle ausgelost: X\nTeam +1.2k", True),
+                ("battle", "announce"): ("⚔️ **Battle – X**\n", True),
+            },
+            ["battle", "draw", "--latest"],
+        )
+        self.assertEqual(calls[1], ["battle", "announce"])
+        self.assertEqual(teamchat, ["⚔️ **Battle – X**"])
+        self.assertIn("✅ Teams posted to the team chat.", admin)
+        self.assertTrue(any("+1.2k" in (text or "") for text in admin))  # ratings stay with the leaders
+
+    def test_a_draw_for_a_named_event_announces_that_event(self) -> None:
+        calls, _, _ = self.run_draw(
+            {("battle", "draw", "--event", "260"): ("✅ ok", True)}, ["battle", "draw", "--event", "260"]
+        )
+        self.assertEqual(calls[1], ["battle", "announce", "--event", "260"])
+
+    def test_a_refused_draw_posts_nothing(self) -> None:
+        calls, admin, teamchat = self.run_draw(
+            {("battle", "draw", "--latest"): ("❌ already has a battle", False)}, ["battle", "draw", "--latest"]
+        )
+        self.assertEqual(teamchat, [])
+        self.assertEqual(len(calls), 1)

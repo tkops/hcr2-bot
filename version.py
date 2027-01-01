@@ -1,6 +1,7 @@
-VERSION = "1.34.4"
+VERSION = "1.35.0"
 
 HISTORY = [
+    ("1.35.0", "2027-01-01", "Bot: .battle zeigt den Stand des Team-Battles; Leader losen mit .battle start im Admin-Channel aus, die Teams gehen automatisch in den Teamchat."),
     ("1.34.4", "2027-01-01", "battle announce: jedes Team in einem eigenen Codeblock, Namen erscheinen exakt wie im Spiel."),
     ("1.34.3", "2027-01-01", "battle announce: Teamchat-Post der ausgelosten Teams, ohne Wertungen, alphabetisch."),
     ("1.34.2", "2027-01-01", "battle: 50 weitere Teamnamen, jetzt 85 im Pool."),

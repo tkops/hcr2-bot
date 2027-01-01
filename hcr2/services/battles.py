@@ -339,6 +339,10 @@ def draw(
     )
 
 
+def latest_teamevent_id() -> Optional[int]:
+    return battle_repo.latest_teamevent_id()
+
+
 def list_battles() -> list[tuple[int, int, str, int, int]]:
     return battle_repo.list_battles()
 
