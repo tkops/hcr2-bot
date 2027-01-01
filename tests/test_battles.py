@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import json
 import sqlite3
+import tempfile
 from datetime import datetime
+from pathlib import Path
 from unittest import mock
 
 from hcr2.models.battle import RatedPlayer
@@ -245,4 +248,46 @@ class OutputTests(BattleTestCase):
         battle_service.draw(TARGET)
         output = self.capture_stdout(battle.handle_command, "show", [])
         self.assertIn("⚔️ Battle – Target (0 Matches)", output)
-        self.assertIn(" 1. Team 1", output)
+        pool, _ = battle_service.load_names()
+        self.assertEqual(sum(f" 1. {name} " in output for name in pool), 3)  # all tied on rank 1
+
+
+class NameTests(BattleTestCase):
+    def test_the_real_pool_is_clean_and_covers_a_full_roster(self) -> None:
+        names, problems = battle_service.load_names()
+        self.assertEqual(problems, [])
+        # 50 on the roster split into 12 teams; fewer names would repeat inside one battle.
+        self.assertGreaterEqual(len(names), 12)
+
+    def test_broken_entries_are_reported_and_left_out(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "names.json"
+            path.write_text(json.dumps(["Nitro-Nudeln", "nitro-nudeln", "x" * 23, 7, " "]), encoding="utf-8")
+            names, problems = battle_service.load_names(path)
+        self.assertEqual(names, ["Nitro-Nudeln"])
+        self.assertEqual(len(problems), 4)
+
+    def test_fresh_names_first_then_the_longest_unused(self) -> None:
+        pool = ["A", "B", "C", "D"]
+        picked = battle_service.pick_names(pool, 3, seed=1, last_used={"A": 202130, "B": 202110})
+        self.assertEqual(sorted(picked[:2]), ["C", "D"])
+        self.assertEqual(picked[2], "B")
+        self.assertEqual(picked, battle_service.pick_names(pool, 3, seed=1, last_used={"A": 202130, "B": 202110}))
+
+    def test_a_short_pool_never_repeats_inside_one_battle(self) -> None:
+        self.assertEqual(
+            sorted(battle_service.pick_names(["A"], 3, seed=1, last_used={})), ["A", "Team 2", "Team 3"]
+        )
+
+    def test_the_next_battle_avoids_the_names_of_the_last(self) -> None:
+        pool = [f"N{i}" for i in range(6)]
+        first = battle_service.draw(TARGET, names=pool)
+        self.sql("INSERT INTO teamevent (id, name, iso_year, iso_week) VALUES (12, 'Next', 2021, 32)")
+        second = battle_service.draw(12, names=pool)
+        self.assertFalse({t.name for t in first.teams} & {t.name for t in second.teams})
+
+    def test_a_redraw_does_not_count_its_own_names_as_used(self) -> None:
+        pool = ["N0", "N1", "N2"]
+        battle_service.draw(TARGET, names=pool)
+        again = battle_service.draw(TARGET, names=pool, redraw=True)
+        self.assertEqual(sorted(t.name for t in again.teams), pool)

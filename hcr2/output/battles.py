@@ -113,7 +113,7 @@ def print_standings(result: StandingsResult) -> None:
 
 def _print_team(row: TeamStanding, names: dict[int, str], played: int) -> None:
     per_match = " / ".join(_score(total) for total in row.match_totals)
-    print(f"{row.rank:>2}. {row.name:<20} {_score(row.total):>9}" + (f"   ({per_match})" if played > 1 else ""))
+    print(f"{row.rank:>2}. {row.name:<22} {_score(row.total):>9}" + (f"   ({per_match})" if played > 1 else ""))
     for member in row.members:
         print(f"      {names[member.player_id]:<22} {_score(member.total if any(s is not None for s in member.scores) else None):>9}")
     print()

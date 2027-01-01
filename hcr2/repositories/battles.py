@@ -144,6 +144,23 @@ def list_battles() -> list[tuple[int, int, str, int, int]]:
         ).fetchall()
 
 
+def name_last_used(*, exclude_teamevent_id: int | None = None) -> dict[str, int]:
+    """Team name -> week key of the latest battle that used it."""
+    with connect_db() as conn:
+        rows = conn.execute(
+            f"""
+            SELECT bt.name, MAX({_WEEK_KEY})
+            FROM battle_team bt
+            JOIN battle b ON b.id = bt.battle_id
+            JOIN teamevent te ON te.id = b.teamevent_id
+            WHERE b.teamevent_id IS NOT ?
+            GROUP BY bt.name
+            """,
+            (exclude_teamevent_id,),
+        ).fetchall()
+    return {name: key for name, key in rows}
+
+
 def event_match_count(teamevent_id: int) -> int:
     with connect_db() as conn:
         return conn.execute(

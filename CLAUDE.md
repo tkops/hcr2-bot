@@ -1003,8 +1003,17 @@ Begründung im Docstring), `hcr2/repositories/battles.py` das SQL,
   die Schwächeren, ein Durchschnitt belohnte also das Team, dessen Schwächste
   fehlt. Teilnahme: aktiver PLTE-Kader, mindestens `MIN_DRIVEN` (15) gefahrene
   Matches, im Eventfenster (Freitag 12 Uhr bis Freitag 12 Uhr) nicht abgemeldet.
-- Teamnamen sind noch Platzhalter (`Team 1`); Bot-Befehle, Namenspool und das
-  Auslosen direkt aus `video apply` nach dem letzten Match kommen in eigenen Schritten.
+- **Teamnamen stehen in Git** (`data/battle/names.json`), wie die Sprüche: ausgelost
+  wird in prod, ein Pool nur in der dev-DB käme dort nie an. Welche Namen vergeben
+  wurden, steht schon in `battle_team.name`, eine Nutzungstabelle braucht es nicht.
+  `pick_names` nimmt zuerst nie vergebene, dann die am längsten ungenutzten; reicht der
+  Pool nicht, wird aufgefüllt mit `Team <n>` statt einen Namen doppelt zu vergeben. Der
+  Stil ist mit der Teamleitung ausgesucht: Fahrzeug- und Crash-Wortspiele als
+  Substantiv („Nitro-Nudeln", „Rampensäue"), keine ganzen Sätze („Bremse ist
+  optional" flog raus), geschlechtsneutral. `MAX_NAME_LEN` (22) ist die Tabellenspalte,
+  ein Test prüft die echte Datei.
+- Bot-Befehle und das Auslosen direkt aus `video apply` nach dem letzten Match kommen
+  in eigenen Schritten.
   Nicht verwechseln mit `stats battle`, dem Eins-gegen-eins-Vergleich zweier Spieler.
 
 ### Secrets

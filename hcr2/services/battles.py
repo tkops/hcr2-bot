@@ -29,11 +29,15 @@ The rules, each decided with the team lead and measured against the real databas
 
 from __future__ import annotations
 
+import json
 import random
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from statistics import mean
-from typing import Callable, Optional
+from pathlib import Path
+from typing import Optional
+
+from hcr2.db.connection import REPO_ROOT
 
 from hcr2.models.battle import (
     Battle,
@@ -54,6 +58,12 @@ FORM_WINDOW = 12
 SWAP_ROUNDS = 20000
 EVENT_START_WEEKDAY = 5  # Friday
 EVENT_START_HOUR = 12
+
+# Team names live in git, like the quotes: the draw runs in prod, and a pool that
+# only existed in the dev database would never get there. Which names were given
+# is already in battle_team.name, so no usage table is needed.
+NAMES_FILE = REPO_ROOT / "data" / "battle" / "names.json"
+MAX_NAME_LEN = 22  # the name column of the standings
 
 
 @dataclass(frozen=True)
@@ -226,9 +236,49 @@ def assign_teams(ranked: list[RatedPlayer], *, seed: int) -> tuple[list[list[Dra
     return teams, sitting_out
 
 
-def team_name(number: int) -> str:
-    """Placeholder until the name pool exists."""
-    return f"Team {number}"
+def load_names(path: Path | str | None = None) -> tuple[list[str], list[str]]:
+    """(usable names, problems). A broken entry is reported and left out, never drawn."""
+    try:
+        raw = json.loads(Path(path or NAMES_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [], [f"names file unreadable: {type(exc).__name__}"]
+    if not isinstance(raw, list):
+        return [], ["names file must hold a JSON list of strings"]
+
+    names: list[str] = []
+    problems: list[str] = []
+    seen: set[str] = set()
+    for entry in raw:
+        if not isinstance(entry, str) or not entry.strip():
+            problems.append(f"not a name: {entry!r}")
+            continue
+        name = entry.strip()
+        key = name.casefold()
+        if key in seen:
+            problems.append(f"duplicate: {name}")
+        elif len(name) > MAX_NAME_LEN:
+            problems.append(f"longer than {MAX_NAME_LEN} characters: {name}")
+        else:
+            seen.add(key)
+            names.append(name)
+    return names, problems
+
+
+def pick_names(pool: list[str], count: int, *, seed: int, last_used: dict[str, int]) -> list[str]:
+    """Never-used names first, then the ones whose last battle lies furthest back.
+
+    Shuffled within each group, so the same pool does not hand out its names in file
+    order. If the pool runs short, the rest become "Team <n>" rather than repeats
+    within one battle.
+    """
+    rng = random.Random(seed)
+    fresh = [name for name in pool if name not in last_used]
+    used = [name for name in pool if name in last_used]
+    rng.shuffle(fresh)
+    rng.shuffle(used)
+    used.sort(key=lambda name: last_used[name])  # stable: ties keep the shuffle
+    chosen = (fresh + used)[:count]
+    return chosen + [f"Team {i}" for i in range(len(chosen) + 1, count + 1)]
 
 
 def draw(
@@ -236,7 +286,7 @@ def draw(
     *,
     dry_run: bool = False,
     redraw: bool = False,
-    name_for: Callable[[int], str] = team_name,
+    names: Optional[list[str]] = None,
 ) -> DrawResult:
     event = teamevent_repo.get_teamevent(teamevent_id)
     if event is None:
@@ -265,8 +315,12 @@ def draw(
             "too_few", teamevent_id, event.name, excluded=tuple(excluded), eligible=len(rated)
         )
 
+    pool = names if names is not None else load_names()[0]
+    # A redraw replaces this event's battle, so its own names do not count as used.
+    last_used = battle_repo.name_last_used(exclude_teamevent_id=teamevent_id)
+    team_names = pick_names(pool, len(member_lists), seed=teamevent_id, last_used=last_used)
     teams = [
-        DrawnTeam(number=i, name=name_for(i), members=tuple(members))
+        DrawnTeam(number=i, name=team_names[i - 1], members=tuple(members))
         for i, members in enumerate(member_lists, start=1)
     ]
     if not dry_run:
